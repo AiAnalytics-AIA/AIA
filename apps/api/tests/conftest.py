@@ -29,7 +29,7 @@ from aia_core.infrastructure.scope_repository import ScopeRepository
 from aia_core.infrastructure.tables import Base, ProjectArtifactRow
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import Engine, create_engine, select, text
 
 from aia_api.config import Environment, Settings
 from aia_api.main import create_app
@@ -49,16 +49,59 @@ def settings() -> Settings:
     )
 
 
+def _empty_every_table(engine: Engine) -> None:
+    """Delete every row and restart every sequence: an empty schema, as if freshly built.
+
+    Building and dropping the 78-table schema around every test cost about 0.6 s a test
+    locally and about 2 s on CI's PostgreSQL, which made the API suite 35 of a pull
+    request's 85 minutes. Emptying the tables costs about 0.03 s. A sequence is restarted
+    too, so an autoincrement key a test reads starts at 1 as it did on a new schema.
+    """
+    with engine.begin() as connection:
+        for table in reversed(Base.metadata.sorted_tables):
+            connection.execute(table.delete())
+        if connection.dialect.name == "postgresql":
+            sequences = connection.execute(
+                text(
+                    "SELECT c.oid::regclass::text FROM pg_class c "
+                    "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                    "WHERE c.relkind = 'S' AND n.nspname = current_schema()"
+                )
+            ).scalars()
+            for sequence in sequences:
+                connection.execute(text("SELECT setval(:s, 1, false)"), {"s": sequence})
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _schema_is_dropped_at_the_end() -> Iterator[None]:
+    """Leave the database as the suite found it: the schema is dropped once, after the last test."""
+    yield
+    url = os.environ.get("DATABASE_URL", "")
+    if url.startswith("postgresql"):
+        engine = create_engine(url)
+        try:
+            Base.metadata.drop_all(engine)
+        finally:
+            engine.dispose()
+
+
 @pytest.fixture
 def app(settings: Settings) -> Iterator[FastAPI]:
-    """An application with a freshly created schema."""
+    """An application over an empty schema.
+
+    The schema is built once and kept: ``create_all`` only creates the tables that are
+    missing (all of them on a new in-memory SQLite database, or after a test that dropped
+    them itself), and every row is deleted before and after each test.
+    """
     application = create_app(settings)
     with TestClient(application):
-        Base.metadata.create_all(application.state.engine)
+        engine = application.state.engine
+        Base.metadata.create_all(engine)
+        _empty_every_table(engine)
         try:
             yield application
         finally:
-            Base.metadata.drop_all(application.state.engine)
+            _empty_every_table(engine)
 
 
 @dataclass(frozen=True)
