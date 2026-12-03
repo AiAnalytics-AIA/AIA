@@ -42,7 +42,11 @@ jobs:
     # of tests, tools, the Docker build contexts and the workflows (2026-10-02,
     # .planning/plans/ci-skip-docs-only.md): they are cited in comments and in a
     # label string, and nothing opens them. docs/migration/** stays out, because
-    # the parity tests read it.
+    # the parity tests read it. prototypes/** and tools/build_map/** (the
+    # artifact exports, CLAUDE.md § Shared artifacts) were added after the same
+    # search (2026-12-03): the web client cites prototypes/ in comments only, and
+    # no test, tool, Makefile target, Dockerfile or workflow reads either folder.
+    # An export PR ran the full ~85-minute suite before this.
     name: What changed
     runs-on: ubuntu-latest
     outputs:
@@ -71,6 +75,7 @@ jobs:
               while IFS= read -r f; do
                 case "$f" in
                   .planning/*|docs/architecture/adr/*|CLAUDE.md|AGENTS.md|ARCHITECTURE.md) ;;
+                  prototypes/*|tools/build_map/*) ;;
                   *) code=true ;;
                 esac
                 case "$f" in
