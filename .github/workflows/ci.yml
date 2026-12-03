@@ -119,14 +119,25 @@ jobs:
             exit 1
           fi
 
-  backend:
-    name: Backend (lint, types, tests)
+  backend-suite:
+    # The backend's checks and suites, as five jobs that run side by side. One job
+    # ran them one after another and took about 85 minutes on a pull request
+    # (13 Nov 2026: core 20 min, API 35, executors 20, acceptance 3); the longest
+    # part now sets the time. Every step that ran before still runs, with the same
+    # command; only the job it runs in changed. `backend` below gathers the five
+    # results under the one name the other jobs and the deploy wait on.
+    name: Backend (${{ matrix.part }})
     # Pinned, not ubuntu-latest: on Ubuntu 26.04 (glibc 2.43) the aia-sociomap-5 kernels' last
     # bits differ, and the byte-exact pins (test_object_map_web_fixture.py,
     # test_sociomap_signed_off_segments.py) were written on 24.04. Move with the fixtures, never alone.
     runs-on: ubuntu-24.04
     needs: [changes]
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    strategy:
+      # Each part reports its own result: one failing part does not cancel the others.
+      fail-fast: false
+      matrix:
+        part: [checks, core, api, executors, worker]
 
     services:
       postgres:
@@ -166,14 +177,16 @@ jobs:
           pip install -e "apps/api[dev]"
 
       - name: Layering rules
+        if: matrix.part == 'checks'
         # Enforcement of ARCHITECTURE.md: the grep rules (tools/layer_check.sh) and
         # the import contracts (lint-imports, [tool.importlinter] in pyproject.toml),
         # both through `make layer_check`, so CI and a contributor run the same
-        # thing. Runs before the expensive steps: a layer violation is cheaper to
-        # report in five seconds than after a full PostgreSQL suite.
+        # thing. Its own part of the job, so a layer violation is reported in
+        # minutes, beside the suites rather than after them.
         run: make layer_check
 
       - name: Reference-exposure rules
+        if: matrix.part == 'checks'
         # The legacy reference is client work. Blocking, and early: once a commit
         # carrying client-identifying names is pushed, removing it from the tree
         # does not remove it from history -- and that is true of a private
@@ -181,40 +194,47 @@ jobs:
         run: ./tools/exposure_check.sh
 
       - name: Lint
+        if: matrix.part == 'checks'
         run: |
           ruff check packages/aia_core apps/api apps/worker apps/executors migrations tests
           ruff format --check packages/aia_core apps/api apps/worker apps/executors migrations tests
 
       - name: Python version
+        if: matrix.part == 'checks'
         # The runner's Python is PYTHON_VERSION; make python-version also fails when
         # .python-version (what make deps builds a local venv with) disagrees with it,
         # so the two cannot drift apart in a merged change.
         run: make python-version
 
       - name: Type check
+        if: matrix.part == 'checks'
         # One invocation over every source tree: aia_core ships no py.typed, so a
         # tree checked on its own sees aia_core as untyped (AGENTS.md § mypy).
         run: mypy packages/aia_core/src apps/api/src apps/worker/src apps/executors/src
 
       - name: Migrations apply cleanly
+        if: matrix.part == 'checks'
         run: alembic upgrade head
 
       - name: Schema matches models (no drift)
+        if: matrix.part == 'checks'
         # Fails when a model changed without a migration, which would otherwise
         # surface as a runtime error after deploy.
         run: alembic check
 
       - name: Migrations are reversible
+        if: matrix.part == 'checks'
         run: |
           alembic downgrade base
           alembic upgrade head
 
       - name: Every test tree collects in one session
-        # The SQLite step below runs all four trees in one pytest session and only
+        if: matrix.part == 'checks'
+        # The `backend-sqlite` job runs all four trees in one pytest session and only
         # on a push to develop. Two test modules with one basename in different
         # trees collect apart but not together ("import file mismatch"), and the
         # collection error then runs no test at all. 3f7fc500 did exactly that and
-        # was found only after it merged. Collection alone takes about 16 s. The
+        # was found only after it merged. Collection alone takes about 30 s. The
         # acceptance tree is collected here too, so a module of its that cannot import
         # or an unregistered marker (--strict-markers) fails before its own step.
         env:
@@ -228,12 +248,15 @@ jobs:
       # collected -- the exit code alone cannot, which is how 94 skipped parity
       # tests read as a green job (OI-1). xunit1 carries each test's file path.
       - name: Domain and repository tests (PostgreSQL)
+        if: matrix.part == 'core'
         run: pytest packages/aia_core -q --junit-xml=tmp/junit/core-postgres.xml -o junit_family=xunit1
 
       - name: API tests (PostgreSQL)
+        if: matrix.part == 'api'
         run: pytest apps/api -q --junit-xml=tmp/junit/api-postgres.xml -o junit_family=xunit1
 
       - name: Concurrency and transaction semantics (PostgreSQL only)
+        if: matrix.part == 'core'
         # These must actually RUN, not skip. They use real concurrent
         # transactions and are the only thing that detects two workers claiming
         # one step, a lock convoy, or a budget overspend race -- each of which
@@ -247,6 +270,7 @@ jobs:
           --junit-xml=tmp/junit/concurrency.xml -o junit_family=xunit1
 
       - name: Worker tests, including real worker processes (PostgreSQL only)
+        if: matrix.part == 'worker'
         # Starts `python -m aia_worker` processes and SIGKILLs / SIGTERMs them
         # mid-step and mid-paid-call. These are the only tests that exercise two
         # workers contending, a worker dying, and a clean shutdown -- so, like the
@@ -256,6 +280,7 @@ jobs:
         run: pytest apps/worker -q --junit-xml=tmp/junit/worker-postgres.xml -o junit_family=xunit1
 
       - name: Executor, seed and smoke-module tests (PostgreSQL)
+        if: matrix.part == 'executors'
         # The develop_snapshot executor driven by the real worker loop, the
         # idempotent develop seed, and the smoke module that proves a deployment.
         env:
@@ -263,6 +288,7 @@ jobs:
         run: pytest apps/executors -q --junit-xml=tmp/junit/executors-postgres.xml -o junit_family=xunit1
 
       - name: MVP acceptance, tier A (over HTTP, recorded providers)
+        if: matrix.part == 'worker'
         # MVP-ACCEPT-2's tier A (docs/migration/mvp-acceptance.md): tests/acceptance starts
         # the topology production runs -- the API and a worker as processes of their own,
         # over PostgreSQL -- after one declared operator bootstrap, and drives it over HTTP
@@ -280,13 +306,61 @@ jobs:
           createdb -h localhost -U aia aia_acceptance
           pytest tests/acceptance -q -m acceptance --junit-xml=tmp/junit/acceptance.xml -o junit_family=xunit1
 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-backend-${{ matrix.part }}
+          path: tmp/junit/
+          if-no-files-found: warn
+
+  backend:
+    # The five backend parts as the one result the rest of the workflow reads:
+    # `startup-smoke`, `parity-status` and the deploy dispatch need `backend`, and
+    # its check keeps the name it had before the split, so nothing that waits on
+    # "Backend (lint, types, tests)" waits on a check that no longer reports.
+    name: Backend (lint, types, tests)
+    runs-on: ubuntu-latest
+    needs: [changes, backend-suite]
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    steps:
+      - name: Every backend part passed
+        env:
+          RESULT: ${{ needs.backend-suite.result }}
+        run: |
+          echo "backend parts: $RESULT"
+          test "$RESULT" = "success"
+
+  backend-sqlite:
+    # The offline development path must keep working too: every Python test tree
+    # again, on SQLite, in one session. The worker's process suite skips here by
+    # design: SQLite cannot express contention. Not on a pull request, and not
+    # something the deploy waits on: it took 50 of a develop push's ~126 minutes
+    # (10 Nov 2026) for a path only a laptop uses, so it now runs beside the
+    # deploy on every push to develop and main. A SQLite-only failure shows red on
+    # that commit; it does not hold back the deploy of what PostgreSQL proved.
+    name: Backend on SQLite (offline path, does not block the deploy)
+    runs-on: ubuntu-24.04
+    needs: [changes]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.code != 'false' }}
+    env:
+      AIA_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "packages/aia_core[dev,postgres,report,bedrock,documents,errors]"
+          pip install -e "apps/worker[dev]"
+          pip install -e "apps/executors[dev]"
+          pip install -e "apps/api[dev]"
+
       - name: Domain tests on SQLite
-        # The offline development path must keep working too. The worker's
-        # process suite skips here by design: SQLite cannot express contention.
-        # Not on a pull request: it re-runs the whole suite a second time (about
-        # 3.7 of this job's 11.6 minutes), so a SQLite-only failure is found on
-        # the push to develop, before the deploy dispatch, not on the PR.
-        if: github.event_name != 'pull_request'
         env:
           DATABASE_URL: ""
         run: pytest packages/aia_core apps/api apps/worker apps/executors -q --junit-xml=tmp/junit/sqlite.xml -o junit_family=xunit1
@@ -294,7 +368,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: junit-backend
+          # Not junit-*: parity-status reads those, and does not wait for this job.
+          name: sqlite-junit
           path: tmp/junit/
           if-no-files-found: warn
 
