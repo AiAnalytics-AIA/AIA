@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: planned
 chunks:
   - "[ ] IQR1. The open question as data: one per model input that is missing, provisional or too wide; it names the input, the unit and period wanted, and whether it is public (researchable) or client-only"
   - "[ ] IQR2. A third research purpose, INPUT_RESEARCH, whose subjects come from the open questions (new SubjectKind INPUT, origin `inputs[<id>]`), started from the Rešerše step; no survey design needed"
