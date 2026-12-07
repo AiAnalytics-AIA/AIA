@@ -18,7 +18,7 @@ The new group **Interakce** is the catalogue of how things behave: saving, undo 
 
 All three prototype canvases (Klienti, Výzkumné kroky, Nastavení) load core v4.1.
 
-AIA is a dense, professional research studio in Czech: a researcher designs a study, an AI Lead (Ada) works beside every artifact, money is confirmed before it is spent, and evidence states are never rounded into good news. v2 was the look the product owner approved on 26 Oct 2026: the Settings prototype (v99) and the research-stage prototype (v77), both built on one shared stylesheet, core v3, and the look contract `prototypes/LOOK.md`. Where `tokens.json` in the product, core v3 and LOOK.md disagree, the section *Otázky k rozhodnutí* lists it with a recommendation; *Co nahrazuje co* lists every old form and its replacement.
+AIA is a dense, professional research studio in Czech: a researcher designs a study, an AI Lead (AIVyzkumnik) works beside every artifact, money is confirmed before it is spent, and evidence states are never rounded into good news. v2 was the look the product owner approved on 26 Oct 2026: the Settings prototype (v99) and the research-stage prototype (v77), both built on one shared stylesheet, core v3, and the look contract `prototypes/LOOK.md`. Where `tokens.json` in the product, core v3 and LOOK.md disagree, the section *Otázky k rozhodnutí* lists it with a recommendation; *Co nahrazuje co* lists every old form and its replacement.
 
 ## Principles
 
@@ -35,7 +35,7 @@ AIA is a dense, professional research studio in Czech: a researcher designs a st
 - Money in the Czech locale, the thousands space and the unit after: "1 250,00 USD", "0,40 USD". The four money names, written once: **Rozpočet klienta, Rozpočet studie, Peněženka, Práh potvrzení**. A ceiling is "horní mez, ne odhad".
 - Status words: **Hotovo · Čeká na vás · Běží · Čeká na rozpočet · Chyba · Zaparkováno · V platnosti · Zapnuto / Vypnuto · Jen ke čtení.** "Hotovo" only when a stage really is done.
 - A failure says what failed, why and the way out. A refusal names who can change it ("Mění jen vlastník nebo správce.").
-- The Lead is "Vedoucí výzkumu"; the default Lead in examples is "Ada". What the Lead or a model wrote is labelled as such and is never evidence.
+- The Lead is "Vedoucí výzkumu"; the default Lead in examples is "AIVyzkumnik". What the Lead or a model wrote is labelled as such and is never evidence.
 
 ## Colour
 

@@ -122,7 +122,7 @@ def ada(day, turns):
             s += f'<div class="me">{e(t)}</div>'
         else:
             s += ('<div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body">'
-                  f'<div class="who"><b>Ada</b>{t}</div>' + "".join(f"<p>{p}</p>" for p in ps) + "</div></div>")
+                  f'<div class="who"><b>AIVyzkumnik</b>{t}</div>' + "".join(f"<p>{p}</p>" for p in ps) + "</div></div>")
     return s
 
 
@@ -522,7 +522,7 @@ def mv9():
               '<div><b>Jeden mechanismus jednou</b>Vektor, který váží úsporu i její část, je odmítnut jménem a dostane dvě rodiny; chybějící součást je rozsah, ne skóre.</div>'
               '<div><b>Vedle mapy budoucností</b>Řádky mapy budoucností jsou losy modelu, řádky této mapy váhy lidí; nikdy v jedné mapě. Metoda má vlastní zápis v Metodice, interní do schválení.</div></div>')
     conv = ada("8. 11.", [
-        ("ada", "10:12", [f"Váhy „finance 0,5 · provoz 0,3 · logistika 0,2“ přes všechno jsem <b>odmítla</b>: úspora už provoz a dopravu drží, počítaly by se dvakrát. Nabízím dvě rodiny: úsporu proti tomu, co model nepočítá, a části úspory proti sobě."]),
+        ("ada", "10:12", [f"Váhy „finance 0,5 · provoz 0,3 · logistika 0,2“ přes všechno jsem <b>odmítl</b>: úspora už provoz a dopravu drží, počítaly by se dvakrát. Nabízím dvě rodiny: úsporu proti tomu, co model nepočítá, a části úspory proti sobě."]),
         ("me", "A kdo vede?", None),
         ("ada", "10:13", [f"V rodině a pod vahami finanční ředitelky <b>{e(short_cv[owner['first']])}</b> ({cz(owner['centre'][owner['first']], 2)}); v rodině b pod zadáním (LOG · b) {e(short_cv[log['first']])} v {pct(log['share'][log['first']])} losů vějíře. Dnes ale branami neprojde nikdo: pravidlo čeká na stanovisko úřadů.",
                           "Jsou to preference. Do zprávy to patří do „Co by závěr změnilo“, ne do doporučení."]),

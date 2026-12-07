@@ -89,8 +89,8 @@ a{color:var(--signal);text-decoration:none}a:hover{color:var(--shover);text-deco
 class Component extends DCLogic {
 renderVals() {
   const B = [
-    ['Z1', 'Z1Start', 'Začátek', 'Jedno povinné pole a podklady; Ada z textu vyčte, co už ví, a navrhne, které další podklady by pomohly a kam půjdou.', 'Velis'],
-    ['Z2', 'Z2Triage', 'Triáž', 'Ada rozepíše Zadání v 8 částech, každou se zdrojem a s tím, kam půjde; otázky seřazené podle toho, jak moc mohou změnit doporučení, první tři otevřené.', 'Velis'],
+    ['Z1', 'Z1Start', 'Začátek', 'Jedno povinné pole a podklady; AIVyzkumnik z textu vyčte, co už ví, a navrhne, které další podklady by pomohly a kam půjdou.', 'Velis'],
+    ['Z2', 'Z2Triage', 'Triáž', 'AIVyzkumnik rozepíše Zadání v 8 částech, každou se zdrojem a s tím, kam půjde; otázky seřazené podle toho, jak moc mohou změnit doporučení, první tři otevřené.', 'Velis'],
     ['Z3', 'Z3Decision', 'Rozhodnutí a pravidlo', 'Rozhodnutí, osm lokalit a nákup, čtyři omezení; pravidlo finanční ředitelky se čtyřmi podmínkami zapsané 2. 11. 2026; záznam výkladu podmínky bez pravděpodobnosti.', 'ChemVitro · typ 2'],
     ['Z4', 'Z4Analyses', 'Analýzy do zprávy', 'Perspektivy a jejich složky místo katalogu: finanční, strategická, provozní, obchodní, logistická, prostředí a povolování, lidé; prázdná perspektiva to říká.', 'Velis'],
     ['Z5', 'Z5Model', 'Části modelu', 'Náklady zásobování 2027–2044, osm lokalit a nákup, časová osa, hranice modelu, soubory → čísla, předpoklady s ručitelem, souvislosti, co může verdikt otočit.', 'ChemVitro · typ 2'],
@@ -122,7 +122,7 @@ renderVals() {
     ['MV6', 'MV6Catalogue', 'Katalog analýz', 'Všechny analýzy v sedmi skupinách. Zaparkováno: MVP čte perspektivy, ne katalog.', 'MVP · zaparkováno'],
   ];  return {
     theme: this.props.theme ?? 'light',
-    steps: [['1 · Popis', 'Vlastními slovy', 'Jedno pole a podklady. Nic jiného není povinné.', 'Z1Start'], ['2 · Triáž', 'Ada rozepíše Zadání', 'Osm částí se zdrojem a otázky podle toho, jak moc mohou změnit doporučení. Rozhoduje výzkumník.', 'Z2Triage'], ['3 · Rozhodnutí', 'Rozhodnutí, cíl, riziko', 'Co se rozhoduje a proč, zda je potřeba výpočet, možnosti a omezení, pravidlo s mezí rizika, provedení.', 'Z3Decision'], ['4 · Analýzy', 'Co zpráva zahrne', 'Analýzy do zprávy podle rozhodnutí: co potřebují a do které kapitoly půjdou.', 'Z4Analyses'], ['5 · Model', 'Jen s výpočtem', 'Veličina, horizont, hranice, data a předpoklady s ručitelem.', 'Z5Model'], ['6 · Připravenost', 'Předání', 'Kontrola R1–R7, pak Data a Předpoklady převezmou, co Zadání ustálilo.', 'Z7Ready']].map(([n, t, d, f]) => ({ n, t, d, href: f + '.dc.html' })),
+    steps: [['1 · Popis', 'Vlastními slovy', 'Jedno pole a podklady. Nic jiného není povinné.', 'Z1Start'], ['2 · Triáž', 'AIVyzkumnik rozepíše Zadání', 'Osm částí se zdrojem a otázky podle toho, jak moc mohou změnit doporučení. Rozhoduje výzkumník.', 'Z2Triage'], ['3 · Rozhodnutí', 'Rozhodnutí, cíl, riziko', 'Co se rozhoduje a proč, zda je potřeba výpočet, možnosti a omezení, pravidlo s mezí rizika, provedení.', 'Z3Decision'], ['4 · Analýzy', 'Co zpráva zahrne', 'Analýzy do zprávy podle rozhodnutí: co potřebují a do které kapitoly půjdou.', 'Z4Analyses'], ['5 · Model', 'Jen s výpočtem', 'Veličina, horizont, hranice, data a předpoklady s ručitelem.', 'Z5Model'], ['6 · Připravenost', 'Předání', 'Kontrola R1–R7, pak Data a Předpoklady převezmou, co Zadání ustálilo.', 'Z7Ready']].map(([n, t, d, f]) => ({ n, t, d, href: f + '.dc.html' })),
     boards: B.map(([id, f, t, d, c]) => ({ id, t, d, c, href: f + '.dc.html' })), boardCount: B.length,
     prin: [
       ['ph ph-target', 'Začít rozhodnutím', 'Co se rozhoduje, kdo a do kdy, mezi čím. Studie bez rozhodnutí je zvědavost.'],

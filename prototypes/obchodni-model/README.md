@@ -1,5 +1,10 @@
 # AIA Obchodní model – prototyp, 8 Nov 2026 (version 66)
 
+**Renamed in the repo, 7 Dec 2026.** The Lead's example name in these files is AIVyzkumnik; it was Ada (the
+owner, 7 Dec: "lets get rid of the name Ada, lets call it AIVyzkumnik"). The rename was made here, not in the live
+artifact: the artifact and the images under `reference/` still show Ada, and an export made before the artifact is
+renamed too would bring the old name back.
+
 This is the business-decision study's Design canvas. It is the prototype of the pivot that ADR 0046 records
 (`docs/architecture/adr/0046-business-decisions-pivot.md`, Proposed, in
 [AiAnalytics-AIA/AIA#1150](https://github.com/AiAnalytics-AIA/AIA/pull/1150) until it merges). It shows:
@@ -28,7 +33,7 @@ boards, their titles, sizes and positions, and their order.
 ## What it shows
 
 Every study board carries the same nine-step navigator: Zadání (with its sub-steps), Data, Rešerše, Předpoklady, Model,
-Výsledky, Sociomapa, Osnova zprávy and Zpráva. Each also carries a collapsible Lead pane (Ada; a CSS checkbox, `#leadx`)
+Výsledky, Sociomapa, Osnova zprávy and Zpráva. Each also carries a collapsible Lead pane (AIVyzkumnik; a CSS checkbox, `#leadx`)
 and a ⋯ menu per stage. Since version 51 the canvas has one row per phase of the navigator, in the order a study walks
 through them, and each board's arrows at the bottom follow that order (Z1 → … → M6 Zpráva):
 
@@ -43,7 +48,7 @@ through them, and each board's arrows at the bottom follow that order (Z1 → �
 
 The board codes keep the row they were first drawn in (Z, M, MV, SI), so every link and file name still resolves.
 
-- **Zadání (Z0–Z7).** Free text and files come first. Ada then triages the brief into eight parts. Next come the shared
+- **Zadání (Z0–Z7).** Free text and files come first. AIVyzkumnik then triages the brief into eight parts. Next come the shared
   core (the decision, the options, a rule with its threshold and risk bound) and the analyses the report will include
   (Z4, the framework picker). Then the model's parts and the hand-off.
 - **The model study (M1–M6).** Data, assumptions, the model, and the results in six tabs: Rozhodnutí, Finance,
@@ -71,8 +76,8 @@ walkthrough, W1-W28, the full record in `.planning/evidence/pivot-walkthrough-20
   výpočet?" in the decision core (Z3); triage asks every question that matters, the first three open, with
   no crown amount; Z7 hands to Data, Předpoklady, Model and Zpráva.
 - **Data and Rešerše (v11):** no data class on screen ("Důvěrný"); source tiers named Úřední / Oborový /
-  Ostatní; recall shown as the method's tested level; "Požádat Adu o Deep Research…" instead of a stage start.
-- **Předpoklady and Model (v11):** distributions by source, a "Souvislosti" table Ada proposes, people as
+  Ostatní; recall shown as the method's tested level; "Požádat AIVyzkumnika o Deep Research…" instead of a stage start.
+- **Předpoklady and Model (v11):** distributions by source, a "Souvislosti" table AIVyzkumnik proposes, people as
   guarantors, a fixed contractual fee, the discount rate and tax as fixed parameters, wage growth, own
   operations rising with wages.
 - **Výsledky, Osnova and Zpráva (v11):** the median with its interval leads; NPV after tax beside before tax;
@@ -85,7 +90,7 @@ walkthrough, W1-W28, the full record in `.planning/evidence/pivot-walkthrough-20
   MV2 and MV4, Z7's note on R1-R7, and the rule halves of MV1's, MV2's, MV2b's and MV4's footnotes. Kept what
   states facts about the case: legends, provenance lines, M8's reading, MV3's never-claim list, the report's
   grade legend. The "Obchodní model" and "Výzkum" tags wrap inside their pill instead of spilling out (Z1), and
-  Ada's mark sits before each framework's name on Z4, so every row lines up.
+  AIVyzkumnik's mark sits before each framework's name on Z4, so every row lines up.
 
 - **v13:** the NPV median and interval labelled "odhad (interní)" on MV4 3.1, in M6's Finance paragraph and in M4b's header, apart from IRR and payback, which stay "výpočet" (W21; Codex's review of #1152).
 
@@ -108,7 +113,7 @@ client's documents and three, starred, that Rešerše would find (fictional here
 room): each indicator's scale is a strip of bands or situations showing the range, the score and the options that
 fell in it, with one boundary rule (a value on a boundary takes the better score; `tools/look.json`, checked against
 the specs). PESTEL, Porter's five forces and SWOT each have their own grid, every finding a card linked to the
-indicator it feeds. The steps are a timeline, Ada's pane starts closed and the page uses the full width. SI3 and SI4's maps (v32, the owner: "use the real sociomap 5 engine renders in their full form") are AIA's
+indicator it feeds. The steps are a timeline, AIVyzkumnik's pane starts closed and the page uses the full width. SI3 and SI4's maps (v32, the owner: "use the real sociomap 5 engine renders in their full form") are AIA's
 own: `tools/engine_maps.py` runs `compute_object_map` under `AIA_SOCIOMAP_V5` on two ratings tables per board (the
 indicators as rows, the cloud method's profile; and the 2 000 futures as rows) and draws each map with
 `signed_off_snapshots`, the report's renderer (top, 3D, and the futures as respondents), into JPEGs uploaded to the

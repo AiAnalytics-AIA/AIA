@@ -1,5 +1,10 @@
 # Settings prototype, 28 Oct 2026
 
+**Renamed in the repo, 7 Dec 2026.** The Lead's example name in these files is AIVyzkumnik; it was Ada (the
+owner, 7 Dec: "lets get rid of the name Ada, lets call it AIVyzkumnik"). The rename was made here, not in the live
+artifact: the artifact and the images under `reference/` still show Ada, and an export made before the artifact is
+renamed too would bring the old name back.
+
 A snapshot of the Design canvas "AIA Nastavení – prototyp" in the owner's second account
 (<https://claude.ai/artifact/8bHnTkAJNiPNgGcYTzQqLS>), exported on 28 Oct 2026. The 27 Oct export came
 from the first account's canvas (<https://claude.ai/artifact/8W9LR8Ju9BWnR5JACmiWv7>). That export replaced the 26 Oct snapshot, `prototypes/settings-v99/` (v99), which is in git history. Design reference only, no product code; every client, person and number is fictional.

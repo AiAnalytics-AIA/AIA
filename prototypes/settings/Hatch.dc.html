@@ -143,7 +143,7 @@
         <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
           <h2>Jak se bude jmenovat?</h2>
           <p class="muted">Bude vás provázet všemi studiemi a učit se, jak pracujete.</p>
-          <div><label class="lbl" for="nm">Jméno</label><input class="in" id="nm" type="text" maxlength="40" placeholder="Např. Ada" value="{{name}}" onChange="{{setName}}"><span class="cap">{{nameCount}} / 40</span></div>
+          <div><label class="lbl" for="nm">Jméno</label><input class="in" id="nm" type="text" maxlength="40" placeholder="Např. AIVyzkumnik" value="{{name}}" onChange="{{setName}}"><span class="cap">{{nameCount}} / 40</span></div>
           <div class="ideas"><span class="cap">Nápad:</span><sc-for list="{{nameIdeas}}" as="n" hint-placeholder-count="4"><button class="ch2" type="button" onClick="{{n.pick}}">{{n.l}}</button></sc-for></div>
         </sc-if>
         <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
@@ -210,7 +210,7 @@ class Component extends DCLogic {
       s0: s.step === 0, asking: s.step >= 1 && s.step <= 4, start: () => this.setState({ step: 1 }), lvl: [36, 56, 40, 24, 10, 0, 0, 0][s.step], s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, hatching: s.step === 5, review: s.step === 6, hatched: s.step === 7, accept, redo, notDone: s.step >= 1 && s.step <= 4,
       bars: [1, 2, 3, 4].map((i) => ({ cls: i <= s.step ? 'on' : '' })), stepLabel: 'Krok ' + Math.min(s.step, 4) + ' ze 4',
       name: s.name, nameCount: s.name.length, setName: (e) => this.setState({ name: e.target.value.slice(0, 40) }),
-      nameIdeas: ['Ada', 'Emmy', 'Bayes', 'Laplace'].map((l) => ({ l, pick: () => this.setState({ name: l }) })),
+      nameIdeas: ['AIVyzkumnik', 'Emmy', 'Bayes', 'Laplace'].map((l) => ({ l, pick: () => this.setState({ name: l }) })),
       nameOr: nm, nameOr2: s.name.trim() ? s.name.trim() + 'ovi' : 'Vedoucímu',
       brief: s.brief, setBrief: (e) => this.setState({ brief: e.target.value.slice(0, 1500) }),
       about: s.about, setAbout: (e) => this.setState({ about: e.target.value.slice(0, 2000) }),

@@ -90,7 +90,7 @@ závěr změnilo", not into the recommendation; shares are shares of tested sett
 ## Sessions
 
 Each session owns the boards named; nobody edits another's boards. New boards keep the frame of MV3
-(`MV3SystemMap.dc.html`): the nine-step navigator, Ada's collapsible pane (`#leadx`, closed), header, `.zseq` arrows.
+(`MV3SystemMap.dc.html`): the nine-step navigator, AIVyzkumnik's collapsible pane (`#leadx`, closed), header, `.zseq` arrows.
 Board codes and file names of existing boards stay. `tools/` under this folder shows how boards are generated from
 specs and how the real `aia-sociomap-5` engine draws maps (`engine_maps.py`, `build.py`).
 
