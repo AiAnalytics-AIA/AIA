@@ -63,13 +63,13 @@ in the plan named:
 | W4 | Zadání | "Potřebuje rozhodnutí výpočet?" is asked in the decision core; the model steps appear only on yes | `decision-brief#DB3`, `research-findings-stage#FND1` |
 | W5 | Zadání | The study's badge reads "Výzkum", with "Obchodní model" once the model is on | canvas v10 |
 | W6 | Data | A data contract and its quality report are accepted on the Data step (D-37's Zadání drawer superseded) | `client-data-in-analysis#10` |
-| W7 | Data | A number from a client's document: Ada proposes it with its page, code checks it is literally on that page, the researcher accepts | `client-data-in-analysis#11` |
+| W7 | Data | A number from a client's document: AIVyzkumnik proposes it with its page, code checks it is literally on that page, the researcher accepts | `client-data-in-analysis#11` |
 | W8 | Data | An estimate from client rows is a Metodika method, internal until registered | `client-data-in-analysis#12` |
 | W9 | Rešerše | A source's credibility tier is named Úřední / Oborový / Ostatní, never A/B/C | `deep-research-v2#DRV5` |
 | W10 | Rešerše | A rating beside a cited quote (Porter's force strength) is the researcher's labelled judgement | `analysis-frameworks` |
 | W11 | Rešerše | A run shows citation accuracy and unsupported claims; recall is the method's tested level, never per run | `deep-research-v2#DRV4` |
 | W12 | Rešerše | A paid Deep Research run starts only from the Lead's priced card, never from a stage | the workbench rule (#550) |
-| W13 | Předpoklady | Ada proposes inputs that move together, with a strength and a reason; the researcher accepts each; independence is stated | `cost-model-study#CR3` |
+| W13 | Předpoklady | AIVyzkumnik proposes inputs that move together, with a strength and a reason; the researcher accepts each; independence is stated | `cost-model-study#CR3` |
 | W14 | Předpoklady | Each input's distribution follows its source: client data, its estimate; a person's range, PERT; people who disagree, a mixture | `cost-model-study#CR3` |
 | W15 | Předpoklady | A guarantor is a person at the client; a value fixed by contract is fixed unless the contract allows a change | `cost-model-study#CR2` |
 | W16 | Předpoklady | The discount rate is a fixed study parameter with its guarantor; Výsledky shows the verdict at other rates | `cost-model-study#CR2` |
@@ -278,7 +278,7 @@ In Zadání the researcher also chooses which analysis frameworks the study incl
 SOM, and any and all relevant business/ operations/ accounting frameworks for the deep research and lead
 researcher to include into the report"). The groups are strategy and market, finance and accounting,
 operations, logistics, corporate governance and enterprise architecture, with the portfolio frameworks
-after the MVP. Ada proposes a set for each decision type ("Ada proposes per decision"), and every point a
+after the MVP. AIVyzkumnik proposes a set for each decision type ("AIVyzkumnik proposes per decision"), and every point a
 framework holds is a cited finding, a client-data number, a model result or a named expert's score
 ("Sourced points only"). The one exception is the researcher's own judgement (A3: "Allow, labelled"): a
 point may be it, printed with its own grade and its author's name, never mixed with sourced points. The selection drives Deep Research's plan, the model's views, the expert forms

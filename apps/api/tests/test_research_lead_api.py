@@ -167,11 +167,11 @@ def test_hatching_by_the_model_is_refused_by_name_until_it_has_a_payer(
     """lead-identity LI1: no payer outside a client exists yet, so asking is refused before
     anything is sent or kept, and no code writes the files instead."""
     asked = researcher.post(
-        "/api/v1/lead/hatches", json={"name": "Ada", "traits": _TRAITS, "brief": "Věcně."}
+        "/api/v1/lead/hatches", json={"name": "AIVyzkumnik", "traits": _TRAITS, "brief": "Věcně."}
     )
     assert asked.status_code == 409 and asked.json()["code"] == "lead_hatch_unavailable"
     assert researcher.get("/api/v1/lead").json()["pending_hatch"] is None
-    wrong = researcher.post("/api/v1/lead/hatches", json={"name": "Ada", "traits": {}})
+    wrong = researcher.post("/api/v1/lead/hatches", json={"name": "AIVyzkumnik", "traits": {}})
     assert wrong.status_code == 422
 
 

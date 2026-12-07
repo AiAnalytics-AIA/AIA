@@ -2,9 +2,9 @@
 status: planned
 chunks:
   - "[ ] DB0. The business Zadání as data: the eight parts (decision and goal; options and constraints; rule and risk; customers; data and uncertainties; execution and output; analyses, through analysis-frameworks; the model's parts), each with its source citation and the step it hands to; the decision core's fields and the model switch \"Potřebuje rozhodnutí výpočet?\"; revision-checked on the study's working copy (artifact-brief, working-copy-edit-ops); one fixture read by Python and TypeScript"
-  - "[ ] DB1. Popis (board Z1): the one required field, files kept as the client's sources in the study's Vstupy folder (study-files#SF6), Ada's \"Co ještě pomůže\" suggestions; a missing file stays an open item and later becomes a wide-range assumption"
-  - "[ ] DB2. Triage as an ordinary Lead turn (board Z2): the eight parts proposed with their sources, each accepted, edited or dropped (ADR 0026); options Ada adds marked as hers; every question that matters, ordered by importance, the first three open and the rest under \"Další otázky (n)\" (W2); each question's reason in words, never a crown amount (W3)"
-  - "[ ] DB3. The decision core (board Z3): decision, owner, deadline and goal; options and constraints, which become the model's variants; the rule (measure, threshold, risk limit) recorded before the first computation, any change recorded and marked in the report (cost-model-study#CR7, M-4); objectives that each serve the decision; how certain the answer must be; the model switch, Ada proposing and the researcher confirming, the model steps shown only on yes (W4)"
+  - "[ ] DB1. Popis (board Z1): the one required field, files kept as the client's sources in the study's Vstupy folder (study-files#SF6), AIVyzkumnik's \"Co ještě pomůže\" suggestions; a missing file stays an open item and later becomes a wide-range assumption"
+  - "[ ] DB2. Triage as an ordinary Lead turn (board Z2): the eight parts proposed with their sources, each accepted, edited or dropped (ADR 0026); options AIVyzkumnik adds marked as its own; every question that matters, ordered by importance, the first three open and the rest under \"Další otázky (n)\" (W2); each question's reason in words, never a crown amount (W3)"
+  - "[ ] DB3. The decision core (board Z3): decision, owner, deadline and goal; options and constraints, which become the model's variants; the rule (measure, threshold, risk limit) recorded before the first computation, any change recorded and marked in the report (cost-model-study#CR7, M-4); objectives that each serve the decision; how certain the answer must be; the model switch, AIVyzkumnik proposing and the researcher confirming, the model steps shown only on yes (W4)"
   - "[ ] DB4. Readiness R1-R7 (board Z7): R1-R5 checked by code and holding the hand-off, R6-R7 the Lead's advice holding nothing; chips under the stage header, each opening its detail"
   - "[ ] DB5. The hand-off: what Data, Předpoklady, Model and Zpráva take over, each as a proposal, nothing overwritten; a later edit of Zadání offered to the steps downstream as a proposal"
   - "[ ] DB6. The journey: the fictional Velis brief from one sentence to its hand-off at 1440, 1100, 768 and 390 px on the scripted Lead; zero paid calls"
@@ -28,11 +28,11 @@ Analýzy, Model (only with a model) and Připravenost.
 
 ## Rules
 
-- **Models propose, a person accepts.** Ada proposes parts, options and questions; nothing is accepted on
+- **Models propose, a person accepts.** AIVyzkumnik proposes parts, options and questions; nothing is accepted on
   its own.
 - **The rule comes first.** The measure, threshold and risk limit are recorded before the first
   computation, and the report says which way the result fell.
-- **No number Ada made up.** Triage gives its reasons in words; a value of information in Kč appears only
+- **No number AIVyzkumnik made up.** Triage gives its reasons in words; a value of information in Kč appears only
   on Výsledky, computed by the model (W3).
 - **The model only when needed.** The model steps and the Model sub-step appear only when the decision
   core says a computation is needed (W4).

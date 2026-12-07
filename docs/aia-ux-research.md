@@ -52,7 +52,7 @@ combines all three. *(read: CLAUDE.md §2, ADR 0015/0016/0024/0026)*
    relate), AI analysis modules, coverage of each research question.
 4. Hand over an approvable report (DOCX/PDF), edited in place, approved as the exact version read.
 5. Keep what they learn about a client: sources, documents, datasets, approved knowledge.
-6. Work with Ada, the Research Lead, who proposes edits and paid jobs and never acts without a yes.
+6. Work with AIVyzkumnik, the Research Lead, who proposes edits and paid jobs and never acts without a yes.
 
 **Core objects.** Organization · Client (workspace, knowledge, sources, profile, rules, budget) · Study
 (research or simulation; working copy, Design Revisions) · Stage (eleven, in six phases) · Run (steps,
