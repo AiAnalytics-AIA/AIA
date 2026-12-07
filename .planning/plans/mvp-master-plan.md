@@ -21,6 +21,8 @@ chunks:
   - "[ ] MP17. The acceptance criteria redefined for the pivot (ADR 0046): docs/migration/mvp-acceptance.md, parity-matrix.json and their tests, the frozen criteria parked and the business-decision criteria written, the tier B allocation re-cut; the owner approves (its own pull request)"
   - "[x] MP18. The pivot recorded (ADR 0046): this register, the execution contracts' waves and the new plans for business decisions, the survey lane parked (2026-11-02)"
   - "[ ] MP19. The survey lane decommissioned once the new MVP passes its acceptance (ADR 0046 decision 2, the owner's \"Archive to a branch\" and \"MVP accepted\"): the lane's code, routes, tests and stored data moved to an archive branch and removed from develop; the panel and the population retired; the parts the new work reuses kept (the Sociomap layout, terrain and determinism, the report engine, the evidence model); the docs PR that follows rewrites CLAUDE.md's map"
+  - "[x] MP20. The MVP line of 7 Dec 2026: every needed card mapped to the chunks that build it, the new chunks written into their plans, estimated and placed in the waves (§ The MVP line)"
+  - "[ ] MP21. The owner confirms or corrects the proposals of § The MVP line (Q-TIE, Q-RESOUT, Q-QAANNEX, the second case's size); each answer applied to the plan it moves"
 ---
 # The MVP master plan
 
@@ -150,7 +152,9 @@ and the population with it (A7-A9, A11; `mvp-master-plan#MP19`).
     assumptions, shown with and without each future's mean; the expert map resamples raters, the unit
     map resamples clusters. Its never-claim list is on screen and in the report. The scenario and
     expert maps show which options win in the same futures and which hedge each other (A6).
-  - M-9: the report says only what the closed report outline holds. An unverified point cannot enter it.
+  - M-9: the report says only what the closed report outline holds. An unverified point cannot leave its stop;
+    a statement the closed outline does not hold is marked and recorded with the approval, never blocking it
+    (the owner, Q-BLOCK b, 2026-12-07; `report-delivery#RD15`).
   - M-10: the whole fictional Velis journey runs over HTTP and in a browser on recorded doubles, with zero
     paid calls, within the study's spend limit.
 
@@ -185,6 +189,161 @@ build and production keep their waves, minus their parked chunks.
 
 **Open:** the methodology owner's ten statistical questions, with the SOMECS check
 (`sociomapa-systemu#SYS0`).
+
+## The MVP line (2026-12-07)
+
+**Status: written 7 Dec 2026 from the owner's answers on the AIA MVP Map's Decisions tab** (stored there as
+`q:<ID>` marks, each "chosen by Nigel on a thread card, 7 Dec 2026"). The MVP line is the map's set of cards:
+what the ChemVitro study (`prototypes/obchodni-model/MVP-SCOPE.md`, the scope record of 9 Nov) cannot do
+without, plus what the owner already put in. This section is the one place that says which plan chunk builds each
+needed card, what each new piece is estimated at, and in which wave it sits. It does not copy any plan's chunks.
+
+### What the owner answered, and what it moves
+
+| Question | Answer | What it moves in the plans |
+|---|---|---|
+| Q-SPINE | a: the line stands | nothing; the line is the MVP |
+| Q-END | b: the MVP ends at a production release | the release path is needed, and the production hardening and the spending check come into the MVP (wave W6) |
+| Q-ACCEPT | c: a known-answer calculation, then ChemVitro, plus a competitor case | `cost-model-study#CR10b` first, ChemVitro second, and a new plan `competitor-analysis` (wave W7); its material does not exist yet (CA0) |
+| Q-GUAR | a: a team member stands behind an input | `cost-model-study#CR2` reworded; the map's walkthrough and W15 to be reworded |
+| Q-WMAP | b: a weight test on every map | the weight-settings map leaves the MVP; `sociomapa-systemu#SYS25` |
+| Q-FINTAB | a: plan the finance table on Výsledky | `cost-model-study#CM10` |
+| Q-CLIENTNAME | a: the client-name rule is needed in the MVP | `deep-research-web-search#57`, `#57a` placed in W2 |
+| Q-MLLOOP | a: registered models in the MVP, a new model only on the owner's click | input-questions-research IQR3 and IQR5 (draft PR #1173); other learning after the MVP |
+| Q-BLOCK | b: an unsupported statement only warns | `report-delivery#RD15`; M-9 reworded (§ The pivot) |
+| Q-COSTSCOPE, Q-MODELSCREEN, Q-CHAPLIB | a: plan and estimate all three | `cost-model-study#CR1b`, `#CP7b`; `research-findings-stage#FND15` |
+| Q-RSTART | closed | answered by the research plan (PR #1173) |
+| Q-PROFILE | the map inputs as the line places them | Budoucnosti, Experti, Jednotky, Čas and the indicator profile |
+| Q-PLANWORDS | a: plan files to the 13 Nov methodology before SYS2 | `sociomapa-systemu#SYS27` in W1 |
+| Q-HEDGE b, Q-TAXADV a, Q-TEMPL, Q-SBIRKA d, Q-SHARE export, Q-XLSX a, Q-FETCH a, Q-MLFIRST a, Q-FIRST a | his marks of 19 Nov confirmed | no plan change, except Q-SBIRKA d in `competitor-analysis#CA5` |
+
+The owner also decided on 7 Dec that Deep Research runs on every study and feeds every model answer (map decisions
+D-RESLOOP and D-NOMODEL; input-questions-research IQR0, draft PR #1173).
+
+### The needed cards and the plans that build them
+
+Status: **built** (on develop), **plan** (every part is a chunk in a plan file on this branch), **wait** (planned,
+but a part waits on an open point or an unmerged pull request). On 7 Dec morning the 41 needed cards read 7 built,
+11 in a plan file, 13 only in the scope record and 10 with a part no plan built. After this section the cost
+decision has **46 needed cards: 7 built, 37 planned, 2 waiting**. The four added are the release path (from
+optional), the production hardening, the spending check and the client-name rule; the weight test on every map
+replaces the weight-settings map.
+
+| Step | Card | Status | Built by | Note |
+|---|---|---|---|---|
+| Zadání | The decision, its options and the client's frozen rule | plan | decision-brief#DB0, #DB3, #DB3b; research-findings-stage#FND1; cost-model-study#CP3, #CR7 | tie treatment proposed (Q-TIE) |
+| Zadání | Readiness checks, then the hand-off to later steps | plan | decision-brief#DB4, #DB5, #DB6 | now in W2 |
+| Data | Client files kept once, read and previewed | built | client-knowledge-lifecycle#K2a, #K2c; client-data-in-analysis#8a |  |
+| Data | A data contract per table, accepted on Data | plan | client-data-in-analysis#2, #2a, #3, #3a, #3b, #10 |  |
+| Data | Every data problem decided; conversions and cost scope declared | plan | client-data-in-analysis#13; cost-model-study#CR1b | Q-COSTSCOPE a |
+| Data | Numbers from client documents, checked on their page | plan | client-data-in-analysis#11 |  |
+| Data | Client numbers admitted and labelled 'z dat klienta' | wait | client-data-in-analysis#0, #1, #5, #7; cost-model-study#CP9 | waits on the admission rule (Q-CLIENTNUM) |
+| Rešerše | Approved settings and client rule before paid research | built | deep-research-web-search#1, #40-#44, #52, #53 |  |
+| Rešerše | Run web research and read quoted findings | built | deep-research-web-search (19 chunks, built) |  |
+| Rešerše | Start research on the decision's own questions | wait | input-questions-research#IQR0-#IQR6 (draft PR #1173) | waits on PR #1173; IQR3 and IQR5 on the question layer in the repo (Q-MASTERSW) |
+| Rešerše | Type public and legal values with source and state | plan | deep-research-v2#DRV1, #DRV3, #DRV5 | now in W3 |
+| Rešerše | Research that names the client's market, or explains a result | plan | deep-research-web-search#57, #57a; input-questions-research#IQR0 | moved in: Q-CLIENTNAME a |
+| Předpoklady | One inputs table with sources and guarantors | plan | cost-model-study#CP1, #CP1b, #CR0, #CR2, #CM7; decision-brief#DB3b; legal-context#LGL3 | guarantor = a team member (Q-GUAR a) |
+| Předpoklady | Inputs computed from the client's files | plan | cost-model-study#CP4, #CR3b |  |
+| Předpoklady | Ranges and spreads, with gaps never filled in | plan | cost-model-study#CR0, #CR1, #CR2, #CR3; decision-brief#DB1 |  |
+| Předpoklady | Declared links between inputs, drawn together | plan | cost-model-study#CR3 |  |
+| Model | The site model, kept in the study and frozen | plan | cost-model-study#CP1, #CP2, #CP3, #CP7, #CM7, #CM8 |  |
+| Model | See the model and its inputs on screen | plan | cost-model-study#CP7, #CP7b, #CM8 | Q-MODELSCREEN a |
+| Model | Run thousands of futures, the same every time | plan | cost-model-study#CP2, #CP5, #CP6, #CP10, #CR3, #CM8 |  |
+| Model | Estimates stay internal until their method is approved | plan | cost-model-study#CP10, #CM6, #CR9, #CR10, #CR10b; report-delivery#RD0, #RD13 |  |
+| Výsledky | Headline results as a middle value with its range | plan | cost-model-study#CP8, #CR3, #CR8 |  |
+| Výsledky | The client's rule gives the verdict, at three rates | plan | cost-model-study#CR2, #CR3, #CR7, #CR7b, #CM8; decision-brief#DB3b |  |
+| Výsledky | What further information is worth, by the client's rule | plan | cost-model-study#CR6, #CR6b |  |
+| Sociomapa | Maps declared first, approved, never the recommendation | plan | sociomapa-systemu#SYS0, #SYS12, #SYS26 |  |
+| Sociomapa | Planted-answer tests each map must pass | plan | sociomapa-systemu#SYS0, #SYS1, #SYS1b |  |
+| Sociomapa | Futures map, its stability test and shared-failure table | plan | sociomapa-systemu#SYS7, #SYS8, #SYS9, #SYS9b |  |
+| Sociomapa | Weights tested on every map, and crossed with futures | plan | sociomapa-systemu#SYS25 | moved in, the weight test only: Q-WMAP b |
+| Sociomapa | Maps on the Sociomapa step and in the report | plan | cost-model-study#CS5; research-findings-stage#FND1, #FND10 |  |
+| Osnova | The outline as chapters and short points | plan | research-findings-stage#FND0, #FND15; situation-reports#RC1 | Q-CHAPLIB a |
+| Osnova | Every point shows what stands behind it | plan | research-findings-stage#FND0, #FND2; cost-model-study#CP8, #CP8b; analysis-frameworks#AF0 |  |
+| Osnova | Research findings and model results become candidate points | plan | research-findings-stage#FND3, #FND16 | what a result hands over proposed (Q-RESOUT) |
+| Osnova | Linked tables and the model's three chart types | plan | research-findings-stage#FND4; cost-model-study#CP8 |  |
+| Osnova | Close stops; an unsourced point holds the hand-off | plan | research-findings-stage#FND8 |  |
+| Report | Czech draft written from the closed outline | plan | research-findings-stage#FND9, #FND13; report-delivery#RD5a, #RD11; cost-model-study#CP8, #CR9 |  |
+| Report | A grade and a source beside every number | plan | cost-model-study#CP8, #CP8b, #CP10, #CR8; research-findings-stage#FND13; artifact-report#RPT8a |  |
+| Report | Check, approve and download one exact version | plan | research-findings-stage#FND9; report-delivery#RD1, #RD3, #RD7, #RD15 | warns, never blocks (Q-BLOCK b) |
+| Lead | The workbench, the Lead and the saved draft | built | working-copy-edit-ops#WCE1, #WCE7c, #WCE7d1 |  |
+| Lead | Paid work quoted, held and confirmed first | built | lead-orchestration#LO1, #LO15 |  |
+| Workspace | Client files, Settings and the approval ledger, as built | built | (as built) |  |
+| Workspace | Client material reaches AI only over approved routes | built | (as built) |  |
+| Platform | Nine business steps replace the survey stages | plan | research-findings-stage#FND1 |  |
+| Platform | Agreed defaults on record; changes mark results stale | plan | cost-model-study#CR0; report-delivery#RD14; research-findings-stage#FND8, #FND17; client-data-in-analysis#9 |  |
+| Platform | ChemVitro proven: known answers, planted mistakes, recorded journey | plan | mvp-master-plan#MP17; cost-model-study#CR10b; mvp-acceptance-harness#5, #6, #10 | Q-ACCEPT c; the second case is competitor-analysis#CA11 |
+| Platform | A live run, then one checked production release | plan | mvp-acceptance-harness#7, #11, #12; production-environment#PE1a-#PE1f, #PE2, #PE5, #PE8, #PE9a, #PE9b, #PE10 | moved to needed: Q-END b |
+| Platform | Production hardened before the first real client | plan | production-environment#PE4, #PE11, #PE12; mvp-acceptance-harness#18; architecture-enforcement#12 | moved in: Q-END b |
+| Platform | Spending checked against the ledger and cloud bill | plan | develop-spend-attribution#3, #4, #5b, #6; deep-research#4; client-budget#CB5; production-environment#PE7 | moved in: Q-END b |
+
+**The second acceptance case** (Q-ACCEPT c) needs six more cards, all built by `competitor-analysis`: **52 needed
+cards in all**, 5 planned and 1 waiting on the case material.
+
+| Step | Card | Status | Built by | Note |
+|---|---|---|---|---|
+| Zadání | Study types and a ranking rule for competitor comparisons | plan | competitor-analysis#CA1, #CA2 | second case (Q-ACCEPT c) |
+| Zadání | Competitor study set-up: steps by type, level, perspective | plan | competitor-analysis#CA1, #CA2 | second case |
+| Rešerše | Company, tender and land registers fetched automatically | plan | competitor-analysis#CA4, #CA5 (public-data-routes#PDR0, #PDR6, #PDR7) | second case; the other registers stay optional |
+| Výsledky | Competitor study: ranking, profiles, price gaps and ratios | plan | competitor-analysis#CA7, #CA9 | second case |
+| Sociomapa | Financial-profile map; the Lead proposes each map's set-up | plan | competitor-analysis#CA8 | second case; soc-50 and soc-58 stay after |
+| Platform | Competitor analysis as a second study type | wait | competitor-analysis#CA0, #CA1, #CA3, #CA10, #CA11 | second case; waits on the case material (CA0) |
+
+### The waves, re-cut
+
+The scope record's five waves (MVP-SCOPE.md § 7, session-days, three build sessions) keep their content and names;
+the additions are placed where their predecessors are. Two waves are new: **W6 · Produkce** (Q-END) and
+**W7 · Druhý případ** (Q-ACCEPT c). Each estimate is set against a comparable chunk; the basis is in the plan that
+owns the chunk.
+
+| Wave | Scope record | Added on 7 Dec | Total |
+|---|---|---|---|
+| **W1 · Smlouvy a Data** | 24-34 | DB3b tie treatment (inside DB3b) 0-1; SYS26 row source and rule beside the map 1-2; SYS27 plan wording to the 13 Nov method 1-2 | **26-39** |
+| **W2 · Vstupy a Model** | 24-35 | CR1b cost-scope check 2-3; FND17 impact rule for the business steps 3-4; DB4, DB5, DB6 checks, hand-off, journey 5-8; CP7b screens, part 1: inputs table, Data contract state 3-4; IQR0, IQR2 research on every study 4-6; web search #57, #57a client name kept out of queries 2-3 | **43-63** |
+| **W3 · Budoucnosti a Rozhodnutí** | 23-33 | CM10 finance table on Výsledky 2-3; CP7b screens, part 2: timeline, cost items 2-3; DRV1, DRV5 and typed entry from a quote 7-10; IQR1, IQR4 research needs, findings to Rešerše 4-6 | **38-55** |
+| **W4 · Informace a mapy** | 26-37 | weight-settings map out (scope SYS13 + CS1) -6 to -4; SYS25 weight test on every map 2-3; FND15 chapter library, RC1 included 4-6; FND16 model results into the outline 3-4; IQR3, IQR5, IQR6 research into the models 6-10 | **35-56** |
+| **W5 · Zpráva a přijetí** | 19-29 | RD15 meaning check (warns) 3-5; FND18 quality annex 2-3; tier B live run on develop (harness 7, 11, PE8) 4-5 | **28-42** |
+| **W6 · Produkce** | – | production environment and release (PE1a-PE1f, PE2, PE5, PE9a, PE9b, PE10, harness 12) 12-18; hardening (PE4, PE11 fixes, PE12, harness 18, rate limits) 9-16; spending check (deep-research 4, spend attribution 3, 4, 5b, 6, CB5, PE7) 7-11 | **28-45** |
+| **W7 · Druhý případ** | – | competitor-analysis CA0-CA11 41-63 | **41-63** |
+
+**Build time.** To the production release (W1 to W6): **198-300 session-days**, against 116-168 in the scope
+record. With the competitor case: **239-363**. At three build sessions (15 session-days a week) that is about
+13 to 20 weeks to the release, and about 16 to 24 weeks with the second case; a
+fourth session on W7 once its material exists takes about three weeks off the second figure. The rise comes from
+the production release (28-45), Deep Research on every study (IQR0-IQR6 and the client-name rule, 16-25), the
+second case (41-63) and the gaps no plan built (about 30-45). The waves of the development plan
+(`.planning/mvp-execution-contracts.md`) are not renumbered here; the new chunks are entered in its second table
+with these waves.
+
+**Not estimable yet**, as in the scope record: anything that waits on an open point below.
+
+### Proposals for the owner to confirm
+
+Each is written into its plan as a proposal; the plan builds the proposed default until the owner answers on the
+map.
+
+1. **Q-TIE, how a tie is treated** (`decision-brief` § Added for the MVP line): a tie gives no recommendation
+   between the tied options, the enquiries that would settle it are listed, and one tie-break may be declared
+   before the freeze.
+2. **Q-RESOUT, what a model result hands to the outline** (`research-findings-stage` FND16): per option the
+   verdict and each condition, the middle result with its 90 % range, the chance of beating the reference and the
+   unsettled comparisons; a stale run marks its points stale and reopens their stop.
+3. **Q-QAANNEX, what the quality annex holds** (`research-findings-stage` FND18): nine generated parts, from the
+   state of the inputs to what would change the verdict.
+4. **The second case's size** (`competitor-analysis`): 41-63 session-days, wave W7.
+
+### Still open: not decided here
+
+- **Q-CLIENTNUM** (the methodologist): the rule that admits client numbers; `client-data-in-analysis#0`.
+- **Q-RATERS** (Aram and the methodologist): 5 raters for Vlivy, 12 experts for the expert map.
+- **Q-MASTERSW** (Aram): when the question layer and its models come into the repository; IQR3 and IQR5 wait on it.
+- **Q-DATALIC** (Aram): the licences of the public data behind the models, before the release.
+- **Q-MAPMODELS** (Aram): where the models that place options on the 2D map live.
+- **Q-SYS13**: one id, two works; this branch leaves SYS13-SYS24 to Aram's branch and starts at SYS25.
+- **The competitor case material** (CA0): nobody is named to write it.
+- **ID clash, fixed here:** the scope record's `report-delivery#RD13` (release eligibility) is written as
+  `report-delivery#RD14`, because RD13 already exists.
 
 ## The scope baseline (2026-10-20), for the owner's signature
 
@@ -437,6 +596,7 @@ the disposition, and its owner closes it with a pointer when the receiving plan 
 | `decision-brief` | S1 with S4 | I-1, I-2 (proposed) | **new, 2026-11-02** (ADR 0046 W1-W4): the business Zadání; DB0's contract before any stage screen; reuses `artifact-brief`'s working copy and `cost-model-study#CR7`'s rule |
 | `legal-context` | S2 and the legal counsel the owner names | I-3, I-4 (proposed) | **new, 2026-11-02** (ADR 0046 W19, decision 7): LGL0's scope and disclaimer before any legal point reaches a study; routes through `public-data-routes` |
 | `register-personal-data` | S3 and the legal counsel the owner names | I-3 (proposed) | **new, 2026-11-02** (ADR 0046 decision 7): RPD0 written with counsel before any register field naming a person reaches a study |
+| `competitor-analysis` | the build sessions, after W5 (proposed) | I-5 (proposed) | **new, 2026-12-07**: the second acceptance case (the owner, Q-ACCEPT c); CA0's material first; wave W7 of § The MVP line |
 
 The waves of every chunk are in `.planning/mvp-execution-contracts.md` (the predecessor graph and the table of every other open chunk); this table no longer repeats them, so there is one place to keep true. `tools/master_check.py` fails on an open chunk of these plans with no wave.
 

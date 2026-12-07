@@ -17,6 +17,8 @@ chunks:
   - "[ ] RD11. Deep Research context in the client report: accepted findings as cited context in its research-context chapter, labelled external, never respondent evidence (MVP-26)"
   - "[x] RD12. Export of a run's per-question tables as CSV and XLSX, every cell an admitted claim for the surface (D-41)"
   - "[ ] RD13. A modelled row prints modelováno, never měřeno: the print grade follows the row's origin, whatever its basis or field_grades (OI-103; ADR 0024 amendment 2026-10-26, Q6 (a); W2, before the first client report is delivered)"
+  - "[ ] RD14. Release eligibility as a state apart from document approval (MVP-SCOPE.md § 2.8, review id T3; the scope record called it RD13, an id this plan already uses): předběžné after the independent review, schválené doporučení only on registered methods with every decisive comparison settled, a changed root making its descendants and their approvals stale"
+  - "[ ] RD15. The meaning check before approval (Q-BLOCK answered b, 2026-12-07): wrong percentile wording, rounding that hides a gate failure, an unregistered method, an unsettled comparison stated as settled, text, tables and figures that disagree; each marked at the sentence and recorded with the approval, never blocking"
 ---
 # Report delivery: approval, export and the map snapshot
 
@@ -419,3 +421,16 @@ grades `MEASURED`, with and without `field_grades`.
 - `open-items.md`: CR-5 is closed by `04ed258f` (number it closed, or not at all).
 - `CLAUDE.md` § The map, `CompleteReport` entry: the report card's origin part reads the run's
   origin kinds (fictional, modelled, unknown, mixed), never a fixed "Modelovaná data".
+
+## Added for the MVP line (2026-12-07)
+
+**RD14, release eligibility.** The scope record of 9 Nov (`prototypes/obchodni-model/MVP-SCOPE.md` § 2.8, § 2.9)
+named this work `report-delivery#RD13`, but RD13 here is already the print-grade rule of 26 Oct. It is written as
+RD14; the scope record's RD13 means this RD14. Estimate, with `research-findings-stage#FND8`: **3-4**
+session-days, wave **W5** (§ 7).
+
+**RD15, the meaning check.** The scope record's test "Claim meaning and release" (§ 6) needs it and no plan built
+it. The owner chose on 7 Dec that a statement the closed outline does not hold only warns (Q-BLOCK b), so every
+finding of the check is a warning in the approval dialog, recorded with the approval, the same shape as RD0 and
+RD7. Done when's M-9 is reworded to match (`mvp-master-plan` § The MVP line). Estimate **3-5** session-days (RD7's
+sentence check reused, plus the rules that read numbers and wording), wave **W5**.

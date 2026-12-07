@@ -15,6 +15,10 @@ chunks:
   - "[ ] SYS10. The expert mode: options or competitors scored by named people on criteria, grade MODELLED with the inputs stated; consumed by situation-reports EX1-EX2"
   - "[ ] SYS11. The unit and period modes, only after the suite passes at the methodology owner's thresholds (answer 7): units placed with density above a stated n, periods as a trajectory, failing edges not drawn, regimes only from a declared break; ESTIMATED, INTERNAL_ONLY until registered"
   - "[ ] SYS12. Each mode a Metodika register entry of its own (ADR 0023), INTERNAL_ONLY until approved; the never-claim list as copy on screen and in the report; the name Sociomapa systémů, never SOMECS, and A. Bahbouh's check of the name and the published method's licence recorded before any client reads it (ADR 0046 Q4, A12)"
+  - "[ ] SYS9b. The futures map's shared-failure table and stability test (MVP-SCOPE.md § 2.7, review id G1): the table T8 with its denominators; Spearman on the 28 distances between every two of three settings declared before computing at 0.8 or more; a failure printed as the exemplar prints it, the retained readings tested on their own"
+  - "[ ] SYS25. The weight test on every map (decision SM8; Q-WMAP answered b, 2026-12-07; Done when M-8): what changes when one row weight doubles or halves, run on each map and printed beside it; it replaces the weight-settings map, which leaves the MVP"
+  - "[ ] SYS26. The row source declared before computing (soc-51) and the rule beside the map: where a map's rows come from fixes its type, preparation and test, and the two map types are never merged; each option's pass, fail or unknown on the rule's conditions shown beside the map"
+  - "[ ] SYS27. This plan brought to the methodology of 13 Nov before SYS2 starts (Q-PLANWORDS answered a, 2026-12-07): one engine with its map inputs instead of four modes, the grade odhad instead of MODELLED, 20 000 futures instead of 800, Konkurence and Vlivy named, the weight-settings map removed"
 ---
 # Sociomapa systémů: the Sociomap on business systems
 
@@ -67,3 +71,30 @@ suite planted (SYS1), and each reaches the report outline as a point with its me
   read as an estimate.
 - Regimes are never drawn from 24-36 months without a declared break.
 - The method's validity is never argued from Sociomapping's team-communication evidence (A5).
+
+## Added for the MVP line (2026-12-07)
+
+The owner answered the map's questions on 7 Dec 2026 (`mvp-master-plan` § The MVP line). New chunks start at
+**SYS25**: the scope record of 9 Nov used SYS13 for the weight-settings map, and the branch
+`feature/sociomapa-systemu-decisions` (24 Nov, no pull request yet) uses SYS13 to SYS24 for the statistics built
+after the methodology decisions SM10 to SM18. Those ids are left to that branch (question Q-SYS13). When it merges,
+its SYS13 to SYS24 and these lines sit side by side in the front-matter.
+
+| Chunk | Estimate | Needs | Wave | Basis |
+|---|---|---|---|---|
+| SYS9b | with SYS9 and `cost-model-study#CS5`: 4-5 | SYS9, SYS7 | W4 | MVP-SCOPE.md § 7 |
+| SYS25 | 2-3 | SYS8; each map input | W4 | half of the scope's SYS13 + CS1 (4-6): one test, no new map |
+| SYS26 | 1-2 | SYS12 | W1 | SYS12's feasibility (1-2): a declaration and a panel |
+| SYS27 | 1-2 | the Sociomapa tab of 13 Nov | W1 | a plan rewrite, no code |
+
+**The weight-settings map leaves the MVP (Q-WMAP b).** The scope record's SYS13 (the weight-settings
+configuration, § 4 of the scope record) and `cost-model-study#CS1`'s part for it are not built in the MVP. The
+test on every map (SYS25) is what M-8 asks for. Removing the map takes 4-6 session-days out of W4 and SYS25 puts
+2-3 back.
+
+**The map inputs stay as the line places them (Q-PROFILE, 2026-12-07):** Budoucnosti, Experti, Jednotky, Čas and
+the indicator profile.
+
+**Still open, not decided here.** Q-RATERS: Vlivy needs 5 raters and the expert map 12 experts; whether that
+difference is intended is for A. Bahbouh. Q-MAPMODELS: where the models that place options on the 2D map live and
+when they come into the repository (Aram).
