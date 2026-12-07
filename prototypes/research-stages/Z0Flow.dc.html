@@ -89,15 +89,15 @@ a{color:var(--signal);text-decoration:none}a:hover{color:var(--shover);text-deco
 class Component extends DCLogic {
 renderVals() {
   const B = [
-    ['Z1', 'Z1Start', 'Začátek', 'Jedno povinné pole a podklady; Ada z textu vyčte, co už ví, a navrhne, které další podklady by pomohly a kam půjdou.', 'Velis'],
-    ['Z2', 'Z2Triage', 'Triáž', 'Ada navrhne cestu s důvodem a Zadání v 8 částech, každou se zdrojem a s tím, kam půjde; tři otázky seřazené podle toho, kolik změní doporučení.', 'Velis'],
+    ['Z1', 'Z1Start', 'Začátek', 'Jedno povinné pole a podklady; AIVyzkumnik z textu vyčte, co už ví, a navrhne, které další podklady by pomohly a kam půjdou.', 'Velis'],
+    ['Z2', 'Z2Triage', 'Triáž', 'AIVyzkumnik navrhne cestu s důvodem a Zadání v 8 částech, každou se zdrojem a s tím, kam půjde; tři otázky seřazené podle toho, kolik změní doporučení.', 'Velis'],
     ['Z3', 'Z3Decision', 'Společné jádro', 'Rozhodnutí a cíl firmy, sedm možností a omezení, pravidlo s prahem a mezí rizika, cíle, provedení a výstup. Stav „chybí mez rizika“.', 'Velis'],
     ['Z4', 'Z4Research', 'Cesta Výzkum zákazníků', 'Co potřebujeme vědět → výzkumné otázky; zákazníci Velis ze souhrnu CRM; jak to lidem popsat; ukazatele, které čte model; co dostane Návrh.', 'Velis · výzkum'],
     ['Z5', 'Z5Model', 'Cesta Obchodní model', 'Příspěvek po logistice, horizont a časování, hranice, data (soubor → číslo, dvě chybí), předpoklady s ručitelem, souvislosti, co může výsledek otočit.', 'Velis · model'],
     ['Z6', 'Z6Both', 'Obojí', 'Jedno Zadání založí dvě propojené studie; co každá zdědí a jak výsledek výzkumu vstoupí do modelu.', 'Velis: model + výzkum'],
     ['Z7', 'Z7Ready', 'Připravenost a předání', 'R1–R7 jako čipy a v panelu; předání drží chybějící mez rizika; co převezme Návrh, Vzorek, Data a Zpráva.', 'Velis'],
     ['Z8a', 'Z8aPhone', 'Telefon · začátek', 'Začátek na 390 px.', 'Velis'],
-    ['Z8b', 'Z8bPhone', 'Telefon · triáž', 'Triáž na 390 px: cesta, otázky, návrh Ady.', 'Velis'],
+    ['Z8b', 'Z8bPhone', 'Telefon · triáž', 'Triáž na 390 px: cesta, otázky, návrh AIVyzkumnika.', 'Velis'],
     ['V1', 'KV1Design', 'Výzkum · Návrh a Dotazník', 'Otázky o dopadu +1 dne na dnešní slib Velis, i o kolik méně by lidé nakupovali; sada pro Sociomapu.', 'Velis · výzkum'],
     ['V2', 'KV2Sample', 'Výzkum · Vzorek', '800 AI respondentů s kvótami podle složení zákazníků Velis z CRM.', 'Velis · výzkum'],
     ['V3', 'KV3Results', 'Výzkum · Výsledky', 'Ztracené objednávky 5,8 % proti skutečnému chování 3,9 %; kde a u koho; návrh dvou předpokladů pro model.', 'Velis · výzkum'],
@@ -117,7 +117,7 @@ renderVals() {
   ];
   return {
     theme: this.props.theme ?? 'light',
-    steps: [['1 · Popis', 'Vlastními slovy', 'Jedno pole a podklady. Nic jiného není povinné.', 'Z1Start'], ['2 · Triáž', 'Ada navrhne cestu', 'Výzkum zákazníků, Obchodní model, nebo obojí, s důvodem. Rozhoduje výzkumník.', 'Z2Triage'], ['3 · Jádro', 'Rozhodnutí, cíl, riziko', 'Co se rozhoduje a proč, co chce firma získat, možnosti a omezení, pravidlo s mezí rizika, provedení.', 'Z3Decision'], ['4 · Cesta', 'Části podle cesty', 'Výzkum: co potřebujeme vědět, koho se týká, jak to popsat. Model: veličina, data, předpoklady s ručitelem.', 'Z4Research'], ['5 · Předání', 'Připravenost', 'Kontrola R1–R7, pak Návrh nebo Data převezme, co Zadání ustálilo.', 'Z7Ready']].map(([n, t, d, f]) => ({ n, t, d, href: f + '.dc.html' })),
+    steps: [['1 · Popis', 'Vlastními slovy', 'Jedno pole a podklady. Nic jiného není povinné.', 'Z1Start'], ['2 · Triáž', 'AIVyzkumnik navrhne cestu', 'Výzkum zákazníků, Obchodní model, nebo obojí, s důvodem. Rozhoduje výzkumník.', 'Z2Triage'], ['3 · Jádro', 'Rozhodnutí, cíl, riziko', 'Co se rozhoduje a proč, co chce firma získat, možnosti a omezení, pravidlo s mezí rizika, provedení.', 'Z3Decision'], ['4 · Cesta', 'Části podle cesty', 'Výzkum: co potřebujeme vědět, koho se týká, jak to popsat. Model: veličina, data, předpoklady s ručitelem.', 'Z4Research'], ['5 · Předání', 'Připravenost', 'Kontrola R1–R7, pak Návrh nebo Data převezme, co Zadání ustálilo.', 'Z7Ready']].map(([n, t, d, f]) => ({ n, t, d, href: f + '.dc.html' })),
     boards: B.map(([id, f, t, d, c]) => ({ id, t, d, c, href: f + '.dc.html' })), boardCount: B.length,
     prin: [
       ['ph ph-target', 'Začít rozhodnutím', 'Co se rozhoduje, kdo a do kdy, mezi čím. Studie bez rozhodnutí je zvědavost.'],

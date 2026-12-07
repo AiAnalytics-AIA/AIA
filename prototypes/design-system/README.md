@@ -1,5 +1,10 @@
 # AIA Design System v3.4: export of 28 Oct 2026
 
+**Renamed in the repo, 7 Dec 2026.** The Lead's example name in these files is AIVyzkumnik; it was Ada (the
+owner, 7 Dec: "lets get rid of the name Ada, lets call it AIVyzkumnik"). The rename was made here, not in the live
+artifact: the artifact and the images under `reference/` still show Ada, and an export made before the artifact is
+renamed too would bring the old name back.
+
 The AIA Design System artifact as it stands, exported so another account can use it without access to the live
 artifact. It is a design reference, not product code: nothing in `apps/web` imports it, and every client, study,
 person and number in it is fictional.

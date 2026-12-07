@@ -20,12 +20,12 @@ TRAITS = {"tone": "vecny", "answers": "strucne", "initiative": "ceka", "numbers"
 
 
 def test_the_input_is_trimmed_and_closed() -> None:
-    hatch = HatchInput(name="  Ada ", traits=TRAITS, brief=" Buď stručná. ")
-    assert (hatch.name, hatch.brief, hatch.about) == ("Ada", "Buď stručná.", "")
+    hatch = HatchInput(name="  AIVyzkumnik ", traits=TRAITS, brief=" Buď stručný. ")
+    assert (hatch.name, hatch.brief, hatch.about) == ("AIVyzkumnik", "Buď stručný.", "")
     with pytest.raises(ValidationError):
-        HatchInput(name="Ada", traits=TRAITS, model="x")  # type: ignore[call-arg]
+        HatchInput(name="AIVyzkumnik", traits=TRAITS, model="x")  # type: ignore[call-arg]
     with pytest.raises(ValidationError):
-        HatchInput(name="Ada", traits={**TRAITS, "tone": "drsny"})
+        HatchInput(name="AIVyzkumnik", traits={**TRAITS, "tone": "drsny"})
     with pytest.raises(ValidationError):
         HatchInput(name="   ", traits=TRAITS)
 
@@ -33,18 +33,20 @@ def test_the_input_is_trimmed_and_closed() -> None:
 def test_the_input_is_bounded_in_bytes_not_only_characters() -> None:
     # 1,001 three-byte characters are within the brief's characters and over its bytes.
     with pytest.raises(ValidationError, match="bytes"):
-        HatchInput(name="Ada", traits=TRAITS, brief="\u20ac" * (BRIEF_MAX_BYTES // 3 + 1))
+        HatchInput(name="AIVyzkumnik", traits=TRAITS, brief="\u20ac" * (BRIEF_MAX_BYTES // 3 + 1))
     # Forty four-byte characters are 160 bytes: the name's byte bound holds at its characters.
     assert NAME_MAX_BYTES == 4 * 40
 
 
 def test_the_answer_is_closed_and_bounded_like_a_lead_file() -> None:
-    ok = HatchOutput(soul="# Ada\n- Mluvím věcně.", user="", greeting="Ahoj, jsem Ada.")
+    ok = HatchOutput(
+        soul="# AIVyzkumnik\n- Mluvím věcně.", user="", greeting="Ahoj, jsem AIVyzkumnik."
+    )
     assert ok.user == ""
     with pytest.raises(ValidationError, match="bytes"):
         HatchOutput(soul="ř" * (SOUL_MAX_BYTES // 2 + 1), greeting="Ahoj.")
     with pytest.raises(ValidationError):
-        HatchOutput(soul="# Ada", greeting="Ahoj.", reply="x")  # type: ignore[call-arg]
+        HatchOutput(soul="# AIVyzkumnik", greeting="Ahoj.", reply="x")  # type: ignore[call-arg]
     with pytest.raises(ValidationError):
         HatchOutput(soul="", greeting="Ahoj.")
 
@@ -77,7 +79,7 @@ def test_working_style_alone_passes(text: str) -> None:
 
 def test_every_file_of_the_answer_is_checked_and_named() -> None:
     output = HatchOutput(
-        soul="# Ada\n- Pracuji pro Delta.",
+        soul="# AIVyzkumnik\n- Pracuji pro Delta.",
         user="Píše otázky jako otázky.",
         greeting="Mám 2 nápady.",
     )
@@ -85,12 +87,12 @@ def test_every_file_of_the_answer_is_checked_and_named() -> None:
         "soul": "client_fact_in_personal_file",
         "greeting": "client_fact_in_personal_file",
     }
-    assert hatch_refusals(HatchOutput(soul="# Ada", greeting="Ahoj."), ["Delta"]) == {}
+    assert hatch_refusals(HatchOutput(soul="# AIVyzkumnik", greeting="Ahoj."), ["Delta"]) == {}
 
 
 def test_the_chosen_name_is_checked_with_the_files() -> None:
-    clean = HatchOutput(soul="# Ada", greeting="Ahoj.")
+    clean = HatchOutput(soul="# AIVyzkumnik", greeting="Ahoj.")
     assert hatch_refusals(clean, ["Delta"], name="Delta") == {
         "name": "client_fact_in_personal_file"
     }
-    assert hatch_refusals(clean, ["Delta"], name="Ada") == {}
+    assert hatch_refusals(clean, ["Delta"], name="AIVyzkumnik") == {}

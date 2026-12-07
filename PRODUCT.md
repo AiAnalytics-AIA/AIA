@@ -28,7 +28,7 @@ AIA lets a researcher take a client's question from a written brief to an approv
 brief, research design, questionnaire, audience, dimensions, sample, a run answered by AI
 respondents drawn from a modelled Czech population, results, a sociomap (a map of how objects such
 as brands relate in respondents' eyes), analysis modules and a DOCX/PDF report edited and approved
-in place. An AI Research Lead (Ada by default) works beside every step: it reads the study, proposes
+in place. An AI Research Lead (AIVyzkumnik by default) works beside every step: it reads the study, proposes
 edits and paid jobs, and never changes anything without the person's yes. Success is a study a
 researcher can defend: every number traceable to admitted evidence, every spend confirmed, every
 modelled figure labelled.

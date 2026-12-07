@@ -529,7 +529,7 @@
     ]
   ],
   "story": {
-    "intro": "AIA helps a team decide with evidence. A study starts from the decision in Zadání and takes one of two paths, or both. Výzkum asks people, through AI respondents drawn from the Czech population, and maps what they think with the Sociomap. Modely calculates costs and scenarios from the client's own numbers, with the uncertainty shown. Ada, the Research Lead, guides the work in conversation, and a person approves every step that matters. The MVP is built in six waves. Each wave ends at a gate where something new works end to end.",
+    "intro": "AIA helps a team decide with evidence. A study starts from the decision in Zadání and takes one of two paths, or both. Výzkum asks people, through AI respondents drawn from the Czech population, and maps what they think with the Sociomap. Modely calculates costs and scenarios from the client's own numbers, with the uncertainty shown. AIVyzkumnik, the Research Lead, guides the work in conversation, and a person approves every step that matters. The MVP is built in six waves. Each wave ends at a gate where something new works end to end.",
     "process": [
       {
         "t": "Plan",
@@ -569,12 +569,12 @@
       },
       {
         "id": "W1",
-        "name": "Ada runs a study",
-        "goal": "You run a study by talking to Ada.",
+        "name": "AIVyzkumnik runs a study",
+        "goal": "You run a study by talking to AIVyzkumnik.",
         "outcomes": [
-          "Ada edits Zadání, Návrh and Dotazník on request; you accept or reject each change one by one.",
+          "AIVyzkumnik edits Zadání, Návrh and Dotazník on request; you accept or reject each change one by one.",
           "Two colleagues can work in the same study without overwriting each other.",
-          "Ada prepares a plan (for example, \"run fieldwork, at most X USD\"). You approve it once, and she stops at anything it does not cover.",
+          "AIVyzkumnik prepares a plan (for example, \"run fieldwork, at most X USD\"). You approve it once, and it stops at anything the plan does not cover.",
           "Fieldwork is quality-checked and shows its progress and cost, and it resumes after a failure without paying twice.",
           "Deep Research reaches the live web (Brave and other sources).",
           "Production exists as a real environment beside develop."
@@ -587,7 +587,7 @@
         "goal": "Results become something you explore, not only read.",
         "outcomes": [
           "The corrected Sociomap of respondents, with segment maps you can drill into.",
-          "Ada can talk about the results and point at them.",
+          "AIVyzkumnik can talk about the results and point at them.",
           "Map snapshots can be approved for reports, and the report has its approve and export panel."
         ]
       },
@@ -606,7 +606,7 @@
         "name": "Deep Research joins the report",
         "goal": "Outside research becomes part of the deliverable.",
         "outcomes": [
-          "Deep Research results appear as cards in the conversation with Ada.",
+          "Deep Research results appear as cards in the conversation with AIVyzkumnik.",
           "The report gains a chapter of outside sources (literature and public data), every quote checked against its source."
         ]
       },

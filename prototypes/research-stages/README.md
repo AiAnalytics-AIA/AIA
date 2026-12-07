@@ -1,5 +1,10 @@
 # AIA Výzkumné kroky – prototyp, 1 Nov 2026
 
+**Renamed in the repo, 7 Dec 2026.** The Lead's example name in these files is AIVyzkumnik; it was Ada (the
+owner, 7 Dec: "lets get rid of the name Ada, lets call it AIVyzkumnik"). The rename was made here, not in the live
+artifact: the artifact and the images under `reference/` still show Ada, and an export made before the artifact is
+renamed too would bring the old name back.
+
 A snapshot of the research-stages Design canvas, for use from another account. It is design reference,
 not product code: nothing here is imported by `apps/web`, and every client, study, person and number is
 fictional. How to read a `.dc.html` file is in [`../README.md`](../README.md) § How to read a `.dc.html`
@@ -55,9 +60,9 @@ each step produce expert output that leads to the next step or into the final re
 relevant data to then help create and shape the rest of the stages." This version applies that review.
 
 - **Zadání collects what the later stages need.** Each part says where it comes from and which stage uses it.
-  - `Z1Start`: still one required field. Ada shows what she read from it and asks for four optional sources, each with its reason and the
+  - `Z1Start`: still one required field. AIVyzkumnik shows what it read from it and asks for four optional sources, each with its reason and the
     stage that reads it: the P&L, a CRM customer summary, delayed-delivery data and a transition plan.
-  - `Z2Triage`: Ada's three questions come first, ranked by how much each answer could change the recommendation: the risk limit, the
+  - `Z2Triage`: AIVyzkumnik's three questions come first, ranked by how much each answer could change the recommendation: the risk limit, the
     delayed-delivery data (about 1.7 M Kč of information value) and whether a pilot is possible. The proposal has 8 parts.
   - `Z3Decision` is the shared core:
     - the decision and the firm's goal;
@@ -158,9 +163,9 @@ coordinator). Only `Z0`–`Z7` and `Z8b` changed; every other board, stylesheet 
 - **`Z0Flow` notes** that the regrouping is proposed for the app's navigator too (research-lead-workbench 35)
   and waits on D1–D7.
 - **Version 21: "Cesta studie" on `Z2Triage` and `Z8bPhone`** ("the cesta studie needs just a very direct heading,
-  no need to write out the process of each"). Each path card keeps its tag, Ada's pill and one heading: Výzkum
+  no need to write out the process of each"). Each path card keeps its tag, AIVyzkumnik's pill and one heading: Výzkum
   "Co lidé vnímají a udělají", Model "Kolik co stojí", Obojí "Náklady i lidé". The process line and the "Tady: …"
-  line are gone (on the phone, Ada's pill stays in the section header); the "Proč obojí" note under the cards keeps Ada's reason.
+  line are gone (on the phone, AIVyzkumnik's pill stays in the section header); the "Proč obojí" note under the cards keeps AIVyzkumnik's reason.
 
 The `Z0Flow` and `Z6Both` frames grew to 1500 and 1720 px; `Z2Triage` and `Z8bPhone` shrank to 1640 and 1060 px. `canvas.json` also carries the move of
 `CardsF.dc.html` made on the canvas (now at x 3080, y −2600). Every render has no new script error.

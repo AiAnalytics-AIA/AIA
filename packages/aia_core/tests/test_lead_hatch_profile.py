@@ -24,8 +24,12 @@ from aia_core.infrastructure.researcher_lead_repository import (
 from aia_core.infrastructure.tables import AccessAuditRow, utcnow
 
 TRAITS = {"tone": "vecny", "answers": "strucne", "initiative": "ceka", "numbers": "vzdy_nejistota"}
-WRITTEN = {"name": "Ada", "traits": TRAITS, "brief": "Buď věcná.", "about": ""}
-ANSWER = {"soul": "# Ada\n- Mluvím věcně.", "user": "", "greeting": "Ahoj, jsem Ada."}
+WRITTEN = {"name": "AIVyzkumnik", "traits": TRAITS, "brief": "Buď věcný.", "about": ""}
+ANSWER = {
+    "soul": "# AIVyzkumnik\n- Mluvím věcně.",
+    "user": "",
+    "greeting": "Ahoj, jsem AIVyzkumnik.",
+}
 
 
 def _org(scoped: Any, user: str = "lead") -> Any:
@@ -51,10 +55,10 @@ def test_a_pending_hatch_is_no_lead_until_the_person_accepts(scoped: Any, sessio
     assert ResearcherLeadRepository(session, org).get() is None
 
     accepted = profile.accept_hatch(hatch_id)
-    assert accepted["greeting"] == "Ahoj, jsem Ada."
+    assert accepted["greeting"] == "Ahoj, jsem AIVyzkumnik."
     lead = accepted["lead"]
     assert (lead["name"], lead["files"]["soul"], lead["files"]["user"]) == (
-        "Ada",
+        "AIVyzkumnik",
         ANSWER["soul"],
         "",
     )

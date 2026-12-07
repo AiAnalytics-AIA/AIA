@@ -106,7 +106,7 @@ and the population with it (A7-A9, A11; `mvp-master-plan#MP19`).
   - `quantitative-families`: finance, accounting, operations research and market size, in the MVP "from
     the beginning" (the owner, 1 Nov 2026, prototype v29); only its survey-derived chunks MKT1, MKT3 and
     LINK1 are parked;
-  - `analysis-frameworks`: the frameworks the researcher picks in Zadání, Ada proposing per decision
+  - `analysis-frameworks`: the frameworks the researcher picks in Zadání, AIVyzkumnik proposing per decision
     and every point sourced (the owner, 2 Nov);
   - `diagrams`: BPMN, data-flow, state and every other diagram, chart and table the Lead proposes as a
     validated spec and the server renders (the owner, 2 Nov);
@@ -432,7 +432,7 @@ the disposition, and its owner closes it with a pointer when the receiving plan 
 | `sociomapa-systemu` | S2 and the methodology owner | I-2 (proposed) | **new, 2026-11-02** (ADR 0046 decision 5): SYS0's answers before each replaced statistic; SYS11 only after the suite passes |
 | `deep-research-v2` | S2 | I-4 (proposed) | **new, 2026-11-02** (ADR 0046 decision 6): DRV0 before any structured or archive route goes live |
 | `public-data-routes` | S2 | I-4 (proposed) | **new, 2026-11-02** (ADR 0046 decisions 6-7): `deep-research-v2#DRV0` first; person-naming fields after `register-personal-data#RPD2` |
-| `analysis-frameworks` | S1 with S2, S4 and S5 | I-2 to I-4 (proposed) | **new, 2026-11-02**: the owner's frameworks in Zadání (SWOT, PESTEL, Blue Ocean, TAM/SAM/SOM, finance, operations, logistics, governance, architecture), "Ada proposes per decision", "Sourced points only"; AF0's catalogue first; AF6 with `research-findings-stage#FND2`; portfolio frameworks after the MVP |
+| `analysis-frameworks` | S1 with S2, S4 and S5 | I-2 to I-4 (proposed) | **new, 2026-11-02**: the owner's frameworks in Zadání (SWOT, PESTEL, Blue Ocean, TAM/SAM/SOM, finance, operations, logistics, governance, architecture), "AIVyzkumnik proposes per decision", "Sourced points only"; AF0's catalogue first; AF6 with `research-findings-stage#FND2`; portfolio frameworks after the MVP |
 | `diagrams` | S1 and S2 | I-2, I-3 (proposed) | **new, 2026-11-02**: the owner's "bpmn diagrams, data flow diagrams, state diagrasm, any type of graph, and table" for the Lead to control; DG0's spike and licences before any dependency; DG1's spec type before the report outline's visuals (`research-findings-stage#FND4` to `#FND6`) |
 | `decision-brief` | S1 with S4 | I-1, I-2 (proposed) | **new, 2026-11-02** (ADR 0046 W1-W4): the business Zadání; DB0's contract before any stage screen; reuses `artifact-brief`'s working copy and `cost-model-study#CR7`'s rule |
 | `legal-context` | S2 and the legal counsel the owner names | I-3, I-4 (proposed) | **new, 2026-11-02** (ADR 0046 W19, decision 7): LGL0's scope and disclaimer before any legal point reaches a study; routes through `public-data-routes` |

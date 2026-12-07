@@ -77,7 +77,7 @@ a{color:var(--signal);text-decoration:none}a:hover{color:var(--shover);text-deco
     <div class="v4-pb" role="region" aria-label="Přehled studie"><span class="stp">Sběr dat<span class="of">krok 7 z 11</span></span><span class="sep" aria-hidden="true"></span><span class="lbl">Čeká na vás</span><span class="wt calm">Na tomto kroku nic nečeká</span><a class="gate" href="Overview.dc.html">a 2 na jiném kroku</a><span class="grow"></span><a class="gate" href="Fieldwork.dc.html"><i class="ph ph-flag s" aria-hidden="true"></i>Běh 1 hotov · návrh se od něj změnil</a></div>
     <div class="split">
       <aside class="lead cfz" aria-label="Vedoucí výzkumu">
-        <div class="cfh"><span class="cfava" aria-hidden="true"><sc-if value="{{cfBusy}}" hint-placeholder-val="{{ false }}"><thinking-orb size="36" state="working" aria-hidden="true"></thinking-orb></sc-if><sc-if value="{{cfIdle}}" hint-placeholder-val="{{ true }}"><span class="cfmk"></span></sc-if></span><div class="grow"><b style="font-size: 15px">Ada</b><div class="{{cfStatusCls}}">{{cfStatus}}</div></div><a class="cfib" href="https://claude.ai/artifact/8W9LR8Ju9BWnR5JACmiWv7" target="_blank" rel="noopener" aria-label="Můj Vedoucí: značka a nastavení" title="Můj Vedoucí"><i class="ph ph-sliders-horizontal"></i></a></div>
+        <div class="cfh"><span class="cfava" aria-hidden="true"><sc-if value="{{cfBusy}}" hint-placeholder-val="{{ false }}"><thinking-orb size="36" state="working" aria-hidden="true"></thinking-orb></sc-if><sc-if value="{{cfIdle}}" hint-placeholder-val="{{ true }}"><span class="cfmk"></span></sc-if></span><div class="grow"><b style="font-size: 15px">AIVyzkumnik</b><div class="{{cfStatusCls}}">{{cfStatus}}</div></div><a class="cfib" href="https://claude.ai/artifact/8W9LR8Ju9BWnR5JACmiWv7" target="_blank" rel="noopener" aria-label="Můj Vedoucí: značka a nastavení" title="Můj Vedoucí"><i class="ph ph-sliders-horizontal"></i></a></div>
         <div class="conv">
           <div class="day">Dnes</div>
           <div class="lc dec">
@@ -97,7 +97,7 @@ a{color:var(--signal);text-decoration:none}a:hover{color:var(--shover);text-deco
           </div>
         
           <sc-for list="{{cfExtra}}" as="m" hint-placeholder-count="0"><sc-if value="{{m.me}}" hint-placeholder-val="{{ true }}"><div class="me"><sc-if value="{{m.hasFile}}" hint-placeholder-val="{{ false }}"><span class="mfile"><i class="ph ph-file-text s"></i>{{m.file}}</span></sc-if>{{m.text}}</div></sc-if><sc-if value="{{m.lead}}" hint-placeholder-val="{{ false }}"><div class="reply"><span class="lav" aria-hidden="true"></span><div class="body"><p>{{m.text}}</p></div></div></sc-if></sc-for>
-          <sc-if value="{{cfThinking}}" hint-placeholder-val="{{ false }}"><div class="reply"><span class="lav cforb" aria-hidden="true"><thinking-orb size="22" state="breathing" aria-hidden="true"></thinking-orb></span><div class="shim" aria-label="Ada přemýšlí"><i></i><i></i></div></div></sc-if>
+          <sc-if value="{{cfThinking}}" hint-placeholder-val="{{ false }}"><div class="reply"><span class="lav cforb" aria-hidden="true"><thinking-orb size="22" state="breathing" aria-hidden="true"></thinking-orb></span><div class="shim" aria-label="AIVyzkumnik přemýšlí"><i></i><i></i></div></div></sc-if>
         </div>
         <div class="cfdock">
           <sc-if value="{{cfMenu}}" hint-placeholder-val="{{ false }}">
@@ -110,7 +110,7 @@ a{color:var(--signal);text-decoration:none}a:hover{color:var(--shover);text-deco
           </sc-if>
           <div class="cfcomp">
             <sc-if value="{{cfHasFile}}" hint-placeholder-val="{{ false }}"><div class="cftok"><span class="cffile"><i class="ph ph-file-text s"></i>{{cfFile}}<button type="button" aria-label="Odebrat soubor" onClick="{{cfClearFile}}"><i class="ph ph-x s"></i></button></span></div></sc-if><sc-if value="{{cfHasTok}}" hint-placeholder-val="{{ false }}"><div class="cftok"><span><i class="ph ph-sparkle s"></i>{{cfTok}}<button type="button" aria-label="Odebrat" onClick="{{cfClearTok}}"><i class="ph ph-x s"></i></button></span></div></sc-if>
-            <div class="cfrow"><button class="{{cfPlusCls}}" type="button" aria-label="Akce, podklady a kontext" aria-expanded="{{cfMenu}}" onClick="{{cfToggle}}"><i class="ph ph-plus"></i></button><button class="cfatt" type="button" aria-label="Přiložit soubor" title="Přiložit soubor: docx, pdf, csv, xlsx…" onClick="{{cfAttach}}"><i class="ph ph-upload-simple"></i></button><label class="sr" for="cfin">Zpráva pro Adu</label><textarea id="cfin" rows="1" placeholder="Zeptejte se Ady…" value="{{cfDraft}}" onChange="{{cfSetDraft}}"></textarea><button class="cfgo" type="button" aria-label="Odeslat" disabled="{{cfEmpty}}" onClick="{{cfSend}}"><i class="ph ph-paper-plane-right"></i></button></div>
+            <div class="cfrow"><button class="{{cfPlusCls}}" type="button" aria-label="Akce, podklady a kontext" aria-expanded="{{cfMenu}}" onClick="{{cfToggle}}"><i class="ph ph-plus"></i></button><button class="cfatt" type="button" aria-label="Přiložit soubor" title="Přiložit soubor: docx, pdf, csv, xlsx…" onClick="{{cfAttach}}"><i class="ph ph-upload-simple"></i></button><label class="sr" for="cfin">Zpráva pro AIVyzkumnika</label><textarea id="cfin" rows="1" placeholder="Zeptejte se AIVyzkumnika…" value="{{cfDraft}}" onChange="{{cfSetDraft}}"></textarea><button class="cfgo" type="button" aria-label="Odeslat" disabled="{{cfEmpty}}" onClick="{{cfSend}}"><i class="ph ph-paper-plane-right"></i></button></div>
           </div>
           <div class="cfctx"><i class="ph ph-eye s"></i>{{cfCtxLine}}</div>
         </div>
@@ -340,11 +340,11 @@ class Component extends DCLogic {
     const cf = this.state.cf || { menu: false, tab: 0, tok: null, draft: '', extra: [], thinking: false, ctx: { stage: true, know: true, notes: false } };
     const set = (p) => this.setState({ cf: { ...cf, ...p } });
     const A = [["Spusť výzkum", "placený běh · zkontroluje připravenost", null]];
-    const CX = [['stage', 'ph ph-eye', 'Aktuální krok', 'Sběr dat · revize 8'], ['know', 'ph ph-book-open', 'Znalosti klienta', 'schválené položky Pivovaru Zlatá Hora'], ['notes', 'ph ph-bookmark-simple', 'Moje poznámky', 'co si Ada pamatuje o vás']];
+    const CX = [['stage', 'ph ph-eye', 'Aktuální krok', 'Sběr dat · revize 8'], ['know', 'ph ph-book-open', 'Znalosti klienta', 'schválené položky Pivovaru Zlatá Hora'], ['notes', 'ph ph-bookmark-simple', 'Moje poznámky', 'co si AIVyzkumnik pamatuje o vás']];
     const seen = CX.filter((c) => cf.ctx[c[0]]).map((c) => c[0] === 'stage' ? c[3] : c[2].toLowerCase());
     return {
       cfBusy: cf.thinking, cfIdle: !cf.thinking, cfThinking: cf.thinking,
-      cfStatus: cf.thinking ? 'Přemýšlí…' : 'Připravena', cfStatusCls: cf.thinking ? 'cfst th' : 'cfst',
+      cfStatus: cf.thinking ? 'Přemýšlí…' : 'Připraven', cfStatusCls: cf.thinking ? 'cfst th' : 'cfst',
       cfMenu: cf.menu, cfPlusCls: cf.menu ? 'cfplus on' : 'cfplus', cfToggle: () => set({ menu: !cf.menu }),
       cfTabs: ['Akce', 'Přidat', 'Kontext'].map((l, i) => ({ l, on: cf.tab === i, cls: cf.tab === i ? 'on' : '', pick: () => set({ tab: i }) })),
       cfTAct: cf.tab === 0, cfTAdd: cf.tab === 1, cfTCtx: cf.tab === 2,
@@ -361,7 +361,7 @@ class Component extends DCLogic {
         if (!t && !f) return;
         set({ draft: '', tok: null, file: null, menu: false, thinking: true, extra: [...cf.extra, { me: true, text: t, file: f }] });
         clearTimeout(this._cf);
-        this._cf = setTimeout(() => { const c = this.state.cf; this.setState({ cf: { ...c, thinking: false, extra: [...c.extra, { me: false, text: f ? 'Soubor ' + f + ' jsem uložila mezi zdroje klienta, do složky Vnímání značek ležáků 2026 / Vstupy. Pracuju s ním na kterémkoli kroku; co z něj má něco změnit, ukážu jako návrh.' : 'Rozumím. Návrh ukážu v liště nad krokem; nic se nezmění, dokud ho nepřijmete.' }] } }); }, 1800);
+        this._cf = setTimeout(() => { const c = this.state.cf; this.setState({ cf: { ...c, thinking: false, extra: [...c.extra, { me: false, text: f ? 'Soubor ' + f + ' jsem uložil mezi zdroje klienta, do složky Vnímání značek ležáků 2026 / Vstupy. Pracuju s ním na kterémkoli kroku; co z něj má něco změnit, ukážu jako návrh.' : 'Rozumím. Návrh ukážu v liště nad krokem; nic se nezmění, dokud ho nepřijmete.' }] } }); }, 1800);
       },
       cfExtra: cf.extra.map((m) => ({ me: m.me, lead: !m.me, text: m.text, hasFile: !!m.file, file: m.file || '' }))
     };

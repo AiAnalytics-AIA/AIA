@@ -942,12 +942,12 @@ def build_m4g() -> None:
             continue
         assert k in html, f"KM12: frame text not found: {k[:70]}"
         html = html.replace(k, v, 1)
-    # Ada's conversation
+    # AIVyzkumnik's conversation
     m = re.search(r'(<div class="conv">)(.*?)(\n  </div>\n  <div class="cfdock">)', html, re.S)
     conv = (
-        '\n<div class="day">8. 11.</div><div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body"><div class="who"><b>Ada</b>09:40</div>'
+        '\n<div class="day">8. 11.</div><div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body"><div class="who"><b>AIVyzkumnik</b>09:40</div>'
         "<p>Harmonogram čte totéž losování jako Rozhodnutí: start výroby každé lokality proti 1. 7. 2030. Tři nejlevnější lokality mají v mediánu půlroční rezervu, ale jejich chvost sahá za termín; nad prahem 0,80 je jen Wendelstedt.</p></div></div>"
-        '<div class="me">Co ten chvost dělá?</div><div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body"><div class="who"><b>Ada</b>09:41</div>'
+        '<div class="me">Co ten chvost dělá?</div><div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body"><div class="who"><b>AIVyzkumnik</b>09:41</div>'
         "<p>Kompenzační opatření, kde je úřad uloží: 9–18 měsíců navíc ve 20 % budoucností. U Eschfeldu most, u Lindenau povolení vypouštění, u Odrzyce pozemky pro vlečku. Odklad a nábor se k tomu sčítají po měsících.</p></div></div>"
     )
     html = html[: m.start(2)] + conv + html[m.end(2):]

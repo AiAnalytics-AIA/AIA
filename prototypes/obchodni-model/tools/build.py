@@ -111,7 +111,7 @@ def frame(title, h1, aria, conv, sees, ahd_btns, body, prev, nxt, code, height):
         if i == 181:
             l = f'      <main class="art" aria-label="{e(aria)}">'
         if i == 182:
-            l = (f'<div class="ahd"><label for="leadx" class="btn quiet sm leadopen" title="Ukázat Vedoucího"><i class="ph ph-sidebar-simple s"></i>Ada</label>'
+            l = (f'<div class="ahd"><label for="leadx" class="btn quiet sm leadopen" title="Ukázat Vedoucího"><i class="ph ph-sidebar-simple s"></i>AIVyzkumnik</label>'
                  f'<h1>{e(h1)}</h1><span class="saved"><i class="ph ph-check s"></i>Uloženo</span><span class="grow"></span>{ahd_btns}</div>'
                  f'<div class="abody">{body}</div>')
         if i == 185:
@@ -138,7 +138,7 @@ def ada(time, ps, me=None, time2=None, ps2=None, day="5. 11."):
 
 def _reply(t, ps):
     return ('<div class="reply"><span class="lav" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div class="body">'
-            f'<div class="who"><b>Ada</b>{t}</div>' + "".join(f"<p>{p}</p>" for p in ps) + "</div></div>")
+            f'<div class="who"><b>AIVyzkumnik</b>{t}</div>' + "".join(f"<p>{p}</p>" for p in ps) + "</div></div>")
 
 
 CT = {"Vysoká": ("v", "V"), "Střední": ("s", "S"), "Nízká": ("n", "N"), "Odhad": ("o", "O")}
@@ -351,8 +351,8 @@ body1 = (WARN + sec("01", "Stavy důkazů a brány", "chybějící údaj zůstá
              '<p class="zcap">Pravidla škál jednotlivých indikátorů jsou u každé buňky matice (SI2, SI4) a v tools/specs.py; nálezy SWOT, PESTEL a Porter, ze kterých vznikly, drží Rešerše (MV2b).</p>') +
          sec("03", "Váhy: swing weighting", f'schválil {so["owner"]} 4. 11. před prvním skóre', swing_table(so, ro)) +
          sec("04", "Kdy smí mapa ovlivnit doporučení", "a kdy je jen doplněk", s1_use))
-conv1 = ada("10:12", ["Metodu jsem postavila na rozhodnutí Velis ve verzi 2. Slib ve městech a strop investice jsou <b>brány</b>: nekompenzují se.",
-                      "Indikátory, které už počítá NPV z Modelu (přechod, ztráta objednávek, indexace, mzdy), jsem vypustila. Ve verzi 1 se pevná cena B2 počítala třikrát.",
+conv1 = ada("10:12", ["Metodu jsem postavil na rozhodnutí Velis ve verzi 2. Slib ve městech a strop investice jsou <b>brány</b>: nekompenzují se.",
+                      "Indikátory, které už počítá NPV z Modelu (přechod, ztráta objednávek, indexace, mzdy), jsem vypustil. Ve verzi 1 se pevná cena B2 počítala třikrát.",
                       "Chybějící údaj nemá skóre, jen rozsah. Váhy dal FR výkyvy mezi nejhorší a nejlepší možností."],
             "Můžeme váhy měnit, až uvidíme výsledky?", "10:14",
             ["Ne potichu. Váhy a škály schválil FR před prvním skóre a metoda je zamčená. Váhy OR a VL jsou test citlivosti na SI3; jiné váhy perspektiv zkouší mapa scénářů vah (MV9)."])
