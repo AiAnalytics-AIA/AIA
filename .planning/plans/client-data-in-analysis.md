@@ -18,6 +18,7 @@ chunks:
   - "[ ] 10. The data contract and its quality report accepted on the study's Data step (ADR 0046 W6, superseding D-37's Brief drawer); Zadání lists only the files it needs"
   - "[ ] 11. A number from a client's document (a PDF contract or offer): Ada proposes it with its page, code checks it appears literally on that page (Deep Research's grounding rule), the researcher accepts each; one not found on its page refused by name (ADR 0046 W7)"
   - "[ ] 12. An estimate from client rows (e.g. orders lost after a delay, from matched groups) as a Metodika method with its interval and row count, internal until the methodology owner registers it (ADR 0046 W8)"
+  - "[ ] 13. Declared conversions and the findings table (MVP-SCOPE.md § 2.2, review id D2; Q-COSTSCOPE answered a, 2026-12-07): unit, currency at a dated rate, price year and cost scope declared per used column; every problem found in the client's files in one table with its disposition (použito, opraveno, vynecháno, převzato jako předpoklad); an unused source cannot feed a computation"
 ---
 # A client's own data in a study's analysis
 
@@ -253,3 +254,16 @@ coordinator); both ADRs stay Proposed, and MQ-16, MQ-18 and both verdicts are le
 uses it); **Q6 (b)**, chunk 3 also refuses any column the personal-data hints flag
 (`domain/client_datasets.py`) unless the person overrides it explicitly, the override recorded with the
 contract. Test (chunk 3): a hint-flagged column without an override is refused by name; with one it is kept.
+
+## Added for the MVP line (2026-12-07)
+
+**13, declared conversions and the findings table.** Defined in the scope record of 9 Nov
+(`prototypes/obchodni-model/MVP-SCOPE.md` § 2.2, § 2.9) and written here. Acceptance: the kg row, the USD row,
+the duplicate plant, the spot row and Bory 120 of the ChemVitro files each resolve to their source cells, and an
+unused source cannot feed a computation. Estimate **4-6** session-days, wave **W2** (§ 7). The cost-scope check
+beside it is `cost-model-study#CR1b` (the owner, Q-COSTSCOPE a: plan and estimate it with the data contract work).
+
+**Still open, not decided here (Q-CLIENTNUM, for the methodology owner).** AIA refuses every number from a
+client's data until the methodologist writes the first version of the admission rule in Metodika. Chunk 0's
+methodology part (Q1 and Q2 above) is that rule. Chunks 1, 5 and 7 are placed in W3 and W5 and wait on it; the
+map shows the card that needs them as waiting.

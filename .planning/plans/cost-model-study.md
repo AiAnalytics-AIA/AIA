@@ -19,7 +19,7 @@ chunks:
   - "[ ] CM7. NPV of each scenario's costs and discounted payback at the study's one declared discount rate (CALCULATED), before and after tax, the rule reading the one Zadání names and the other shown beside it; tax rate and depreciation from legal-context#LGL3 (ADR 0046 W16, W18)"
   - "[ ] CP10. The ESTIMATED grade on the platform: interval or percentiles, seed and method version pinned, results stored, the rerun-equals-bytes test; the method register (internal until A. Bahbouh's entry approves); the Metodika module 'Nákladové modely' holding every default as written (final, Q13), versioned, pinned per run"
   - "[ ] CR1. Data checks before use: reconciliation across files and against stated totals, period coverage and currency, robust outlier flags, seasonality only with two cycles; accepted by the person as part of the binding; missing stays missing"
-  - "[ ] CR2. Ranges: low / base / high and a guarantor on every input, a person at the client, a value fixed by contract fixed unless the contract allows a change (ADR 0046 W15), the discount rate a fixed study parameter with its guarantor and the verdict shown at other rates (W16); exact range of every total by vertex enumeration over closed STEP cells (each end with that cell's step count, one-sided limits included), only where code verifies every input enters through one monotone form (else range_not_exact, cap 2^14); dominance, and the inputs that flip the ranking with their flip values"
+  - "[ ] CR2. Ranges: low / base / high and a guarantor on every input, a team member (Q-GUAR, 2026-12-07), a value fixed by contract fixed unless the contract allows a change (ADR 0046 W15), the discount rate a fixed study parameter with its guarantor and the verdict shown at other rates (W16); exact range of every total by vertex enumeration over closed STEP cells (each end with that cell's step count, one-sided limits included), only where code verifies every input enters through one monotone form (else range_not_exact, cap 2^14); dominance, and the inputs that flip the ranking with their flip values"
   - "[ ] CR3. Monte Carlo (ESTIMATED): each input's distribution by its source, a client-data estimate its own distribution, a person's range PERT, people who disagree a mixture (ADR 0046 W14); correlations Ada proposes in a Souvislosti table with a strength and a reason, each accepted by the researcher, independence stated (W13), by Iman-Conover, a non-PSD matrix refused; PCG64 under the run's seed; five-stream convergence check; P(A cheaper than B) with its standard error and the 90 % interval of the difference"
   - "[ ] CR4. Global sensitivity (ESTIMATED): Sobol first-order and total (Jansen, bootstrap intervals) for independent inputs, partial rank correlation when inputs are correlated, beside the tornado"
   - "[ ] CR5. Backtested forecasts (ESTIMATED): naive, seasonal naive, drift and Holt-Winters additive; rolling-origin backtest scoring the candidate and the baseline on the same held-out origins; a forecast whose held-out MAE is not strictly below the baseline's not used, said in words; MASE and MAPE reported, not the gate; its errors become the volume input's range and distribution"
@@ -33,6 +33,18 @@ chunks:
   - "[ ] CS4. The WIND height on the layout: one chosen property, the surface from sociomapping-engine 4b with the registered exponent, radius and grid; ESTIMATED, internal until registered"
   - "[ ] CS5. The map on Výsledky and in the report: the WIND view from sociomapping-engine 11, the property chosen as height, fit and its significance, odhad (interní) until registered; beside a linked survey's respondent map, never merged"
   - "[ ] CR10. The method validation pack: each method against its published reference as tests (Ishigami, PERT moments, Iman-Conover, MASE, a closed-form EVPPI), and the report the method owner signs"
+  - "[ ] CR0. The analytical contract as data (MVP-SCOPE.md § 2.1, review id C1): its seven items, each with who decided it, its approval and its version, read by every step that depends on one; the methodology owner confirms or amends each item"
+  - "[ ] CP1b. The parameter manifest, complete and typed (§ 2.4, P1): every input the model reads, with unit, period, source, grade and guarantor; the counts and warnings a report prints are generated from it, never typed"
+  - "[ ] CR1b. The cost-scope check (§ 2.2, D2; Q-COSTSCOPE answered a, 2026-12-07): what an estimate's document leaves out against what each option's documents require; each exclusion becomes an input with its range, added once"
+  - "[ ] CR3b. Empirical joint draws (§ 2.4, U1): one row of a client table per future, carrying several inputs together (overrun and delay), the table pinned by SHA-256; used beside the copula of CR3 as the methodology owner decides"
+  - "[ ] CM8. The site_cost_of_supply model type (§ 2.5, M1): sites against buying on one timeline (purchases, operations, residual value, tax as a parameter with its capacity cases), and the doubling convergence rule with its checkpoints and error budget"
+  - "[ ] CR7b. The rule at three discount rates (§ 2.6, U2 and X1): the decision boundary with each comparison's resolution state (settled at n draws, or unsettled and printed as an interval), delay and hiring tables, recomputations one change at a time"
+  - "[ ] CR6b. Value of information by the client's rule (§ 2.6, V1): the rule re-applied per answer branch under each enquiry's reliability, cost, duration and dependencies, against EVPPI; the enquiry table with its effect on the deadline"
+  - "[ ] CM9. Harmonogram (§ 2.6, board M4g): the start-date distribution per option against the deadline, the chance of starting on time and the months-of-delay table"
+  - "[ ] CR10b. The independent oracle (§ 6, A1): the O-CF and O-INFO fixtures and the ChemVitro checkpoints frozen with expected intermediates and tolerances, written by a session that never writes the model, signed by the methodology owner before W2"
+  - "[ ] CP8b. The print grades as projections of four recorded facts (§ 2.8, T1): z dat klienta, výpočet, odhad, úsudek, veřejný zdroj, právní předpis, průzkum, each mapped to the code's grades with its admission rule"
+  - "[ ] CP7b. The model screens CP7 leaves open (Q-MODELSCREEN answered a, 2026-12-07): every input in one editable table on Předpoklady, the client files with their contract state on Data, and on Model the sites' shared timeline and the cost items with their formulas"
+  - "[ ] CM10. The finance table on Výsledky (Q-FINTAB answered a, 2026-12-07): net present value before and after tax at the three rates, the internal rate of return and the payback per option, from the stored run (CM7, quantitative-families FIN1, FIN2); the same table in the report"
 ---
 # The MVP build: the quantitative-model platform and its first model type, cost scenarios
 
@@ -764,3 +776,36 @@ The docs PR applies these after this PR merges; they touch shared files, which t
   model's method once CR10's pack exists.
 - **`ARCHITECTURE.md` §4:** a third study kind; the `CALCULATED` and `ESTIMATED` grades beside the
   origins.
+
+## Added for the MVP line (2026-12-07)
+
+The owner answered the map's questions on 7 Dec 2026 (`mvp-master-plan` § The MVP line). The ten chunks the
+scope record of 9 Nov named as **new** (`prototypes/obchodni-model/MVP-SCOPE.md` § 2.9) are written here
+with that record's one-line definitions, and two chunks close gaps no plan built. Estimates are in
+session-days; the waves are the scope record's five (W1 to W5, § 7), re-cut in the master plan. The older
+wave numbers in § Chunks and estimates above are the execution contracts' and are superseded for these
+chunks.
+
+| Chunk | Estimate | Needs | Wave | Basis |
+|---|---|---|---|---|
+| CR0 | 2-3 | the methodology owner's first review day | W1 | MVP-SCOPE.md § 7 |
+| CR10b | 3-4 | CR0; an analyst session that never writes model code | W1 | § 7 |
+| CP1b | 1-2 schema, 3-4 completion | CP1, CR0 | W1, W2 | § 7 |
+| CR1b | 2-3 | `client-data-in-analysis#13` | W2 | half of `#13` (4-6), the same kind of record |
+| CR3b | with CP4 and `client-data-in-analysis#11`: 4-6 | CP4 | W2 | § 7 |
+| CM8 | 7-10 | CP2, CP5, CR10b | W2 | § 7 |
+| CR7b | with CR7: 4-6 | CR3, CR7, `decision-brief#DB3b` | W3 | § 7 |
+| CM9 | inside CR7b's 4-6 | CM8, CR3 | W3 | § 7 |
+| CP7b | 5-7 | CP7, CP1b, `client-data-in-analysis#10` | W2 (tables), W3 (timeline, items) | CP7 (3.5-4.5) plus the timeline drawing |
+| CM10 | 2-3 | CM7, FIN1, FIN2, CR7b | W3 | CM4's charts (1-1.5) plus the three-rate table and its report block |
+| CR6b | with CR6: 6-9 | CR6, CR10b's O-INFO | W4 | § 7 |
+| CP8b | with FND3-FND5: 3-4 | CP8 | W4 | § 7 |
+
+**Who stands behind an input (Q-GUAR answered a, 2026-12-07).** A guarantor is a team member, as this plan
+had it. CR2's wording "a person at the client" is replaced by "a team member": the stage walkthrough and
+decision W15 are reworded on the map to match. Who stands behind an input computed from the client's data is
+still the team member who accepted its binding (CP4).
+
+**Registered models and new ones (Q-MLLOOP answered a, 2026-12-07).** In the MVP a registered model is re-run
+with the study's context; a new model is fitted only on the owner's click, each time
+(`input-questions-research#IQR3`, `#IQR5`, draft PR #1173). The other learning methods stay after the MVP (ML-AFTER).

@@ -14,6 +14,12 @@ chunks:
   - "[ ] FND10. The Sociomapa stage, before the report outline: the scenario map (cost-model-study CS1-CS5) when the study has a model, an expert map (situation-reports EX1-EX2), or a unit or period map once sociomapa-systemu SYS11 passes; its option clusters and hedges (ADR 0046 A6) offered to the report outline as points with their method link"
   - "[ ] FND11. The journey: a fictional research study from the brief to an approved report through a report outline holding one table, one graph, one process diagram and an expert map, every link resolving, over recorded Deep Research; zero paid calls"
   - "[ ] FND12. The shared review (ADR 0046 W26): a closed stop shared with the client's decision-makers as a read-only page (points, visuals, sources), their comments and agreement recorded on the approval ledger (a subject admitted by migration before its writer); optional, the report then written from it"
+  - "[ ] FND13. The report-2 recipe (MVP-SCOPE.md § 2.8, review id T2): the eighteen parts as a content checklist with part ids, the grade legend, numbered sources per chapter, Stav podkladů and Literatura, organised around the decision"
+  - "[ ] FND14. The validity review as a dossier (§ 2.8, Q2): the five questions, the extreme-input cases with independently expected outcomes, a named reviewer on the ledger before approval, one review-and-fix cycle"
+  - "[ ] FND15. The chapter library behind the ready-made outline (Q-CHAPLIB answered a, 2026-12-07): on situation-reports RC1's chapter kinds, one preset outline per study type (the cost decision from the report-2 parts, the competitor analysis from competitor-analysis CA9), the outline starting from the preset and every chapter editable"
+  - "[ ] FND16. Model results into the outline (Q-RESOUT, a proposal for the owner): a chosen result from Výsledky offered as a point that refers to the stored run, its method version and its grade; when the run goes stale the point is marked stale and its stop reopens, and a new run's result is offered as a replacement, never swapped in"
+  - "[ ] FND17. The business stages' impact rule (modules document MOD-2.1): each step's input fingerprint over the artifacts it reads, so a change in Zadání, a contract or the manifest marks exactly the steps that read it stale"
+  - "[ ] FND18. The quality annex (Q-QAANNEX, a proposal for the owner): generated from stored artifacts, never typed: the state of the inputs, each method's register status, the known-answer tests, the stopping evidence per decisive comparison, reproducibility, the map tests, the claim checks raised and resolved, the review's findings and what could change the verdict"
 ---
 # Osnova zprávy, the report outline: every point of the report, its visual and its source, before the prose
 
@@ -75,3 +81,41 @@ which replaces the working name "X-ray" (Rentgen zprávy) he first gave it.
   come from `artifact-report` RPT8a.
 - **The Lead's per-change accept** (ADR 0026) and its read tools.
 - **The stage frame of the research workbench** (`research-lead-workbench`).
+
+## Added for the MVP line (2026-12-07)
+
+The owner answered the map's questions on 7 Dec 2026 (`mvp-master-plan` § The MVP line). FND13 and FND14 are
+the scope record's (`prototypes/obchodni-model/MVP-SCOPE.md` § 2.8, § 2.9), written here; FND15 to FND18 close
+gaps no plan built.
+
+| Chunk | Estimate | Needs | Wave | Basis |
+|---|---|---|---|---|
+| FND13 | with FND9, CP8, RD1, RD3: 5-7 | FND9, `cost-model-study#CP8b` | W5 | MVP-SCOPE.md § 7 |
+| FND14 | 3-5 | FND13, `report-delivery#RD14` | W5 | § 7 |
+| FND15 | 4-6, `situation-reports#RC1` included | RC1, FND0 | W4 | RC1 3-4 (the chapter registry) plus two presets |
+| FND16 | 3-4 | FND0, FND2, `cost-model-study#CR7b`, FND17 | W4 | FND3 (findings in), the same offer-and-accept shape |
+| FND17 | 3-4 | FND1, `client-data-in-analysis#9` | W2 | the survey pipeline's impact rule (`domain/pipeline.py`, `stage_impacts`) reused |
+| FND18 | 2-3 | FND13, FND14, `report-delivery#RD15` | W5 | a generated chapter over stored records |
+
+**FND15 waits on one recorded decision.** `situation-reports#RC1` builds the chapter registry, and that plan
+holds `#SR0` (ADR 0045 accepted) before it. If ADR 0045 is not accepted by W4, FND15 starts every outline from
+its preset as plain data in this plan and moves onto RC1 when it lands.
+
+**FND16, what a model result hands to the outline (Q-RESOUT): a proposal for the owner to confirm.** Per option:
+the rule's verdict and each condition's pass, fail or unknown; the middle result with its 90 % range; the chance
+of beating the reference option; and which comparisons stay unsettled. A chart or table from Výsledky becomes a
+visual point linked to the same run. A point is only offered: the researcher keeps it, sets it aside or marks it
+for a check, as with findings (FND3).
+
+**FND18, what the quality annex holds (Q-QAANNEX): a proposal for the owner to confirm.** Nine parts, each
+generated from stored records: (1) Stav podkladů, the counts from the parameter manifest
+(`cost-model-study#CP1b`); (2) each method with its version and register status; (3) the known-answer tests and
+their results (`cost-model-study#CR10b`); (4) for every decisive comparison, how many futures were drawn and
+whether it settled; (5) reproducibility: the seed, the input hashes and the rerun-equals-bytes check; (6) the map
+tests: stability, fit and the weight test (`sociomapa-systemu#SYS25`); (7) the claim checks raised before approval
+and how each was resolved (`report-delivery#RD7`, `#RD15`); (8) the independent review's findings and fixes
+(FND14); (9) the open points and what would change the verdict.
+
+**A statement the outline does not hold only warns (Q-BLOCK answered b, 2026-12-07).** FND9's check before
+approval marks the sentence, shows it in the approval dialog and records it with the approval; it does not block,
+as `report-delivery#RD0` and `#RD7` already do. FND8's hold stays: an unverified point still cannot leave its stop.

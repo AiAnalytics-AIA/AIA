@@ -755,6 +755,44 @@ done or as dropped. `tools/master_check.py` fails when an open chunk of a core p
 | `public-data-routes#PDR10` | UNSCHEDULED | the owner's buy-or-build decision after PDR7's measured cost; added by the pivot (ADR 0046) |
 | `deep-research-v2#DRV8` | W4 | after E45; added by the pivot (ADR 0046) |
 | `deep-research-v2#DRV9` | UNSCHEDULED | precedents: a scope call (COLIEE's best retrieval F1 0.34); added by the pivot (ADR 0046) |
+| `decision-brief#DB3b` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR0` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR10b` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CP1b` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `sociomapa-systemu#SYS26` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `sociomapa-systemu#SYS27` | W1 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `client-data-in-analysis#13` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR1b` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR3b` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CM8` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CP7b` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND17` | W2 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR7b` | W3 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CM9` | W3 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CM10` | W3 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CR6b` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `cost-model-study#CP8b` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `sociomapa-systemu#SYS9b` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `sociomapa-systemu#SYS25` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND15` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND16` | W4 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND13` | W5 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND14` | W5 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `research-findings-stage#FND18` | W5 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `report-delivery#RD14` | W5 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `report-delivery#RD15` | W5 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7 |
+| `competitor-analysis#CA0` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA1` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA2` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA3` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA4` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA5` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA6` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA7` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA8` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA9` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA10` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
+| `competitor-analysis#CA11` | W7 | MVP line of 2026-12-07 (`mvp-master-plan` § The MVP line), wave of the scope record MVP-SCOPE.md § 7; W7 · Druhý případ is new (Q-ACCEPT c) |
 
 **Added 2026-10-27** (the unplanned-features inventory, Nigel's decisions of 27 Oct, ~01:10-01:40 UTC, in the PM coordinator's chat). Two new core plans, `study-files` and `client-pages-redesign` (master §3.1), and new chunks in the plans that own each page. Each wave is the one its chunk names, proposed here where nothing did; the after-MVP chunks are POST. `artifact-fieldwork#FLD13` and `#FLD14` had no wave at develop `dbaa7720`, so `tools/master_check.py` failed there; both are W1 now.
 
