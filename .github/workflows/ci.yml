@@ -1210,11 +1210,16 @@ jobs:
       # AIA's own packages are not on PyPI, so --strict would fail on them, and
       # --skip-editable counts each skip as a failure under --strict; the audit reads
       # every installed third-party distribution, frozen, instead.
+      #
+      # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9), added 2026-12-30, recheck by 2027-01-30:
+      # pillow 13.0.0, the newest release, has no fix. The crash needs an ImageMath divide
+      # or modulo; neither AIA nor any installed library imports PIL.ImageMath. Remove
+      # the exception when a fixed pillow is released.
       - name: Audit Python dependencies
         run: |
           pip install -e "packages/aia_core[postgres,s3,report,bedrock,documents,errors]" -e "apps/worker" -e "apps/executors" -e "apps/api"
           pip freeze --all --exclude-editable > "$RUNNER_TEMP/third-party.txt"
-          pip-audit --strict --no-deps --disable-pip -r "$RUNNER_TEMP/third-party.txt"
+          pip-audit --strict --no-deps --disable-pip --ignore-vuln CVE-2026-137940 -r "$RUNNER_TEMP/third-party.txt"
 
       - uses: actions/setup-node@v4
         with:

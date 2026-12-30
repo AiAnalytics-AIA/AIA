@@ -1407,18 +1407,18 @@ class DeepResearchRuns:
             raise LineageChanged(f"{design.design_revision_id} no longer reads as pinned")
         if isinstance(lineage, InterpretationLineage):
             repo = research_artifacts(self.session, self.scope, store)
-            for pin in lineage.artifacts:
+            for pinned in lineage.artifacts:
                 try:
-                    artifact = repo.get(pin.artifact_id)
+                    artifact = repo.get(pinned.artifact_id)
                 except ArtifactNotFound as exc:
-                    raise LineageChanged(f"{pin.artifact_id} is gone") from exc
+                    raise LineageChanged(f"{pinned.artifact_id} is gone") from exc
                 if (artifact.artifact_type, artifact.sha256, artifact.status) != (
-                    pin.artifact_type,
-                    pin.sha256,
+                    pinned.artifact_type,
+                    pinned.sha256,
                     ArtifactStatus.VALID,
                 ):
-                    raise LineageChanged(f"{pin.artifact_id} is not the artifact pinned")
-                repo.read(pin.artifact_id)  # its bytes still hash to the pin
+                    raise LineageChanged(f"{pinned.artifact_id} is not the artifact pinned")
+                repo.read(pinned.artifact_id)  # its bytes still hash to the pin
         return lineage
 
 

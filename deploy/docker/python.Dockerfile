@@ -40,7 +40,7 @@ COPY apps/executors/pyproject.toml apps/executors/pyproject.toml
 # images only then. Changing this date re-resolves every dependency on the next
 # build. CI's pip-audit audits a fresh resolution, not this cached one, so bump it
 # when an advisory is fixed upstream within a range.
-ARG AIA_DEPS_REFRESH=2026-10-20
+ARG AIA_DEPS_REFRESH=2026-12-30
 
 # The same pip invocation the images always used, so pip resolves exactly the same
 # set, over empty stand-ins for AIA's four packages (an __init__.py each: enough for

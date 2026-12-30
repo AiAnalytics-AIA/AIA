@@ -33,7 +33,8 @@ bedrock = ["botocore>=1.35,<2", "urllib3>=1.26,<3"]
 # Reading a brief attachment's text (infrastructure/document_text, ADR 0018): the
 # libraries 18.6.6 read them with, so the analysis reads the same text. Imported
 # only there, only when a file of that kind is attached; the API image installs
-# them. pypdf from 6.1, whose stream decompression is bounded.
+# them. pypdf from 7.2, which bounds a font's character map before splitting it
+# (CVE-2026-150312).
 # pdfplumber (MIT; pdfminer.six MIT, pypdfium2 BSD-3/Apache-2.0) extracts a PDF's tables with
 # their cells (Deep Research plan chunk 6; the owner's choice of 2026-10-09).
 # olefile (BSD-2, pure Python) opens a Word 97-2003 .doc's compound file for a client's
@@ -41,7 +42,7 @@ bedrock = ["botocore>=1.35,<2", "urllib3>=1.26,<3"]
 # text itself is read from the WordDocument stream by AIA's own code. xlrd (BSD, pure Python;
 # 2.x reads .xls only) reads a Word-era Excel workbook's cells for the same list (K2c).
 documents = [
-    "pypdf>=6.1,<7",
+    "pypdf>=7.2,<8",
     "python-docx>=1.1,<2",
     "openpyxl>=3.1,<4",
     "pdfplumber>=0.11,<0.12",
