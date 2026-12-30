@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>AIA MVP Map with its saved answers</title>
+<p>Loading the map with its saved answers…</p>
+<script>
+/* Outside claude.ai the map has no database, so opened alone it shows every question unanswered.
+   This page puts marks.json (the answers as exported) into this browser, then opens the map.
+   Serve the folder first (python3 -m http.server); it cannot read marks.json from a file:// address.
+   It replaces any marks you made yourself in this browser's copy. */
+fetch("marks.json").then(r => r.json()).then(rows => {
+  const marks = {}; rows.forEach(r => { marks[r.id] = r.data; });
+  localStorage.setItem("aia-mvp-map-v1", JSON.stringify({ marks, ideas: {}, pending: [], pendingIdeas: [] }));
+  location.replace("index.html" + location.hash);
+}).catch(e => { document.querySelector("p").textContent = "Could not load marks.json. Serve this folder over http. " + e; });
+</script></html>

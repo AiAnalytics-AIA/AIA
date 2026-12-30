@@ -24,6 +24,7 @@ are meant to evolve.
 
 | Need | Read |
 |---|---|
+| New here, or from the other Claude account: where the project stands | [.planning/handoff/README.md](.planning/handoff/README.md) |
 | Layering, boundaries, contracts, anti-patterns A1–A10, CI tiers | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Framework gotchas (FastAPI, SQLAlchemy, Alembic, Pydantic, pytest, Next.js, mypy) | [AGENTS.md](AGENTS.md) |
 | What each module and file owns, its switches and routes | [docs/architecture/code-map.md](docs/architecture/code-map.md): search it, don't read it whole |

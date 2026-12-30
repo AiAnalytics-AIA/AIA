@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Machine Learning in AIA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column for the argument, the candidate table breaks out wide in its own scroller. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b232b; --muted:#56626e; --line:#d9dee3;
+  --accent:#1f5f7a;
+  --mvp:#1d6b46; --mvp-bg:#e3f2ea; --later:#8a5a00; --later-bg:#fbf0d9; --no:#9b2f2f; --no-bg:#f8e3e1;
+  --display:"Source Serif 4",Georgia,serif; --body:"Public Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13181d; --surface:#1b2229; --fg:#e4e8ec; --muted:#9aa6b2; --line:#2e3740; --accent:#7fc0db;
+  --mvp:#8fd6b0; --mvp-bg:#17362a; --later:#e8c271; --later-bg:#3a2f15; --no:#f0a29b; --no-bg:#3d1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13181d; --surface:#1b2229; --fg:#e4e8ec; --muted:#9aa6b2; --line:#2e3740; --accent:#7fc0db;
+  --mvp:#8fd6b0; --mvp-bg:#17362a; --later:#e8c271; --later-bg:#3a2f15; --no:#f0a29b; --no-bg:#3d1f1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.col{max-width:780px;margin:0 auto;display:grid;gap:20px}
+.wide{max-width:1400px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.45rem;margin-top:28px} h3{font-size:1.08rem}
+p,ul,ol{margin:0} ul,ol{padding-left:1.2em;display:grid;gap:6px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.06rem;color:var(--muted);max-width:65ch}
+code,.a{font-family:var(--mono);font-size:.82em}
+.a{color:var(--muted)}
+a{color:var(--accent)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.summary{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.box h3{display:flex;gap:8px;align-items:center}
+.chip{display:inline-block;font:600 .7rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.mvp{color:var(--mvp);background:var(--mvp-bg)} .later{color:var(--later);background:var(--later-bg)} .no{color:var(--no);background:var(--no-bg)}
+.box ul{font-size:.92rem}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--fg)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:.84rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;background:var(--bg);position:sticky;top:0}
+td:first-child{font-weight:600;min-width:150px}
+td:first-child small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+tr.group td{background:var(--bg);font-family:var(--display);font-size:1rem;padding-top:14px}
+td b{font-weight:600}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.92rem}
+.facts dt{color:var(--muted)} .facts dd{margin:0}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:.85rem}
+</style>
+<div class="col">
+  <div class="eyebrow">AIA · analysis for the product owner · 2 Nov 2026 · branch chore/pivot-business-decisions @ 4aefbbc4</div>
+  <h1>Machine learning in AIA after the pivot</h1>
+  <p class="lede">Which machine-learning methods would add real value to the nine steps of a study, how each would fit AIA's rules, and whether BigML itself could be used. BigML's catalogue is the checklist, with methods from outside it added. Every number in the examples is fictional: Velis Commerce, a Czech e-shop, choosing among seven warehousing options.</p>
+  <p class="note">The main finding: the value is not in predictive ML over the client's data, of which there is little. It is in methods that read the model's <b>20,000 Monte Carlo draws</b> and the client's <b>short time series</b>. All of them can be built in the domain layer on numpy and scipy, deterministically. BigML as a service does not belong in the product: today's rules never send client data there.</p>
+
+  <h2>Summary</h2>
+  <div class="summary">
+    <div class="box"><h3><span class="chip mvp">MVP</span></h3>
+      <ul>
+        <li><b>Scenario discovery (PRIM, with CART as a check)</b> over the Monte Carlo draws: "when does option C win". Výsledky, Sociomapa.</li>
+        <li><b>Variance-based sensitivity</b> (Sobol/Jansen; PRCC when inputs correlate). Already planned, <span class="a">CR4</span>.</li>
+        <li><b>Forecast baselines, ETS, scored by MASE</b>. Already planned, <span class="a">CR5</span>, with MAE replaced by MASE.</li>
+        <li><b>Empirical (conformal-style) intervals</b> from backtest errors, as an input's range on Předpoklady.</li>
+        <li><b>Robust outlier flags</b> on Data (MAD, seasonal residuals). A rule, not an isolation forest.</li>
+      </ul></div>
+    <div class="box"><h3><span class="chip later">Later</span></h3>
+      <ul>
+        <li>Clustering options by when they win together: a candidate answer to open question W24.</li>
+        <li>Logistic and linear regression on order rows (W8: orders lost after a delay; price elasticity, FIN5).</li>
+        <li>Gradient boosting with quantile loss, at order level.</li>
+        <li>Unit clusters (k-means / G-means), PCA, isolation forest, association rules for SKU slotting.</li>
+        <li>Causal and uplift methods, only with an experiment or a clean break in a series.</li>
+      </ul></div>
+    <div class="box"><h3><span class="chip no">Avoid</span></h3>
+      <ul>
+        <li>Deepnets, OptiML/AutoML, fusions.</li>
+        <li>Random forests and boosted trees over 24–36 monthly rows.</li>
+        <li>Topic models (a finding is a quote, not a topic).</li>
+        <li>WhizzML and batch predictions (AIA has its own workflow engine).</li>
+        <li>Sending client data to BigML's SaaS.</li>
+      </ul></div>
+  </div>
+
+  <h2>What holds for every candidate</h2>
+  <dl class="facts">
+    <dt>Libraries</dt><dd>The domain layer allows only numpy, scipy and numba (<span class="a">ARCHITECTURE.md:50 @ 4aefbbc4</span>), pinned in <span class="a">packages/aia_core/pyproject.toml:17-19 @ 4aefbbc4</span>. scikit-learn, statsmodels, pandas and lightgbm are not dependencies. All five MVP methods can be written on numpy/scipy. The boosting items under Later would need a change to ARCHITECTURE.md.</dd>
+    <dt>Model calls</dt><dd>None of these is a language-model call, so <code>GovernedModelGateway</code> is not involved. Ada may only propose (for example, which inputs to test); code computes.</dd>
+    <dt>Grade</dt><dd>Under W21, statistical and Monte Carlo results are "odhad" and a deterministic formula is "výpočet". Until A. Bahbouh registers a method it is "odhad (interní)", and it reaches the client report labelled, with a recorded approval warning (W27).</dd>
+    <dt>Determinism</dt><dd>PCG64 under the run's seed (<span class="a">.planning/plans/cost-model-study.md:425 @ 4aefbbc4</span>), fixed ordering and tie-breaks, optimisers from a fixed start, declared rounding. Hypothesis to check: multi-threaded BLAS can change the last bits of a sum, so the step should compute single-threaded.</dd>
+    <dt>Client data</dt><dd>Typically 24–36 months of KPIs, tens of thousands of order rows, invoices. Nothing with more than a few parameters can be fitted on monthly rows. Order rows are enough, but they are Class A (<span class="a">domain/residency.py:62-67 @ 4aefbbc4</span>) and enter only through an accepted data contract (<span class="a">client-data-in-analysis</span> 2, 3).</dd>
+  </dl>
+</div>
+
+<div class="wide">
+  <div class="col" style="margin-bottom:4px"><h2>Every candidate</h2>
+  <p class="lede" style="font-size:.95rem">The brief's five points: 1 step, hand-off and a Velis example; 2 data; 3 grade, Metodika and determinism; 4 where to build it; 5 risks. The table scrolls sideways.</p></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Method</th><th>1 · Step, hand-off, what people see (Velis)</th><th>2 · Data, and does a client have it</th><th>3 · Grade · Metodika · determinism</th><th>4 · Build / BigML / don't</th><th>5 · Risks</th></tr></thead>
+    <tbody>
+    <tr class="group"><td colspan="6">MVP</td></tr>
+    <tr>
+      <td>Scenario discovery: PRIM, CART as a check<small><span class="chip mvp">MVP</span> not in BigML; its tree is half of it</small></td>
+      <td><b>Model → Výsledky</b>, <b>Výsledky → Sociomapa</b>, <b>→ Osnova zprávy</b>. Over 20,000 draws: "C (Polish 3PL) has the lowest 5-year cost in 71 % of draws. When Czech wage growth ≥ 5.2 % and the Polish freight surcharge ≤ 11 Kč per order, it wins in 94 % (coverage 63 %, 9,840 draws)." The researcher sees a box with its density, coverage and two or three conditions.</td>
+      <td>The model's inputs and outputs only. Nothing extra from the client. 20,000 draws are plenty.</td>
+      <td>Odhad. Metodika: peeling step α, minimum box mass, maximum number of conditions, all fixed before results. Deterministic: PRIM and a single tree are pure functions of the draws, ties broken by index.</td>
+      <td><b>Build</b> in <code>domain/</code> on numpy (PRIM about 150 lines; one CART with Gini splits). A new chunk beside <span class="a">cost-model-study</span> CR4.</td>
+      <td>A box reads like a law of the world; it is a property of the model, so print "in this model". Fits noise when there are many inputs: cap the conditions and check on a held-out half of the draws.</td>
+    </tr>
+    <tr>
+      <td>Variance-based sensitivity (Sobol / Jansen; PRCC)<small><span class="chip mvp">MVP</span> already CR4</small></td>
+      <td><b>Předpoklady ↔ Výsledky</b>. "Diesel price and parcel volume explain 58 % and 21 % of the variance of the NPV difference C − A." Says which range is worth narrowing; feeds EVPPI (CR6).</td>
+      <td>The model only. Jansen needs N(k+2) runs: for 12 inputs and N = 4,096, about 57,000 evaluations, cheap for a cash-flow model.</td>
+      <td>Odhad, with bootstrap intervals. Metodika: correlated inputs (W13) break Sobol's independence, so PRCC or Shapley effects. Deterministic under the seed.</td>
+      <td><b>Build</b> (<span class="a">.planning/plans/cost-model-study.md:24 @ 4aefbbc4</span>). BigML has nothing like it.</td>
+      <td>A sensitivity index is read as real-world importance. Under correlation only PRCC/Shapley hold. A low index can still matter in the tails.</td>
+    </tr>
+    <tr>
+      <td>Forecasts: naive, seasonal naive, drift, ETS; scored by MASE<small><span class="chip mvp">MVP</span> ≈ BigML time series</small></td>
+      <td><b>Data → Předpoklady</b>. "Monthly orders, 30 months. ETS(A,A,A) scores MASE 0.82 against seasonal naive over 6 rolling origins, so it is used." A forecast that does not beat its baseline is not used, and the page says so.</td>
+      <td>24–36 months is enough for the baselines. Seasonal ETS needs two cycles (24 months), leaving only 4–8 backtest origins: fragile, so print the number of origins.</td>
+      <td>Odhad. Metodika: question 10 (forecast evaluation); ADR 0046 decision 10 (3) replaces CR5's "held-out MAE" with MASE. Deterministic: parameters fitted from a fixed start (scipy L-BFGS-B), tested against captured outputs.</td>
+      <td><b>Build</b> (<span class="a">.planning/plans/cost-model-study.md:25 @ 4aefbbc4</span>). statsmodels only as a source of test fixtures, never a dependency.</td>
+      <td>Choosing a model on 6 origins is close to chance. Structure breaks (a new carrier, Black Friday). MAPE fails at zeros.</td>
+    </tr>
+    <tr>
+      <td>Empirical / conformal intervals from backtest errors<small><span class="chip mvp">MVP</span> not in BigML</small></td>
+      <td><b>Data → Předpoklady</b> (W14: an input's distribution follows its source). "90 % interval for 12-month volume: 412–486 thousand orders", from the quantiles of the forecast's own errors, not from assumed normality.</td>
+      <td>The backtest errors above. With 6 origins a 90 % quantile is uncertain: print the count, and below a stated minimum fall back to the guarantor's range (PERT).</td>
+      <td>Odhad. Metodika: minimum origins, how errors widen with horizon, exchangeability over time. Deterministic (sorted quantiles).</td>
+      <td><b>Build</b> as part of CR5, feeding CR3.</td>
+      <td>The conformal guarantee assumes exchangeability, which a time series does not have. Call it a calibration, not a guarantee.</td>
+    </tr>
+    <tr>
+      <td>Robust outlier flags (MAD, Hampel, seasonal residuals)<small><span class="chip mvp">MVP</span> instead of isolation forest</small></td>
+      <td><b>Data</b>, the quality report (<span class="a">client-data-in-analysis</span> 2a, <span class="a">cost-model-study</span> CR1). "Returns in November 2025: 3.4× the median, flagged." The researcher decides: keep (Black Friday) or exclude with a reason.</td>
+      <td>Monthly KPIs and rows. Always enough.</td>
+      <td>A flag, not a number in the report. Metodika: the threshold (say 3.5 MAD), who may exclude, how it is recorded. Fully deterministic.</td>
+      <td><b>Build</b> in the domain, a few dozen lines.</td>
+      <td>Dropping inconvenient points. So nothing disappears without a person's decision and a record ("missing stays missing").</td>
+    </tr>
+
+    <tr class="group"><td colspan="6">Later</td></tr>
+    <tr>
+      <td>Clustering options by shared wins<small><span class="chip later">For W24</span> ≈ BigML clusters, different rows</small></td>
+      <td><b>Sociomapa systémů</b> (A6: "which options win in the same futures, and which hedge each other"). "B and F win in the same draws (high volume, low wages); C and G hedge: C wins where G loses." A similarity matrix of win or regret indicators, hierarchical clustering.</td>
+      <td>The model's draws only.</td>
+      <td>Modelled (the scenario map's mode). Metodika: the similarity measure, the threshold. Deterministic.</td>
+      <td><b>Build</b>, after W24 (what the maps draw) is decided. It may be the map's content, or a check beside it.</td>
+      <td>A distance read as an effect size (the never-claim list). A cluster exists only in the model.</td>
+    </tr>
+    <tr>
+      <td>Logistic regression / matched groups on rows<small><span class="chip later">Later</span> BigML logistic regression</small></td>
+      <td><b>Data → Předpoklady</b> (W8, <span class="a">client-data-in-analysis</span> 12). "Orders delayed over 2 days: repeat purchase 31 % against 38 % for matched orders; difference 7 points (90 % interval 3–11), 18,400 rows." The range for the "loss after delay" input.</td>
+      <td>Order rows with delay and repeat purchase: an e-shop usually has them. Matching variables (region, category, new vs returning) are often missing.</td>
+      <td>Odhad (internal until registered). Metodika: matching or regression, which confounders, the wording that forbids a causal reading. Deterministic with a fixed solver.</td>
+      <td><b>Build</b> on scipy (IRLS, about 80 lines). Not BigML: the rows are Class A.</td>
+      <td>High risk of being read as cause: remote regions are delayed more and buy less. Print "association, not effect".</td>
+    </tr>
+    <tr>
+      <td>Linear / log-log regression: price elasticity<small><span class="chip later">Later</span> FIN5; BigML linear regression</small></td>
+      <td><b>Data → Předpoklady → Model</b>. "Elasticity −1.4 (90 % interval −2.1 to −0.8)."</td>
+      <td>Needs enough price changes. Most e-shops change prices rarely, so the interval will be wide.</td>
+      <td>Odhad. Metodika: price endogeneity, promotions, season. Deterministic.</td>
+      <td><b>Build</b> (numpy lstsq), plan <span class="a">quantitative-families</span> FIN5.</td>
+      <td>Prices move because of demand, biasing the estimate. The interval must lead.</td>
+    </tr>
+    <tr>
+      <td>Gradient boosting, quantile loss<small><span class="chip later">Later</span> BigML boosted trees; quantile loss unconfirmed</small></td>
+      <td><b>Data → Předpoklady</b>, operations view: "95th percentile delivery time by region and carrier".</td>
+      <td>Tens of thousands of delivery rows: enough. Monthly KPIs: never.</td>
+      <td>Odhad. Metodika: out-of-sample validation, quantile calibration. Deterministic with a seed and one thread.</td>
+      <td>Needs a library (scikit-learn or lightgbm) in the domain: an ARCHITECTURE.md change. Until then, linear quantile regression on scipy.</td>
+      <td>Opaque, over-fits easily; SHAP explanations get read causally.</td>
+    </tr>
+    <tr>
+      <td>Unit clusters (k-means / G-means) and PCA<small><span class="chip later">Later</span> BigML clusters, PCA</small></td>
+      <td><b>Sociomapa</b>, unit mode (SYS11): customers or SKUs by RFM. PCA as a diagnostic for the period map.</td>
+      <td>Rows, yes. But the unit mode waits on the validation suite.</td>
+      <td>Odhad. Metodika: number of clusters, scaling, stability (bootstrap). k-means is deterministic only with a fixed initialisation.</td>
+      <td><b>Build</b> after SYS11.</td>
+      <td>Clusters always appear, even in noise. Claim nothing without a stability test.</td>
+    </tr>
+    <tr>
+      <td>Isolation forest<small><span class="chip later">Later</span> BigML anomaly detection</small></td>
+      <td><b>Data</b>: odd invoice rows (a duplicate payment, VAT that does not add up).</td>
+      <td>Rows, yes.</td>
+      <td>A flag. Randomised: deterministic only under a seed; its score is harder to explain than MAD.</td>
+      <td>Only if robust rules demonstrably miss things. Build, don't call.</td>
+      <td>A score with no reason; the researcher cannot see why a row was flagged.</td>
+    </tr>
+    <tr>
+      <td>Association rules (basket)<small><span class="chip later">Later</span> BigML association discovery</small></td>
+      <td><b>Výsledky</b>, logistics view: "phone cases and screen protectors are picked together (lift 4.2), so slot them side by side"; an input to the own-warehouse capacity.</td>
+      <td>Order rows with SKUs: an e-shop has them.</td>
+      <td>Výpočet (counts and shares), rules with their support. Deterministic.</td>
+      <td><b>Build</b> if the logistics view needs slotting.</td>
+      <td>Thousands of rules, most of them chance: a support threshold and a multiple-testing correction.</td>
+    </tr>
+    <tr>
+      <td>Causal and uplift methods (DiD, synthetic control, uplift)<small><span class="chip later">Later</span> not in BigML</small></td>
+      <td><b>Data → Předpoklady</b>: "what did switching carriers in March change".</td>
+      <td>Usually neither an experiment nor a control group. Only with a clean break and a comparable series.</td>
+      <td>Odhad with explicit assumptions. A hard question for Metodika.</td>
+      <td>Only once a client has an experiment. Otherwise no.</td>
+      <td>On small business data, the highest risk of false confidence.</td>
+    </tr>
+
+    <tr class="group"><td colspan="6">Avoid</td></tr>
+    <tr>
+      <td>Random forests, boosted trees, deepnets on monthly KPIs<small><span class="chip no">No</span></small></td>
+      <td>Tempting for "predicting revenue". But the study's model is a cash flow with ranges and guarantors, not a predictor.</td>
+      <td>24–36 rows. Short by orders of magnitude.</td>
+      <td>Unexplainable, and reproducible only with great care.</td>
+      <td>No.</td>
+      <td>Certain to over-fit; looks precise and isn't.</td>
+    </tr>
+    <tr>
+      <td>OptiML / AutoML, fusions<small><span class="chip no">No</span></small></td>
+      <td>Automatic model choice contradicts "the method is fixed before results" and registration in Metodika.</td>
+      <td>—</td>
+      <td>Metodika cannot register a method that chooses itself.</td>
+      <td>No.</td>
+      <td>Hidden forking paths, optimistic validation.</td>
+    </tr>
+    <tr>
+      <td>Topic models<small><span class="chip no">No</span></small></td>
+      <td>Rešerše already has its rule: a finding is a quote in a captured source (decision 6). A topic is not a quote.</td>
+      <td>—</td>
+      <td>—</td>
+      <td>No. Text summaries, if any, go through the gateway as proposals.</td>
+      <td>Unanchored topics reach the report as facts.</td>
+    </tr>
+    <tr>
+      <td>WhizzML, batch predictions<small><span class="chip no">No</span></small></td>
+      <td>AIA has a workflow engine with fixed steps, artifacts and fingerprints.</td>
+      <td>—</td>
+      <td>—</td>
+      <td>No: a second orchestrator and vendor lock-in.</td>
+      <td>—</td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="col">
+  <h2>BigML itself</h2>
+  <dl class="facts">
+    <dt>Checked</dt><dd>BigML's Terms of Service (updated 29 Nov 2024) cover the dashboard, the BigML.io API and WhizzML; the excerpts found name no hosting region and no DPA. BigML offers private deployments in a VPC or on-premises. Private-deployment prices come only from third-party sites: Lite about USD 10,000 a year, Bronze USD 45,000 a year plus USD 10,000 setup, an example single instance at USD 55,000.</dd>
+    <dt>Not checked</dt><dd>bigml.com and static.bigml.com are not in this session's allowed network domains, so I could not read their pricing page or documentation directly. Where the shared SaaS runs, whether it has an EU region, its DPA and subprocessor list: hypothesis until BigML answers.</dd>
+    <dt>Client data there?</dt><dd><b>No, never under today's rules.</b> Client rows are Class A and their aggregates Class B (<span class="a">domain/residency.py:51-67 @ 4aefbbc4</span>). They leave only over a governed route approved for their class, in the EU (ADR 0008), and a deployment holding real client data enforces the gates (A4). BigML is no such route. Making it one would take a contracted EU region, a DPA, a new route through the egress boundary and an ADR 0008 amendment.</dd>
+    <dt>Determinism</dt><dd>Training on the vendor's servers can change between platform versions, so AIA could not promise "same inputs, same bytes". An exported model with local prediction through BigML's Python bindings would be reproducible; the training would not.</dd>
+    <dt>Cost against value</dt><dd>The five MVP methods are a few hundred lines on numpy/scipy, with no licence. A private deployment at tens of thousands of USD a year would mostly buy methods this page recommends avoiding.</dd>
+    <dt>Where it helps</dt><dd>Outside the product: the owner can try an idea in BigML on fictional or public data (Class C) before it is proposed to Metodika.</dd>
+  </dl>
+
+  <h2>Questions</h2>
+  <h3>For the product owner</h3>
+  <ol>
+    <li>Do you confirm that no client data goes to BigML or any other external ML service, now or later? Or do you want a quote for an EU private deployment?</li>
+    <li>Add chunks to <span class="a">cost-model-study</span> for scenario discovery (PRIM) and empirical forecast intervals now, or wait for W24?</li>
+    <li>Should scenario discovery and shared-win clustering be what Sociomapa systémů draws (W24), or a view of their own on Výsledky?</li>
+    <li>May the domain layer later take scikit-learn (or another ML library), or does it stay numpy/scipy/numba only?</li>
+  </ol>
+  <h3>For A. Bahbouh (Metodika)</h3>
+  <ol start="5">
+    <li>PRIM: peeling step, minimum box mass, maximum conditions, a held-out half of the draws. Is a box "odhad" when it only reads the model?</li>
+    <li>Forecasts (your question 10): is MASE &lt; 1 against seasonal naive enough, or "strictly better at every origin"? The minimum number of origins?</li>
+    <li>Intervals from backtest errors: from how many errors to trust them, how to scale them with horizon, what to do with fewer.</li>
+    <li>Outliers: the threshold, who may exclude a value, and whether an exclusion is recorded in the approval ledger.</li>
+    <li>W8: matched groups or regression? Which confounders are required, and which sentence in the report forbids a causal reading?</li>
+    <li>Sensitivity with correlated inputs (W13): PRCC or Shapley effects?</li>
+  </ol>
+
+  <footer>Anchors point at branch <code>chore/pivot-business-decisions</code> @ 4aefbbc4 (PR #1150, not merged). Decisions W1–W28 and A1–A15 are ADR 0046's. No paid model or API was called; Velis Commerce and every number in the examples are fictional.</footer>
+</div>
+
+</body></html>
