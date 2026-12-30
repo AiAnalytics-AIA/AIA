@@ -53,7 +53,7 @@ recommendation, how sure we are, what would change it, and a report where every 
 | [#1170](https://github.com/AiAnalytics-AIA/AIA/pull/1170) The MVP as twenty modules | Stale draft | Nigel decides |
 | Branch `feature/sociomapa-systemu-decisions`, Aram | No pull request, CI never ran | Nine map statistics (decisions SM10 to SM18). SYS22 to SYS24 are open |
 
-#1173, #1175 and #1176 were merged into `develop` on 30 Dec (`463a0bb48`). CI on that commit failed on two checks, lint and the Python dependency audit, so the development site was not updated. Fix those first: every new pull request inherits them.
+#1173, #1175, #1176 and #1177 were merged into `develop` on 30 Dec. #1177 (`43e946f2f`) fixed the lint and dependency audit failures. The merge deploys to the development site only after its CI passes, so check the latest "Deploy develop" run before relying on the site. The pillow exception it added has to be rechecked by 30 January 2027.
 
 ## What waits for Nigel or Aram
 
