@@ -10,7 +10,7 @@ No secret value belongs in this repository, in a pull request or in chat. This p
 3. **A cloud environment** with Python 3.12, Node 20 and network access to GitHub, PyPI and npm. `make setup`, `make services` (PostgreSQL, MinIO), `make migrate`.
 4. **AWS**, only for deployment or live checks. Region `eu-central-1`. Read [`infra/develop/README.md`](../../infra/develop/README.md) and
    [`deploy/develop/README.md`](../../deploy/develop/README.md). Planning and most coding need no AWS access.
-5. **The first message to the new session** should name the branch: "Work from `develop` and read `.planning/handoff/README.md`."
+5. **The first message to the new session** is ready to copy in [`new-project.md`](new-project.md), with the project's goal and instructions.
 
 ## Artifacts: private until shared
 

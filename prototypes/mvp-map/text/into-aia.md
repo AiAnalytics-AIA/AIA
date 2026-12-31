@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798640277-3688, exported 30 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683206-3c8f, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Models and Database > Into AIA  (#into-aia)
 
@@ -9,9 +9,9 @@ You decided on 9 Dec that everything Aram is designing is rebuilt inside the one
 77–122
 
 build days into the MVP, spread over waves 1 to 5
-275–423
+323–501
 
-build days to the end of the MVP (waves 1 to 5), about 18 to 28 weeks at three build sessions; the production release follows in wave 6
+build days to the end of the MVP (waves 1 to 5), about 22 to 33 weeks at three build sessions; the production release follows in wave 6
 29–46
 
 build days after the MVP

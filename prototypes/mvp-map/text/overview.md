@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798640277-3688, exported 30 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683206-3c8f, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Overview > Overview  (#overview)
 
@@ -133,19 +133,19 @@ planned, waits on an open point
 in the scope record only
 part has no plan
 no plan yet
-77
+78
 cards in the MVP
-45
+46
 of them the study stops without
 7 built
 35 in a plan file
 2 planned, waits on an open point
-1 no plan yet
-275–423
+2 no plan yet
+323–501
 build days to the end of the MVP, in waves 1 to 5
-71
+73
 decisions made
-56
+54
 questions open
 12
 statements say when it is done
@@ -168,11 +168,11 @@ planned, waits on an open point
 in the scope record only
 part has no plan
 no plan yet
-In the MVP: 77 cards
-the study stops without 45 of them
+In the MVP: 78 cards
+the study stops without 46 of them
 32 are optional
 after the MVP: 64
-needed cards with an open point: 15
+needed cards with an open point: 16
 Step 1 · Zadání
 Brief
 2 needed · 4 optional · 4 after
@@ -1783,9 +1783,9 @@ Discuss
 + Note
 Money, data protection, tests and release
 Across all steps
-3 needed · 3 optional · 9 after
+4 needed · 3 optional · 9 after
 The study stops without it
-3
+4
 Nine business steps replace the survey stages
 The researcher sees every new study as nine steps, from Zadání to Zpráva, with the model steps shown only when the brief says the decision needs a calculation. AIA leaves the survey stages out of new studies and keeps them readable, but not editable, on old ones.
 Without the nine steps the ChemVitro study has no place on screen, and every later step hangs on this one list.
@@ -1819,6 +1819,20 @@ The MVP is finished only when this one study is accepted, and the scope document
 Plan: mvp-master-plan MP17 · cost-model-study CR10b† · mvp-acceptance-harness 5 6 10 · wave 1, 5
 † written into its plan file on 7 Dec, in draft PR #1176; merging waits for the owner's word.
 in a plan file
+more
+Keep
+Change
+Cut
+Later
+Discuss
++ Note
+Scored comparison: options ranked by weighted criteria, no cost model
+The researcher starts a study without the Model step, for example to choose between countries or strategies. One table holds the options, the criteria and a score in every cell, each with its source or the named person who judged it. The goals and weights are locked first; then AIA ranks the options and shows whether the order holds when a weight changes.
+Added by Nigel on 30 Dec, on top of the plan: past client work often compares options in a scored table, and ChemVitro alone does not cover that.
+Open point: Rough estimate 16 to 23 build days; no plan file yet. Open: how to score a criterion with no hard number, and what an empty cell does.
+No plan item names it yet.
+open point
+no plan yet
 more
 Keep
 Change
@@ -2006,14 +2020,12 @@ Legal advice: the law is cited, never interpreted for the client
 W19
 Waiting for a decision
 
-56 questions are open. Each has its background and a proposed answer on the Decisions tab.
+54 questions are open. Each has its background and a proposed answer on the Decisions tab.
 
 Click a group to open its list.
 
 For you, the product owner
-25
-What does starting from the ground up mean for the code?
-Q-GROUND
+24
 Is the assistant chat on every step part of the MVP?
 Q-CHAT
 Is the MVP line in the right place?
@@ -2063,7 +2075,7 @@ Q-ASCOPE · answered
 May a tested model answer go into a client report?
 Q-MODELCLIENT · answered
 For the methodologist
-17
+16
 When do two points on the map stand close together?
 Q-AR1
 What does the height of a point mean?
@@ -2088,8 +2100,6 @@ May a study use numbers from 2026?
 Q-AR11
 How do we compute an investment that pays back over years?
 Q-AR12
-How much time does Aram have, and is the split right?
-Q-ARAMTIME
 Vlivy needs 5 raters, the expert map 12 experts: is that intended?
 Q-RATERS
 The rule that admits the client's numbers
