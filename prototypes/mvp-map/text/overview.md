@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798666181-f0ef, exported 31 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683086-2433, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Overview > Overview  (#overview)
 
@@ -141,11 +141,11 @@ of them the study stops without
 35 in a plan file
 2 planned, waits on an open point
 2 no plan yet
-291–446
+323–501
 build days to the end of the MVP, in waves 1 to 5
-72
+73
 decisions made
-56
+54
 questions open
 12
 statements say when it is done
@@ -2020,14 +2020,12 @@ Legal advice: the law is cited, never interpreted for the client
 W19
 Waiting for a decision
 
-56 questions are open. Each has its background and a proposed answer on the Decisions tab.
+54 questions are open. Each has its background and a proposed answer on the Decisions tab.
 
 Click a group to open its list.
 
 For you, the product owner
-25
-What does starting from the ground up mean for the code?
-Q-GROUND
+24
 Is the assistant chat on every step part of the MVP?
 Q-CHAT
 Is the MVP line in the right place?
@@ -2077,7 +2075,7 @@ Q-ASCOPE · answered
 May a tested model answer go into a client report?
 Q-MODELCLIENT · answered
 For the methodologist
-17
+16
 When do two points on the map stand close together?
 Q-AR1
 What does the height of a point mean?
@@ -2102,8 +2100,6 @@ May a study use numbers from 2026?
 Q-AR11
 How do we compute an investment that pays back over years?
 Q-AR12
-How much time does Aram have, and is the split right?
-Q-ARAMTIME
 Vlivy needs 5 raters, the expert map 12 experts: is that intended?
 Q-RATERS
 The rule that admits the client's numbers

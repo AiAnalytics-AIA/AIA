@@ -1,6 +1,6 @@
 # First build tasks for the new codebase
 
-Wave 1 of the MVP. Where the map or an older plan still describes a new study inside this repository, this page is newer.
+Wave 1 of the MVP. Where an older plan still describes a new study inside this repository, this page is newer.
 
 Written 31 Dec 2026 after Nigel chose "New codebase, reuse proven parts". Today's AIA, in this repository, is the source of proven parts.
 Measured on `develop` at 31 Dec 02:10 UTC. Build days are rough first estimates.

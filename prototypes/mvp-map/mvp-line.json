@@ -1,5 +1,5 @@
 {
- "version": "1798666181-f0ef",
+ "version": "1798683086-2433",
  "exported": "2026-12-31",
  "MVPLINE": {
   "date": "30 Nov 2026, updated 28 Dec 2026 (goals and priorities replace the decision rule; the report editor is needed; Aram's models sit in the Model step)",
@@ -5135,23 +5135,23 @@
  "WAVES": [
   [
    1,
-   "Contracts and Data",
-   "Smlouvy a Data",
-   "2–3",
-   34,
-   51,
-   "Contracts and known-answer cases accepted. The rule is frozen. The study shell, the evidence rules and the contracts for questions, answers and registered models exist.",
-   "Smlouvy a případy se známou odpovědí přijaty. Pravidlo je zmrazené. Kostra studie, pravidla dokladů a smlouvy pro otázky, odpovědi a registrované modely existují."
+   "Foundation, contracts and Data",
+   "Základ, smlouvy a Data",
+   "4–6",
+   52,
+   82,
+   "The new codebase stands with its own checks, sign-in, job queue and AI route. Contracts and known-answer cases accepted. The rule is frozen. The study shell, the evidence rules and the contracts for questions, answers and registered models exist.",
+   "Nový kód stojí s vlastními kontrolami, přihlášením, frontou úloh a cestou k AI. Smlouvy a případy se známou odpovědí přijaty. Pravidlo je zmrazené. Kostra studie, pravidla dokladů a smlouvy pro otázky, odpovědi a registrované modely existují."
   ],
   [
    2,
    "Inputs and Model",
    "Vstupy a Model",
-   "5–7",
-   73,
-   110,
-   "Sources reconciled with the cost scope checked. The model reads fixed inputs. Research runs on the study and keeps the client's name out. Zadání writes the question record. Aram's source data sit in AIA's cloud with their licences listed.",
-   "Zdroje odsouhlaseny včetně rozsahu nákladů. Model čte pevné vstupy. Rešerše běží na studii a jméno klienta drží mimo dotazy. Zadání zapisuje záznam otázky. Aramova zdrojová data jsou v cloudu AIA se seznamem licencí."
+   "5–8",
+   81,
+   124,
+   "Deep Research runs in the new codebase. Sources reconciled with the cost scope checked. The model reads fixed inputs. Research runs on the study and keeps the client's name out. Zadání writes the question record. Aram's source data sit in AIA's cloud with their licences listed.",
+   "Deep Research běží v novém kódu. Zdroje odsouhlaseny včetně rozsahu nákladů. Model čte pevné vstupy. Rešerše běží na studii a jméno klienta drží mimo dotazy. Zadání zapisuje záznam otázky. Aramova zdrojová data jsou v cloudu AIA se seznamem licencí."
   ],
   [
    3,
@@ -5168,8 +5168,8 @@
    "Information and maps",
    "Informace a mapy",
    "4–6",
-   59,
-   94,
+   60,
+   96,
    "Worth of information computed. Maps find what was planted and pass the weight test. Results reach the outline. The registered models run inside AIA; the map engine runs on Aram's rule and is checked again.",
    "Hodnota informace spočítaná. Mapy najdou vložené a projdou zkouškou vah. Výsledky se dostanou do osnovy. Registrované modely běží uvnitř AIA; motor mapy běží na Aramově pravidle a je znovu ověřený."
   ],
@@ -5177,9 +5177,9 @@
    5,
    "Report and acceptance",
    "Report a přijetí",
-   "4–6",
-   59,
-   91,
+   "4–7",
+   64,
+   99,
    "The report with its quality annex and PDF. The meaning check warns. The new-model pipeline runs with your click and gives the same answers as Aram's system. The review decides release. One live run on the development site.",
    "Report s přílohou kvality a PDF. Kontrola významu varuje. Linka pro nové modely běží s vaším kliknutím a dává stejné odpovědi jako Aramův systém. O vydání rozhodne kontrola. Jeden ostrý běh ve vývojovém prostředí."
   ],

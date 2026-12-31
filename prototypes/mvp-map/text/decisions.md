@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798666181-f0ef, exported 31 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683086-2433, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Decisions and open points > Decisions and open points  (#decisions)
 
@@ -7,21 +7,21 @@ Decisions and open questions
 Answer a question by picking an option or by writing your own answer; ★ marks what we propose. Each answer is saved for everyone who opens this page and goes into Session notes, ready to be recorded in the plan files. A decision already made can be confirmed or reopened.
 
 Open questions
-56
+54
 Decided
-72
+73
 For you
-20 of 25 answered
+20 of 24 answered
 For Aram
-0 of 17 answered
+0 of 16 answered
 From the coordinator
 9 of 14 answered
-To answer27
+To answer25
 Needs a conversation0
 Answered29
-All56
+All54
 All steps
-Whole MVP4
+Whole MVP2
 Zadání4
 Data4
 Rešerše
@@ -31,26 +31,6 @@ Výsledky4
 Sociomap5
 Osnova reportu1
 Report2
-Q-GROUND
-Whole MVP
-for you
-To answer
-What does starting from the ground up mean for the code?
-
-Proposed: a new, clean study inside the repository we have. Sign-in, client files, Deep Research, the AI route, the job queue and the report export are taken over; the survey code stays apart and is archived after the MVP is accepted. A new repository would mean rebuilding all of that first.
-
-Show the background
-
-Pick one.
-
-A new study inside the existing repository
-★ Proposed
-A new, empty repository
-Rework the current app in place
-Something else: write it below
-In your own words (optional)
-Needs a conversation
-Pick an option or write an answer.
 Q-CHAT
 Whole MVP
 for you
@@ -585,26 +565,6 @@ Pick one.
 By question: cash-flow model for investments, one formula for simple comparisons; same futures and same tie rule in both
 ★ Proposed
 Cash-flow model for everything
-Something else: write it below
-In your own words (optional)
-Needs a conversation
-Pick an option or write an answer.
-Q-ARAMTIME
-Whole MVP
-for Aram
-To answer
-How much time does Aram have, and is the split right?
-
-Proposed: Aram owns the maps, the prediction models, their database and the independent check of the cost model, about 87 to 137 build days. To finish by 3 March that is 2 to 3 build sessions a day from 4 January. If there is less time, the new-model pipeline (12 to 18 days) moves after the MVP first.
-
-Show the background
-
-Pick one.
-
-The split and the time fit
-★ Proposed
-The split fits, the time is less
-Split it differently
 Something else: write it below
 In your own words (optional)
 Needs a conversation

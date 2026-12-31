@@ -1,55 +1,55 @@
-<!-- Text of the MVP Map page, version 1798666181-f0ef, exported 31 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683086-2433, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Build plan > Build order  (#waves)
 
 Build order
 
-The MVP is waves 1 to 5 (your decision of 16 Dec): it ends when the ChemVitro study runs end to end on the development site. That is 291 to 446 build days, about 19 to 30 weeks at three build sessions. The scope record's five waves were re-cut on 7 Dec with the work your answers added, on 9 Dec with Aram's system rebuilt inside AIA (77 to 122 days; see Models and Database, Into AIA), and on 30 Dec with the work the agreed screens added, together with scored comparisons (44 to 69 days, rough; see With Aram). After the MVP: Production (wave 6), to the production release 319 to 491 days, and the second case (wave 7), all seven 355 to 547. Each row is a card the study stops without; a dot marks a wave that builds part of it.
+The MVP is waves 1 to 5 (your decision of 16 Dec): it ends when the ChemVitro study runs end to end on the development site. That is 323 to 501 build days, about 22 to 33 weeks at three build sessions. The scope record's five waves were re-cut on 7 Dec with the work your answers added, on 9 Dec with Aram's system rebuilt inside AIA (77 to 122 days; see Models and Database, Into AIA), on 30 Dec with the work the agreed screens added, together with scored comparisons (44 to 69 days, rough), and on 31 Dec with the new codebase (32 to 55 days, rough; see With Aram). After the MVP: Production (wave 6), to the production release 351 to 546 days, and the second case (wave 7), all seven 387 to 602. Each row is a card the study stops without; a dot marks a wave that builds part of it.
 
 Timeline: early March is the aim, at 8 build sessions a day
 
-Your aim of 16 Dec: the MVP, waves 1 to 5 at full scope, done early March 2027. The build starts on 4 January, not on 17 Dec as first planned, working days only. Up to 3 March there are 43 working days, and the full estimate of 291 to 446 build days needs 7 to 11 sessions a day. At 8 a day the MVP is done between 23 February and 22 March.
+Your aim of 16 Dec: the MVP, waves 1 to 5 at full scope, done early March 2027. The build starts on 4 January, not on 17 Dec as first planned, working days only. Up to 3 March there are 43 working days, and the full estimate of 323 to 501 build days needs 8 to 12 sessions a day. At 8 a day the MVP is done between 1 March and 31 March.
 
-Decision prototype: 2 February – 17 February. The end of wave 3: the ChemVitro study runs from Zadání to the decision on the development site, with its futures and the finance table, but without the maps and the report. Before it, on 29 January, a thin version passes all nine steps.
+Decision prototype: 5 February – 25 February. The end of wave 3: the ChemVitro study runs from Zadání to the decision on the development site, with its futures and the finance table, but without the maps and the report. Around 5 February a thin version passes all nine steps.
 
 The dates on each wave are when it ends, at the low and the high estimate.
 
 WAVE 1
-Contracts and Data
-34–51 build days
-Done 8 January – 12 January at 8 sessions a day
+Foundation, contracts and Data
+52–82 build days
+Done 12 January – 18 January at 8 sessions a day
 
-Contracts and known-answer cases accepted. The rule is frozen. The study shell, the evidence rules and the contracts for questions, answers and registered models exist.
+The new codebase stands with its own checks, sign-in, job queue and AI route. Contracts and known-answer cases accepted. The rule is frozen. The study shell, the evidence rules and the contracts for questions, answers and registered models exist.
 
 needed cards it works on: 17
 WAVE 2
 Inputs and Model
-73–110 build days
-Done 21 January – 1 February at 8 sessions a day
+81–124 build days
+Done 26 January – 8 February at 8 sessions a day
 
-Sources reconciled with the cost scope checked. The model reads fixed inputs. Research runs on the study and keeps the client's name out. Zadání writes the question record. Aram's source data sit in AIA's cloud with their licences listed.
+Deep Research runs in the new codebase. Sources reconciled with the cost scope checked. The model reads fixed inputs. Research runs on the study and keeps the client's name out. Zadání writes the question record. Aram's source data sit in AIA's cloud with their licences listed.
 
 needed cards it works on: 15
 WAVE 3
 Futures and Decision
 66–100 build days
-Done 2 February – 17 February at 8 sessions a day · decision prototype
+Done 5 February – 25 February at 8 sessions a day · decision prototype
 
 Futures at three rates and the finance table. A study without a model ranks its options from a scored table. Every decisive comparison settled or printed as unsettled. The router answers on the Model step; the master database and the 2026 hold-out run in the cloud.
 
 needed cards it works on: 16
 WAVE 4
 Information and maps
-59–94 build days
-Done 11 February – 5 March at 8 sessions a day
+60–96 build days
+Done 17 February – 15 March at 8 sessions a day
 
 Worth of information computed. Maps find what was planted and pass the weight test. Results reach the outline. The registered models run inside AIA; the map engine runs on Aram's rule and is checked again.
 
 needed cards it works on: 13
 WAVE 5
 Report and acceptance
-59–91 build days
-Done 23 February – 22 March at 8 sessions a day
+64–99 build days
+Done 1 March – 31 March at 8 sessions a day
 
 The report with its quality annex and PDF. The meaning check warns. The new-model pipeline runs with your click and gives the same answers as Aram's system. The review decides release. One live run on the development site.
 
