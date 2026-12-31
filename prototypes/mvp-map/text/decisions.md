@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798640277-3688, exported 30 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798666181-f0ef, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Decisions and open points > Decisions and open points  (#decisions)
 
@@ -9,7 +9,7 @@ Answer a question by picking an option or by writing your own answer; ★ marks 
 Open questions
 56
 Decided
-71
+72
 For you
 20 of 25 answered
 For Aram

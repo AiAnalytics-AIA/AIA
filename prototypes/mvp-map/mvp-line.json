@@ -1,6 +1,6 @@
 {
- "version": "1798640277-3688",
- "exported": "2026-12-30",
+ "version": "1798666181-f0ef",
+ "exported": "2026-12-31",
  "MVPLINE": {
   "date": "30 Nov 2026, updated 28 Dec 2026 (goals and priorities replace the decision rule; the report editor is needed; Aram's models sit in the Model step)",
   "cols": [
@@ -1785,6 +1785,27 @@
     ]
    },
    {
+    "k": "platform-scored-comparison",
+    "c": "x-plat",
+    "t": "need",
+    "n": [
+     "Scored comparison: options ranked by weighted criteria, no cost model",
+     "Bodované srovnání: pořadí možností podle vážených kritérií, bez nákladového modelu"
+    ],
+    "w": [
+     "The researcher starts a study without the Model step, for example to choose between countries or strategies. One table holds the options, the criteria and a score in every cell, each with its source or the named person who judged it. The goals and weights are locked first; then AIA ranks the options and shows whether the order holds when a weight changes.",
+     "Výzkumník začne studii bez kroku Model, například když vybírá mezi zeměmi nebo strategiemi. Jedna tabulka drží možnosti, kritéria a v každé buňce body, vždy se zdrojem nebo se jménem člověka, který je posoudil. Cíle a váhy se zamknou předem; AIA pak možnosti seřadí a ukáže, jestli pořadí drží, když se některá váha změní."
+    ],
+    "y": [
+     "Added by Nigel on 30 Dec, on top of the plan: past client work often compares options in a scored table, and ChemVitro alone does not cover that.",
+     "Přidal Nigel 30. prosince nad rámec plánu: minulá práce pro klienty často srovnává možnosti v bodované tabulce a samotné ChemVitro to nepokryje."
+    ],
+    "o": [
+     "Rough estimate 16 to 23 build days; no plan file yet. Open: how to score a criterion with no hard number, and what an empty cell does.",
+     "Hrubý odhad 16 až 23 dní stavby; soubor plánu zatím není. Otevřené: jak bodovat kritérium bez tvrdého čísla a co udělá prázdná buňka."
+    ]
+   },
+   {
     "k": "platform-competitor-analysis",
     "c": "x-plat",
     "t": "after",
@@ -2384,6 +2405,16 @@
   ]
  },
  "TRACE": {
+  "platform-scored-comparison": {
+   "p": [],
+   "w": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "st": "none"
+  },
   "model-tested-models-answer": {
    "p": [],
    "w": [
@@ -5107,8 +5138,8 @@
    "Contracts and Data",
    "Smlouvy a Data",
    "2–3",
-   31,
-   47,
+   34,
+   51,
    "Contracts and known-answer cases accepted. The rule is frozen. The study shell, the evidence rules and the contracts for questions, answers and registered models exist.",
    "Smlouvy a případy se známou odpovědí přijaty. Pravidlo je zmrazené. Kostra studie, pravidla dokladů a smlouvy pro otázky, odpovědi a registrované modely existují."
   ],
@@ -5116,9 +5147,9 @@
    2,
    "Inputs and Model",
    "Vstupy a Model",
-   "4–7",
-   67,
-   101,
+   "5–7",
+   73,
+   110,
    "Sources reconciled with the cost scope checked. The model reads fixed inputs. Research runs on the study and keeps the client's name out. Zadání writes the question record. Aram's source data sit in AIA's cloud with their licences listed.",
    "Zdroje odsouhlaseny včetně rozsahu nákladů. Model čte pevné vstupy. Rešerše běží na studii a jméno klienta drží mimo dotazy. Zadání zapisuje záznam otázky. Aramova zdrojová data jsou v cloudu AIA se seznamem licencí."
   ],
@@ -5126,11 +5157,11 @@
    3,
    "Futures and Decision",
    "Budoucnosti a Rozhodnutí",
-   "4–6",
-   63,
-   96,
-   "Futures at three rates and the finance table. Every decisive comparison settled or printed as unsettled. The router answers on the Model step; the master database and the 2026 hold-out run in the cloud.",
-   "Budoucnosti při třech sazbách a finanční tabulka. Každé rozhodující srovnání vyřešené, nebo vytištěné jako nevyřešené. Směrovač odpovídá v kroku Model; hlavní databáze a odložená data roku 2026 běží v cloudu."
+   "4–7",
+   66,
+   100,
+   "Futures at three rates and the finance table. A study without a model ranks its options from a scored table. Every decisive comparison settled or printed as unsettled. The router answers on the Model step; the master database and the 2026 hold-out run in the cloud.",
+   "Budoucnosti při třech sazbách a finanční tabulka. Studie bez modelu seřadí možnosti z bodované tabulky. Každé rozhodující srovnání vyřešené, nebo vytištěné jako nevyřešené. Směrovač odpovídá v kroku Model; hlavní databáze a odložená data roku 2026 běží v cloudu."
   ],
   [
    4,
@@ -5147,8 +5178,8 @@
    "Report and acceptance",
    "Report a přijetí",
    "4–6",
-   55,
-   85,
+   59,
+   91,
    "The report with its quality annex and PDF. The meaning check warns. The new-model pipeline runs with your click and gives the same answers as Aram's system. The review decides release. One live run on the development site.",
    "Report s přílohou kvality a PDF. Kontrola významu varuje. Linka pro nové modely běží s vaším kliknutím a dává stejné odpovědi jako Aramův systém. O vydání rozhodne kontrola. Jeden ostrý běh ve vývojovém prostředí."
   ],
@@ -5167,8 +5198,8 @@
    "Second case",
    "Druhý případ",
    "3–4",
-   41,
-   63,
+   36,
+   56,
    "The competitor analysis runs end to end on its own case.",
    "Analýza konkurence proběhne od začátku do konce na vlastním případu."
   ]

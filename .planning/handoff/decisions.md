@@ -1,8 +1,10 @@
 # MVP Map: every decision, answer and open question
 
-Generated from the live map, version `1798640277-3688`, and its saved answers, on 30 Dec 2026. A dated copy: the live map wins.
+Generated from the live map, version `1798666181-f0ef`, and its saved answers, on 31 Dec 2026. A dated copy: the live map wins.
 
-## Open questions (27)
+**Answered in chat on 31 Dec, not on the map when this was exported:** what is approved is the **scope**, not the budget or the dates. **Q-ARAMTIME is closed**: Nigel does not need it answered.
+
+## Open questions (26)
 
 - **Q-GROUND** (owner, step: all): What does starting from the ground up mean for the code? Proposed: a new, clean study inside the repository we have. Sign-in, client files, Deep Research, the AI route, the job queue and the report export are taken over; the survey code stays apart and is archived after the MVP is accepted. A new repository would mean rebuilding all of that first.
   - a: A new study inside the existing repository ← proposed
@@ -54,10 +56,6 @@ Generated from the live map, version `1798640277-3688`, and its saved answers, o
 - **Q-AR12** (aram, step: model): How do we compute an investment that pays back over years? Here the gap is on Aram's side: the quick comparison model has no time in it. Decision W17 already plans a cash-flow model. The comparison model is not yet part of the app.
   - a: By question: cash-flow model for investments, one formula for simple comparisons; same futures and same tie rule in both ← proposed
   - b: Cash-flow model for everything
-- **Q-ARAMTIME** (aram, step: all): How much time does Aram have, and is the split right? Proposed: Aram owns the maps, the prediction models, their database and the independent check of the cost model, about 87 to 137 build days. To finish by 3 March that is 2 to 3 build sessions a day from 4 January. If there is less time, the new-model pipeline (12 to 18 days) moves after the MVP first.
-  - a: The split and the time fit ← proposed
-  - b: The split fits, the time is less
-  - c: Split it differently
 - **Q-RATERS** (aram, step: sociomapa): Vlivy needs 5 raters, the expert map 12 experts: is that intended? Decided on 24 Nov: Vlivy needs at least 5 raters (SM17), the expert map at least 12 experts (SM13). Both are people scoring on a declared scale, so the difference may be an oversight. A small point for Aram and the methodologist.
 - **Q-RESOUT** (owner, step: osnova): What does a model result hand to the outline? A proposal Proposed (written into research-findings-stage FND16): per option, the rule's verdict with each condition's pass, fail or unknown, the middle result with the range that holds 90 % of the futures, the chance of beating the reference option, and which comparisons stay unsettled. A chart or table from Výsledky becomes a point linked to the same run. When the run goes stale, its points are marked stale and their stop reopens; a new run's result is offered as a replacement, never swapped in.
   - a: As proposed ← proposed
@@ -78,8 +76,9 @@ Generated from the live map, version `1798640277-3688`, and its saved answers, o
 - **Q-BUILDSLOT** (coord, step: all): Needed work with no place in the waves: done on 7 Dec Every needed card now has its work in a plan file and in a wave (version of 7 Dec on the Build order tab): the scope record's work items, the readiness checks, typed public values and research on every study (estimated at 14 to 22 days). The plan changes wait for your word to be committed as one draft pull request.
   - close: Close it: every needed card has its place ← proposed
 
-## Answered questions (29)
+## Answered questions (30)
 
+- **Q-ARAMTIME** (aram, step: all): How much time does Aram have, and is the split right? → closed by Nigel in chat, 31 Dec: no answer needed.
 - **Q-SPINE**: Is the MVP line in the right place?
   - Answer: **a** The line stands (Chosen by Nigel on a thread card, 7 Dec 2026)
 - **Q-PROFILE**: Which map inputs enter the MVP, the indicator profile among them?
@@ -157,7 +156,7 @@ Generated from the live map, version `1798640277-3688`, and its saved answers, o
 - q:Q-ONEWAY: {"stance": "keep"}
 - q:Q-VLIVY: {"stance": "keep"}
 
-## Decisions (71)
+## Decisions (72)
 
 - **D1** (all, owner): AIA researches business decisions Source: "we are pivoting"
 - **D2** (all, owner): The AI-respondent survey lane is frozen, then archived after MVP acceptance Source: "Freeze it now" · "Archive to a branch" · "MVP accepted"
@@ -182,6 +181,7 @@ Generated from the live map, version `1798640277-3688`, and its saved answers, o
 - **W11** (reserse, walk): A run shows accuracy and unsupported claims; recall is measured on the test set Source: "Accuracy per run, recall from tests"
 - **W12** (reserse, walk): A paid Deep Research run starts only from AIVyzkumnik's priced card Source: "Open the Lead's card"
 - **D-RESLOOP** (reserse, owner): Deep Research runs on every study and feeds the models and the study Source: 6 Dec: research runs on every study, on the client's market, competitors, pain points and profit levers, and again when an answer is not certain enough or no model fits; a person starts each run and checks the findings; checked findings give the models the client's context (only data dated before the test period) and give the study sourced content. Both are in the MVP.
+- **D-SCORED** (all, owner): The MVP also ranks options by weighted criteria, without a cost model Source: 30 Dec: a second, smaller kind of study joins the MVP, on top of the current plan. The researcher scores the options in one table; every score has a source or a named person who judged it. The goals and their weights are locked first, then AIA ranks the options and shows whether the order holds when a weight changes. ChemVitro stays the acceptance case; a small made-up case proves the second kind. Rough estimate 16 to 23 build days, no plan file yet. Still open: how to score a criterion with no hard number, and what an empty cell does.
 - **D-START** (all, owner): The MVP is approved: built from the ground up, reusing what works, side by side with Aram Source: 30 Dec: the MVP is approved and the build is being planned. What is already built is reused, the study starts from the ground up, and Nigel and Aram work side by side. How this is done is on Build plan, With Aram, as a proposal.
 - **D-GOALS** (zadani, owner): The client's goals and priorities pick the winner Source: 28 Dec: a study chooses by the client's goals, a few real limits and priorities from pairwise comparison, locked before the first result. This replaces the decision rule with fixed cut-offs. Older pages and plan files that still say decision rule are to be read this way until they are reworded. The goals, priorities and the map by goals have a rough estimate of 30 Dec and no plan file yet.
 - **D-EDITOR** (zprava, owner): The report editor is a must for the MVP Source: 28 Dec: the report is written and edited inside the study, so the editor moves from optional to needed. Its remaining work is in wave 5 (30 Dec).

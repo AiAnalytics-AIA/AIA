@@ -1,7 +1,10 @@
-# Start here: AIA, as it stood on 30 December 2026
+# Start here: AIA, as it stood on 31 December 2026
 
 For a Claude session, or a person, that has this repository and nothing else. Nigel works from two Claude accounts; they cannot see
 each other's projects, memory, files or private artifacts. This folder and the ones it links carry what they need.
+
+**Setting up a new Claude project?** [`new-project.md`](new-project.md) has the goal, the instructions and the first message to paste.
+**Starting to build?** [`first-build-tasks.md`](first-build-tasks.md) has the first tasks, in order.
 
 **Work from `develop`.** The default branch, `main`, is old: its CLAUDE.md predates the current rules, and it has none of this.
 
@@ -13,8 +16,8 @@ recommendation, how sure we are, what would change it, and a report where every 
 
 - **Nigel** is the product owner and builds the study, the cost model and the report. **Aram** owns the method: maps, prediction models and their database.
 - **AIVyzkumnik** is the name of the AI lead (before 7 Dec: Ada). One word, no diacritics.
-- **The MVP is approved** (Nigel, 30 Dec). The exact scope, budget and dates approved were not stated. It is waves 1 to 5 and ends when the fictional ChemVitro case runs end to end on the development site. Production hardening and the competitor case come after.
-- **Next:** the build starts on 4 January 2027 with five shared contracts, agreed by Nigel and Aram.
+- **The MVP's scope is approved** (Nigel, 30 and 31 Dec). The budget and the dates are not: treat the dates on the map as a proposal. The MVP is waves 1 to 5, 291 to 446 build days, and ends when the fictional ChemVitro case runs end to end on the development site. Production hardening and the competitor case come after.
+- **Next:** the build is planned to start on 4 January 2027 with five shared contracts, agreed by Nigel and Aram.
 
 ## Read in this order
 
@@ -42,7 +45,7 @@ recommendation, how sure we are, what would change it, and a report where every 
 | The 701 features behind the MVP cards, with dependencies | `data/aia-feature-catalogue-701.json` (2 Dec; the map is newer) |
 | Which plan built or will build each card, 7 Dec | `data/card-plan-trace-2026-12-07.json`; current version in `prototypes/mvp-map/mvp-line.json` |
 
-## Open pull requests and branches (30 Dec, 15:00 UTC)
+## Open pull requests and branches (31 Dec)
 
 | | State | Next |
 |---|---|---|
@@ -53,17 +56,18 @@ recommendation, how sure we are, what would change it, and a report where every 
 | [#1170](https://github.com/AiAnalytics-AIA/AIA/pull/1170) The MVP as twenty modules | Stale draft | Nigel decides |
 | Branch `feature/sociomapa-systemu-decisions`, Aram | No pull request, CI never ran | Nine map statistics (decisions SM10 to SM18). SYS22 to SYS24 are open |
 
-#1173, #1175, #1176 and #1177 were merged into `develop` on 30 Dec. #1177 (`43e946f2f`) fixed the lint and dependency audit failures. The merge deploys to the development site only after its CI passes, so check the latest "Deploy develop" run before relying on the site. The pillow exception it added has to be rechecked by 30 January 2027.
+#1173, #1175, #1176 and #1177 were merged into `develop` on 30 Dec, and #1178 (this handoff) on 31 Dec. #1177 (`43e946f2f`) fixed the lint and dependency audit failures. The merge deploys to the development site only after its CI passes, so check the latest "Deploy develop" run before relying on the site. The pillow exception it added has to be rechecked by 30 January 2027.
 
 ## What waits for Nigel or Aram
 
-- **Nigel:** confirm the build plan and the screens; answer Q-GROUND, Q-CHAT, Q-TIE, Q-RESOUT and Q-QAANNEX; say what exactly was approved.
-- **Aram, before the contracts on 4 January:** Q-AR3, Q-AR4, Q-AR5, Q-AR9, Q-AR10, and how much time Aram has (Q-ARAMTIME).
+- **Nigel:** confirm the build plan and the screens; answer Q-GROUND, Q-CHAT, Q-TIE, Q-RESOUT and Q-QAANNEX.
+- **Aram, before the contracts on 4 January:** Q-AR3, Q-AR4, Q-AR5, Q-AR9 and Q-AR10.
 
 ## Known gaps, so nobody rediscovers them
 
 - Aram's own system (the question layer, router, models, about 207 GB of data) runs only on Aram's Mac. It is **not in any repository**. The map's pages describe it; the plan rebuilds it inside AIA.
 - As of 8 Dec none of Aram's tested models can answer ChemVitro's question or a client question dated today. The study's own cost model carries the MVP, and no cost-model code exists yet.
+- The scored comparison (options ranked by weighted criteria, no cost model; D-SCORED, 30 Dec) is in the MVP but has no plan file, no screen in the drawing and only a rough estimate.
 - The repo's plan files still say "decision rule" and "production release" in places. The client's goals and priorities replaced the rule (28 Dec), and the MVP ends at wave 5 (16 Dec).
 - Methodology v5 (9 Nov, `prototypes/obchodni-model/methodology`) is partly replaced by those decisions and by Aram's closeness rule (14 Dec).
 - The sociomap's frozen test results (F1 to F9) pin the old map method. The new method needs new ones, made deliberately; never edit the old ones to pass.

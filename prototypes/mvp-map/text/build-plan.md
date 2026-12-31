@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798640277-3688, exported 30 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798666181-f0ef, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Build plan > With Aram  (#build-plan)
 
@@ -17,18 +17,18 @@ JANUARY DEMO
 One study passes all nine steps; the later ones are thin and marked so
 
 DECISION PROTOTYPE
-1 February – 15 February
+2 February – 17 February
 
 Real results up to the site recommendation
 
 MVP
-19 February – 17 March
+23 February – 22 March
 
-275 to 423 build days at 8 sessions a day
+291 to 446 build days at 8 sessions a day
 
 Early March is possible, no longer safe
 
-The build was to start on 17 Dec and starts on 4 January. The screens agreed on 28 Dec also added work that had no estimate. Up to 3 March there are 43 working days, so the plan needs 7 to 10 sessions a day.
+The build was to start on 17 Dec and starts on 4 January. The screens agreed on 28 Dec added work that had no estimate, and scored comparisons joined on 30 Dec. Up to 3 March there are 43 working days, so the plan needs 7 to 11 sessions a day.
 
 From the ground up, with what we have
 1 · New foundation
@@ -58,7 +58,7 @@ Foundation | Sign-in, clients and studies, rights, job queue, controlled AI rout
 9 Report | Word and PDF export, approval | The editor: built, still switched off | The quality annex, the meaning check | Nigel
 Two people, one repository
 Nigel
-185–281 build days · 4.3–6.5 sessions a day
+201–304 build days · 4.7–7.1 sessions a day
 
 The study people see and work in, the cost model, the report, and every merge.
 
@@ -71,7 +71,7 @@ Sessions a day needed to finish by 3 March. The contracts, 3 to 5 days, are shar
 
 WAVE 1
 Contracts and Data
-done 7 January – 11 January
+done 8 January – 12 January
 Nigel
 
 The nine-step frame, the brief as data, the goals contract, client files under a data contract
@@ -86,7 +86,7 @@ Both approve the five contracts
 
 WAVE 2
 Inputs and Model
-done 20 January – 28 January
+done 21 January – 1 February
 Nigel
 
 The brief and goals on screen, inputs, research on the study's questions, the cost model on fixed inputs, the chat on these steps
@@ -101,7 +101,7 @@ The cost model gives the same numbers as Aram's independent calculation
 
 WAVE 3
 Futures and Decision
-done 1 February – 15 February
+done 2 February – 17 February
 Nigel
 
 Simulated futures, scores by goals, ties and flip points, the finance table, answers on the Model step
@@ -116,7 +116,7 @@ A question typed in the brief gets a routed answer on the Model step
 
 WAVE 4
 Information and maps
-done 10 February – 3 March
+done 11 February – 5 March
 Nigel
 
 What more information is worth, results into the outline, the map by goals on screen
@@ -131,7 +131,7 @@ The map finds the planted answer and appears in the study
 
 WAVE 5
 Report and acceptance
-done 19 February – 17 March
+done 23 February – 22 March
 Nigel
 
 The report, the editor switched on, the quality annex, one live ChemVitro run
@@ -180,7 +180,7 @@ Cloud cost
 
 Moving Aram's data to AWS is priced and shown to Nigel before anything is created.
 
-Work added since the estimate of 16 Dec · 28–46 days
+Work added since the estimate of 16 Dec · 44–69 days
 Rough first estimates. Click to open.
 Work | Waves | Days
 Goals, limits and priorities, with their scoring | 1–3 | 7–11
@@ -188,5 +188,9 @@ The map by goals | 4 | 2–3
 The parts of the ten methodology additions that no plan covered | 2–5 | 8–12
 The editor finished and switched on | 5 | 3–6
 The core of the assistant chat on the study's steps | 2–5 | 8–14
+Scored comparison: a study without the Model step | 1 | 3–4
+Scored comparison: criteria in the brief and the scored table | 2 | 6–9
+Scored comparison: the ranking, the weight test and its outline | 3 | 3–4
+Scored comparison: a small made-up test case, start to end | 5 | 4–6
 
 The chat is included because it is on every screen agreed on 28 Dec; whether it is in the MVP is still your call. Q-CHAT
