@@ -1,0 +1,352 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T12:32:47Z"
+ },
+ "title": "AIA: jedna studie proti mapě MVP",
+ "launch": {
+  "view": "focused",
+  "file": "Prehled.dc.html"
+ },
+ "pages": [
+  {
+   "id": "cs",
+   "name": "Česky"
+  },
+  {
+   "id": "en",
+   "name": "English"
+  }
+ ],
+ "boards": {
+  "Prehled.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 1440,
+   "h": 1741,
+   "title": "Přehled: studie proti mapě MVP",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Zadani.dc.html": {
+   "x": 0,
+   "y": 2341,
+   "w": 1440,
+   "h": 2000,
+   "title": "Zadání: popis",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cile.dc.html": {
+   "x": 1520,
+   "y": 2341,
+   "w": 1440,
+   "h": 1504,
+   "title": "Zadání: cíle a priority",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Data.dc.html": {
+   "x": 0,
+   "y": 4701,
+   "w": 1440,
+   "h": 1418,
+   "title": "Data",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Reserse.dc.html": {
+   "x": 1520,
+   "y": 4701,
+   "w": 1440,
+   "h": 1466,
+   "title": "Rešerše",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Predpoklady.dc.html": {
+   "x": 0,
+   "y": 6527,
+   "w": 1440,
+   "h": 2078,
+   "title": "Předpoklady",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Model.dc.html": {
+   "x": 1520,
+   "y": 6527,
+   "w": 1440,
+   "h": 1351,
+   "title": "Model",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Vysledky.dc.html": {
+   "x": 3040,
+   "y": 6527,
+   "w": 1440,
+   "h": 1707,
+   "title": "Výsledky",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sociomapa.dc.html": {
+   "x": 4560,
+   "y": 6527,
+   "w": 1440,
+   "h": 1641,
+   "title": "Sociomapa",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Osnova.dc.html": {
+   "x": 0,
+   "y": 8965,
+   "w": 1440,
+   "h": 1381,
+   "title": "Osnova zprávy",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Zprava.dc.html": {
+   "x": 1520,
+   "y": 8965,
+   "w": 1440,
+   "h": 1771,
+   "title": "Zpráva",
+   "page": "cs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrehledEn.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 1440,
+   "h": 1804,
+   "title": "Overview: the study against the MVP map",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ZadaniEn.dc.html": {
+   "x": 0,
+   "y": 2404,
+   "w": 1440,
+   "h": 2075,
+   "title": "Brief: description",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CileEn.dc.html": {
+   "x": 1520,
+   "y": 2404,
+   "w": 1440,
+   "h": 1541,
+   "title": "Brief: goals and priorities",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DataEn.dc.html": {
+   "x": 0,
+   "y": 4839,
+   "w": 1440,
+   "h": 1424,
+   "title": "Data",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ReserseEn.dc.html": {
+   "x": 1520,
+   "y": 4839,
+   "w": 1440,
+   "h": 1520,
+   "title": "Research",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PredpokladyEn.dc.html": {
+   "x": 0,
+   "y": 6719,
+   "w": 1440,
+   "h": 2136,
+   "title": "Assumptions",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ModelEn.dc.html": {
+   "x": 1520,
+   "y": 6719,
+   "w": 1440,
+   "h": 1375,
+   "title": "Model",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "VysledkyEn.dc.html": {
+   "x": 3040,
+   "y": 6719,
+   "w": 1440,
+   "h": 1721,
+   "title": "Results",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SociomapaEn.dc.html": {
+   "x": 4560,
+   "y": 6719,
+   "w": 1440,
+   "h": 1729,
+   "title": "Sociomap",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OsnovaEn.dc.html": {
+   "x": 0,
+   "y": 9215,
+   "w": 1440,
+   "h": 1439,
+   "title": "Report outline",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ZpravaEn.dc.html": {
+   "x": 1520,
+   "y": 9215,
+   "w": 1440,
+   "h": 1808,
+   "title": "Report",
+   "page": "en",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Prehled.dc.html",
+  "Zadani.dc.html",
+  "Cile.dc.html",
+  "Data.dc.html",
+  "Reserse.dc.html",
+  "Predpoklady.dc.html",
+  "Model.dc.html",
+  "Vysledky.dc.html",
+  "Sociomapa.dc.html",
+  "Osnova.dc.html",
+  "Zprava.dc.html",
+  "PrehledEn.dc.html",
+  "ZadaniEn.dc.html",
+  "CileEn.dc.html",
+  "DataEn.dc.html",
+  "ReserseEn.dc.html",
+  "PredpokladyEn.dc.html",
+  "ModelEn.dc.html",
+  "VysledkyEn.dc.html",
+  "SociomapaEn.dc.html",
+  "OsnovaEn.dc.html",
+  "ZpravaEn.dc.html"
+ ],
+ "notes": {
+  "cs-n0": {
+   "x": 0,
+   "y": 0,
+   "text": "Studie proti mapě MVP",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "cs"
+  },
+  "cs-n1": {
+   "x": 0,
+   "y": 2101,
+   "text": "Studie: zadání",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "cs"
+  },
+  "cs-n2": {
+   "x": 0,
+   "y": 4461,
+   "text": "Studie: výzkum",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "cs"
+  },
+  "cs-n3": {
+   "x": 0,
+   "y": 6287,
+   "text": "Studie: analýza",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "cs"
+  },
+  "cs-n4": {
+   "x": 0,
+   "y": 8725,
+   "text": "Studie: návrh a psaní zprávy",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "cs"
+  },
+  "en-n0": {
+   "x": 0,
+   "y": 0,
+   "text": "The study against the MVP map",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "en"
+  },
+  "en-n1": {
+   "x": 0,
+   "y": 2164,
+   "text": "Study: brief",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "en"
+  },
+  "en-n2": {
+   "x": 0,
+   "y": 4599,
+   "text": "Study: research",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "en"
+  },
+  "en-n3": {
+   "x": 0,
+   "y": 6479,
+   "text": "Study: analysis",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "en"
+  },
+  "en-n4": {
+   "x": 0,
+   "y": 8975,
+   "text": "Study: designing and writing the report",
+   "kind": "title1",
+   "maxW": 1400,
+   "page": "en"
+  }
+ },
+ "designSystems": [],
+ "attachments": {}
+}

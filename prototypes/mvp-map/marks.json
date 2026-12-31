@@ -1,0 +1,437 @@
+[
+ {
+  "id": "dec:A14",
+  "data": {
+   "at": "2026-11-18T22:16:09.061Z",
+   "id": "dec:A14",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:09.310019Z"
+ },
+ {
+  "id": "dec:W10",
+  "data": {
+   "at": "2026-11-18T22:16:05.011Z",
+   "id": "dec:W10",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:05.263968Z"
+ },
+ {
+  "id": "dec:W11",
+  "data": {
+   "at": "2026-11-18T22:16:06.045Z",
+   "id": "dec:W11",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:06.281716Z"
+ },
+ {
+  "id": "dec:W12",
+  "data": {
+   "at": "2026-11-18T22:16:08.095Z",
+   "id": "dec:W12",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:08.338054Z"
+ },
+ {
+  "id": "dec:W13",
+  "data": {
+   "at": "2026-11-18T22:16:13.195Z",
+   "id": "dec:W13",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:13.439538Z"
+ },
+ {
+  "id": "dec:W19",
+  "data": {
+   "at": "2026-11-18T22:16:11.478Z",
+   "id": "dec:W19",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:11.781426Z"
+ },
+ {
+  "id": "dec:W9",
+  "data": {
+   "at": "2026-11-18T22:16:03.296Z",
+   "id": "dec:W9",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:03.554705Z"
+ },
+ {
+  "id": "does:reserse:0",
+  "data": {
+   "at": "2026-11-02T16:27:04.071Z",
+   "id": "does:reserse:0",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-02T16:27:04.06432Z"
+ },
+ {
+  "id": "mode:per",
+  "data": {
+   "answer": "",
+   "at": "2026-11-02T16:32:38.107Z",
+   "id": "mode:per",
+   "note": "",
+   "stance": "change",
+   "star": false
+  },
+  "updatedAt": "2026-11-02T16:32:38.025388Z"
+ },
+ {
+  "id": "q:Q-ACC",
+  "data": {
+   "at": "2026-11-19T14:39:53.515Z",
+   "id": "q:Q-ACC",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-19T14:39:53.681577Z"
+ },
+ {
+  "id": "q:Q-ACCEPT",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-16T10:59:44.000Z",
+   "id": "q:Q-ACCEPT",
+   "note": "16 Dec 2026: was c (7 Dec). With the MVP at waves 1 to 5, the MVP is accepted on the known-answer calculation, then ChemVitro; the competitor case (wave 7) comes after."
+  },
+  "updatedAt": "2026-12-16T11:04:27.504367Z"
+ },
+ {
+  "id": "q:Q-ASCOPE",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-09T15:29:29.000Z",
+   "id": "q:Q-ASCOPE",
+   "note": "Chosen by Nigel on a thread card, 9 Dec 2026"
+  },
+  "updatedAt": "2026-12-09T15:29:36.492033Z"
+ },
+ {
+  "id": "q:Q-BLOCK",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-07T12:45:20.000Z",
+   "id": "q:Q-BLOCK",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:29.758798Z"
+ },
+ {
+  "id": "q:Q-CASE2",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-16T10:59:44.000Z",
+   "id": "q:Q-CASE2",
+   "note": "Follows from Nigel's 16 Dec decision that the MVP is waves 1 to 5: the competitor case (wave 7) comes after the MVP."
+  },
+  "updatedAt": "2026-12-16T11:04:27.49549Z"
+ },
+ {
+  "id": "q:Q-CHAPLIB",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:26.000Z",
+   "id": "q:Q-CHAPLIB",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:41.492827Z"
+ },
+ {
+  "id": "q:Q-CLIENTNAME",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:05.000Z",
+   "id": "q:Q-CLIENTNAME",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:11.530852Z"
+ },
+ {
+  "id": "q:Q-COMP",
+  "data": {
+   "at": "2026-11-19T14:39:50.232Z",
+   "id": "q:Q-COMP",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-11-19T14:39:50.433106Z"
+ },
+ {
+  "id": "q:Q-COSTSCOPE",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:26.000Z",
+   "id": "q:Q-COSTSCOPE",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:41.472665Z"
+ },
+ {
+  "id": "q:Q-DATASET",
+  "data": {
+   "at": "2026-11-19T14:39:40.633Z",
+   "id": "q:Q-DATASET",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-11-19T14:39:40.793521Z"
+ },
+ {
+  "id": "q:Q-END",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-16T10:59:44.000Z",
+   "id": "q:Q-END",
+   "note": "Nigel, 16 Dec 2026: the MVP is waves 1 to 5 and ends when ChemVitro runs end to end on the development site. Replaces b (7 Dec)."
+  },
+  "updatedAt": "2026-12-16T11:04:27.487488Z"
+ },
+ {
+  "id": "q:Q-FETCH",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-FETCH",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-12-07T12:46:19.060312Z"
+ },
+ {
+  "id": "q:Q-FINTAB",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:44:35.000Z",
+   "id": "q:Q-FINTAB",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:44:40.829813Z"
+ },
+ {
+  "id": "q:Q-FIRST",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-FIRST",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-12-07T12:46:19.078393Z"
+ },
+ {
+  "id": "q:Q-GUAR",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:43:58.000Z",
+   "id": "q:Q-GUAR",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:44:06.638427Z"
+ },
+ {
+  "id": "q:Q-HEDGE",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-HEDGE",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-12-07T12:46:18.963755Z"
+ },
+ {
+  "id": "q:Q-KONK",
+  "data": {
+   "at": "2026-11-18T22:16:26.762Z",
+   "id": "q:Q-KONK",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:26.989621Z"
+ },
+ {
+  "id": "q:Q-MAPMETHOD",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-14T13:47:23.000Z",
+   "id": "q:Q-MAPMETHOD",
+   "note": "Chosen by Nigel on a thread card, 14 Dec 2026"
+  },
+  "updatedAt": "2026-12-14T13:47:40.895887Z"
+ },
+ {
+  "id": "q:Q-MASTERSW",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-09T15:20:00.000Z",
+   "id": "q:Q-MASTERSW",
+   "note": "Given by Nigel on 9 Dec 2026 in the project chat: everything Aram designs is integrated into the AIA app and recreated in one software, the way AIA is planned, on the same infrastructure (AWS)."
+  },
+  "updatedAt": "2026-12-09T15:19:56.797328Z"
+ },
+ {
+  "id": "q:Q-MLFIRST",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-MLFIRST",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-12-07T12:46:19.068959Z"
+ },
+ {
+  "id": "q:Q-MLLOOP",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:14.000Z",
+   "id": "q:Q-MLLOOP",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:20.408242Z"
+ },
+ {
+  "id": "q:Q-MODELCLIENT",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-09T15:29:35.000Z",
+   "id": "q:Q-MODELCLIENT",
+   "note": "Chosen by Nigel on a thread card, 9 Dec 2026"
+  },
+  "updatedAt": "2026-12-09T15:29:41.09741Z"
+ },
+ {
+  "id": "q:Q-MODELSCREEN",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:26.000Z",
+   "id": "q:Q-MODELSCREEN",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:41.482907Z"
+ },
+ {
+  "id": "q:Q-ONEWAY",
+  "data": {
+   "at": "2026-11-18T22:16:32.028Z",
+   "id": "q:Q-ONEWAY",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:32.296963Z"
+ },
+ {
+  "id": "q:Q-PLANWORDS",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:45:57.000Z",
+   "id": "q:Q-PLANWORDS",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:46:08.718418Z"
+ },
+ {
+  "id": "q:Q-PROFILE",
+  "data": {
+   "answer": "bud + exp + jedn + cas + prof",
+   "at": "2026-12-07T12:45:50.000Z",
+   "id": "q:Q-PROFILE",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026: keep the map inputs as the MVP line places them",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-12-07T12:45:59.854184Z"
+ },
+ {
+  "id": "q:Q-RSTART",
+  "data": {
+   "answer": "close",
+   "at": "2026-12-07T12:45:44.000Z",
+   "id": "q:Q-RSTART",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:45:49.808974Z"
+ },
+ {
+  "id": "q:Q-SBIRKA",
+  "data": {
+   "answer": "d",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-SBIRKA",
+   "note": "deep research tool tohle musi rozhodnout",
+   "stance": "change"
+  },
+  "updatedAt": "2026-12-07T12:46:19.020182Z"
+ },
+ {
+  "id": "q:Q-SHARE",
+  "data": {
+   "answer": "export",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-SHARE",
+   "note": "export",
+   "stance": "cut"
+  },
+  "updatedAt": "2026-12-07T12:46:19.03182Z"
+ },
+ {
+  "id": "q:Q-SPINE",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:43:52.000Z",
+   "id": "q:Q-SPINE",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026",
+   "stance": "keep",
+   "star": false
+  },
+  "updatedAt": "2026-12-07T12:44:00.627549Z"
+ },
+ {
+  "id": "q:Q-TAXADV",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-TAXADV",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-12-07T12:46:18.978956Z"
+ },
+ {
+  "id": "q:Q-TEMPL",
+  "data": {
+   "answer": "price + entry + capex + mob + hire + fin",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-TEMPL",
+   "note": "",
+   "stance": "keep",
+   "star": false
+  },
+  "updatedAt": "2026-12-07T12:46:18.991818Z"
+ },
+ {
+  "id": "q:Q-VLIVY",
+  "data": {
+   "at": "2026-11-18T22:16:29.945Z",
+   "id": "q:Q-VLIVY",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-11-18T22:16:30.237743Z"
+ },
+ {
+  "id": "q:Q-WMAP",
+  "data": {
+   "answer": "b",
+   "at": "2026-12-07T12:44:17.000Z",
+   "id": "q:Q-WMAP",
+   "note": "Chosen by Nigel on a thread card, 7 Dec 2026"
+  },
+  "updatedAt": "2026-12-07T12:44:23.672973Z"
+ },
+ {
+  "id": "q:Q-XLSX",
+  "data": {
+   "answer": "a",
+   "at": "2026-12-07T12:46:06.000Z",
+   "id": "q:Q-XLSX",
+   "stance": "keep"
+  },
+  "updatedAt": "2026-12-07T12:46:19.039787Z"
+ }
+]

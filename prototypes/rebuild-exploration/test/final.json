@@ -1,0 +1,4 @@
+[{"out":"/tmp/aia/out/f1.jpg","w":1440,"h":860,"steps":[1800]},
+ {"out":"/tmp/aia/out/f2.jpg","w":1440,"h":860,"steps":[{"click":".rule tbody tr:nth-child(2) .link"},1200]},
+ {"out":"/tmp/aia/out/f3.jpg","w":1440,"h":860,"theme":"dark","steps":[{"click":".rule tbody tr:nth-child(2) .link"},1200]},
+ {"out":"/tmp/aia/out/f4.jpg","w":390,"h":844,"steps":[1500]}]

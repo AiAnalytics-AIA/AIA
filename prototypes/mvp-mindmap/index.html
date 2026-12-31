@@ -1,0 +1,717 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AIA MVP</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"><style id="page-style">
+/* Layout: header + pipeline strip, then a pan/zoom canvas with a left-to-right editable mindmap and a floating edit panel, open decisions last. */
+/* AIA brand: stage black #111015 + apex sky blue #6ac5e8 (AIA-repo apps/web/src/app/tokens.css); deeper AIA blue #256abf for text on light */
+:root {
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --ink: #151a20;
+  --muted: #5c6167;
+  --line: #b9c2cf;
+  --dot: #d9dee6;
+  --accent: #256abf;
+  --apex: #6ac5e8;
+  --reuse: #184f95;
+  --reuse-bg: #dcebf9;
+  --decide: #971c11;
+  --decide-bg: #fbe7e6;
+  --later: #7d8490;
+  --later-bg: #e5e8ee;
+  --root-bg: #111015;
+  --root-fg: #f9f6f2;
+  --ok: #1d9a6c;
+  --f-display: "Source Serif 4", Georgia, serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0e; --surface: #111015; --ink: #eef0f4; --muted: #9aa1ab; --line: #343a46; --dot: #1f2129;
+    --accent: #6ac5e8; --apex: #6ac5e8; --reuse: #9ec5f4; --reuse-bg: #132233; --decide: #ff8270; --decide-bg: #2e1715;
+    --later: #7d8490; --later-bg: #1a1b21; --root-bg: #000000; --root-fg: #f9f6f2; --ok: #4fc795; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0e; --surface: #111015; --ink: #eef0f4; --muted: #9aa1ab; --line: #343a46; --dot: #1f2129;
+  --accent: #6ac5e8; --apex: #6ac5e8; --reuse: #9ec5f4; --reuse-bg: #132233; --decide: #ff8270; --decide-bg: #2e1715;
+  --later: #7d8490; --later-bg: #1a1b21; --root-bg: #000000; --root-fg: #f9f6f2; --ok: #4fc795; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 8px; max-width: 72ch; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 21px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+
+.pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.step::before { counter-increment: step; content: counter(step); font-family: var(--f-mono); font-size: 12px; color: var(--accent); }
+.step b { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
+.step span { color: var(--muted); font-size: 13px; }
+.step.out { border-color: var(--accent); }
+@media (max-width: 820px) { .pipe { grid-template-columns: 1fr; } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { font-style: normal; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button.tool { font: 500 13px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px; cursor: pointer; min-width: 34px; }
+button.tool:hover:not(:disabled) { border-color: var(--accent); }
+button.tool:disabled { opacity: .45; cursor: default; }
+button.tool.primary { background: var(--root-bg); color: var(--root-fg); border-color: var(--root-bg); }
+button.tool.primary:hover:not(:disabled) { border-color: var(--apex); }
+button.tool.danger { color: var(--decide); }
+button:focus-visible, .viewport:focus-visible, .node:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.savestate { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.savestate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.savestate[data-state="dirty"]::before { background: var(--decide); }
+.savestate[data-state="busy"]::before { background: var(--apex); }
+.savestate[data-state="off"]::before { background: var(--later); }
+
+.banner { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: var(--reuse-bg); color: var(--ink); border-radius: 6px; padding: 10px 14px; font-size: 14px; }
+
+.tag { font-family: var(--f-mono); font-size: 11px; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+.t-reuse { color: var(--reuse); background: var(--reuse-bg); }
+.t-decide { color: var(--decide); background: var(--decide-bg); }
+.t-later { color: var(--later); background: var(--later-bg); }
+.t-new { color: var(--accent); background: var(--bg); border: 1px solid var(--accent); }
+
+/* ---------- pan / zoom canvas ---------- */
+.stage { position: relative; }
+.viewport {
+  position: relative; height: min(78vh, 840px); min-height: 480px; overflow: hidden;
+  background-color: var(--surface); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px;
+  border: 1px solid var(--line); border-radius: 8px; touch-action: none; cursor: grab; user-select: none;
+}
+.viewport.dragging { cursor: grabbing; }
+.canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: max-content; padding: 40px; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted); background: var(--surface); padding: 2px 8px; border-radius: 4px; pointer-events: none; }
+.zoomlevel { font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 44px; text-align: right; }
+
+/* ---------- horizontal flow: root → step columns, items hang below each step ---------- */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree > li { display: flex; align-items: flex-start; }
+.tree > li > ul { display: flex; flex-direction: row; align-items: flex-start; }
+.tree > li > ul > li { display: flex; flex-direction: column; align-items: flex-start; position: relative; padding-left: 56px; }
+.tree > li > ul > li::before { content: ""; position: absolute; left: 6px; top: 28px; width: 42px; border-top: 2px solid var(--accent); }
+.tree > li > ul > li::after { content: ""; position: absolute; left: 44px; top: 23px; border: 6px solid transparent; border-left: 8px solid var(--accent); border-right: 0; }
+.tree > li > ul > li.is-later::before { border-top-style: dashed; border-top-color: var(--later); }
+.tree > li > ul > li.is-later::after { border-left-color: var(--later); }
+.tree > li > ul > li ul { display: flex; flex-direction: column; margin: 6px 0 0 14px; }
+.tree > li > ul > li ul li { position: relative; padding: 4px 0 4px 20px; }
+.tree > li > ul > li ul li::before { content: ""; position: absolute; left: 0; top: 22px; width: 18px; border-top: 1.5px solid var(--line); }
+.tree > li > ul > li ul li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--line); }
+.tree > li > ul > li ul li:last-child::after { bottom: auto; height: 22px; }
+.tree ul[hidden] { display: none !important; }
+
+.node { display: grid; gap: 2px; width: max-content; max-width: 290px; padding: 7px 11px; border-radius: 5px; background: var(--bg); border: 1px solid transparent; font-size: 13.5px; line-height: 1.35; text-align: left; color: var(--ink); font-family: var(--f-body); cursor: pointer; position: relative; }
+.node:hover { border-color: var(--line); }
+.node small { color: var(--muted); font-size: 12px; }
+.node .tag { justify-self: start; margin-top: 3px; }
+.node .note { font-size: 12px; color: var(--ink); background: var(--surface); border-left: 2px solid var(--apex); padding: 3px 7px; margin-top: 4px; white-space: pre-wrap; border-radius: 0 3px 3px 0; }
+.node .note b { font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; color: var(--accent); font-weight: 500; display: block; }
+.node.root, .node.branch { min-height: 56px; align-content: center; }
+.node.root { background: var(--root-bg); color: var(--root-fg); font-family: var(--f-display); font-weight: 700; font-size: 20px; padding: 14px 18px; max-width: 190px; border-bottom: 3px solid var(--apex); }
+.node.branch { background: var(--root-bg); color: var(--root-fg); border: 1.5px solid var(--root-bg); font-family: var(--f-display); font-weight: 600; font-size: 16px; min-width: 200px; padding-right: 34px; }
+.node.branch:hover { border-color: var(--apex); }
+.node.branch small { color: #b8bec8; font-family: var(--f-body); font-weight: 400; }
+.node.branch .stepno { font-family: var(--f-mono); font-size: 11px; color: var(--apex); font-weight: 500; }
+.node.branch .note { color: var(--ink); font-family: var(--f-body); font-weight: 400; }
+.fold { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--apex); font: 500 13px var(--f-mono); cursor: pointer; padding: 0; }
+.fold:hover { border-color: var(--apex); }
+.node.decide { background: var(--decide-bg); }
+.node.later { background: var(--later-bg); color: var(--muted); border: 1px dashed var(--line); }
+.node.branch.later { background: var(--later-bg); color: var(--muted); border-style: dashed; border-color: var(--later); }
+.node.branch.later small { color: var(--muted); }
+.node.branch.later .stepno, .node.branch.later .fold { color: var(--later); }
+.node.sub { background: var(--surface); border-color: var(--line); }
+.node.selected { outline: 2.5px solid var(--apex); outline-offset: 2px; }
+.node.fresh { animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* ---------- edit panel ---------- */
+.editor { position: absolute; top: 12px; right: 12px; width: 310px; max-height: calc(100% - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgb(0 0 0 / .14); padding: 14px; display: grid; gap: 10px; z-index: 5; }
+.editor header { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: none; }
+.editor h3 { margin: 0; font: 600 15px var(--f-display); }
+.editor label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.editor input, .editor textarea, .editor select { font: 14px var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; width: 100%; }
+.editor textarea { min-height: 84px; resize: vertical; }
+.editor .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor .keys { font-size: 11.5px; color: var(--muted); }
+.editor .keys kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.confirm { display: grid; gap: 6px; background: var(--decide-bg); border-radius: 5px; padding: 8px 10px; font-size: 13px; }
+@media (max-width: 640px) { .editor { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 60%; } }
+.readonly .edit-only { display: none !important; }
+
+/* ---------- decisions ---------- */
+.decisions { display: grid; gap: 12px; }
+.dlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.d { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--decide); border-radius: 4px 6px 6px 4px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.d b { font-family: var(--f-display); font-weight: 600; }
+.d p { font-size: 14px; color: var(--muted); }
+.d .rec { color: var(--ink); }
+footer { font-size: 13px; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.d.settled { border-left-color: var(--ok); }
+.d .src { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.types2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.ty { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.ty b { font-family: var(--f-display); font-weight: 600; font-size: 17px; }
+.ty p { font-size: 14px; color: var(--muted); }
+.ty .cf { display: flex; flex-wrap: wrap; gap: 6px; }
+.ty .cf span { font-size: 12.5px; background: var(--bg); border-radius: 4px; padding: 2px 8px; }
+</style><div class="wrap" id="wrap">
+  <header>
+    <div class="eyebrow">AIA · MVP mindmap · tailored to the Sociomap lifecycle page</div>
+    <h1>AIA MVP</h1>
+    <p class="lede">One engine, two map types, five configurations. Where the rows come from decides how the map is tested: rows a model computes are tested for stability, rows someone recorded are resampled the way they depend on each other. The map supports the recommendation; the decision rule makes it.</p>
+  </header>
+
+  <section class="pipe" aria-label="MVP pipeline">
+    <div class="step"><b>Brief</b><span>Question, options, rule, weights</span></div>
+    <div class="step"><b>Choose the map</b><span>Where the rows come from, what you ask</span></div>
+    <div class="step"><b>Rows</b><span>Futures, weight settings, experts, units, months</span></div>
+    <div class="step"><b>Preparation</b><span>Declared and frozen before any result</span></div>
+    <div class="step out"><b>Map</b><span>-5 engine: relations, layout, height, terrain</span></div>
+    <div class="step out"><b>Test</b><span>Each configuration its own</span></div>
+    <div class="step out"><b>Claims and report</b><span>What it may say; internal until registered</span></div>
+  </section>
+
+  <section class="types2" aria-label="Two map types">
+    <div class="ty"><b>Scenario map</b><p>The model makes the rows, as many as we ask for, so no p-values. Test: the same map under assumptions written first (Spearman of distances ≥ 0,8). The claim is about the model.</p><div class="cf"><span>Futures</span><span>Weight settings</span><span>Futures × weights (option)</span></div></div>
+    <div class="ty"><b>Observed-data map</b><p>Someone recorded the rows. Test: resample them the way they depend: whole experts, units, surrogate series for months. The claim is about the data.</p><div class="cf"><span>Experts</span><span>Units</span><span>Months</span><span>Indicator profile (proposed)</span></div></div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <div class="toolbar">
+      <h2>Mindmap</h2>
+      <div class="legend">
+        <i>Plain = in MVP</i>
+        <span class="tag t-reuse">engine</span><i>the -5 engine computes it today</i>
+        <span class="tag t-new">to build</span><i>described in the method, not built</i>
+        <span class="tag t-decide">decide</span><i>open decision</i>
+        <span class="tag t-later">later</span><i>not in MVP</i>
+      </div>
+      <div class="btns">
+        <button class="tool" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <span class="zoomlevel" id="zoom-level">100%</span>
+        <button class="tool" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button class="tool" id="fit" type="button">Fit</button>
+        <button class="tool" id="expand-all" type="button">Expand all</button>
+        <button class="tool" id="collapse-all" type="button">Collapse all</button>
+        <span class="savestate" id="save-state" data-state="clean">All changes saved</span>
+        <button class="tool primary edit-only" id="save" type="button" disabled="">Save</button>
+      </div>
+    </div>
+
+    <div class="banner" id="restore-banner" hidden="">
+      <span id="restore-text">You have edits from earlier that were not saved.</span>
+      <button class="tool" id="restore-yes" type="button">Restore them</button>
+      <button class="tool" id="restore-no" type="button">Discard</button>
+    </div>
+
+    <div class="stage">
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Mindmap canvas. Drag to move, scroll or pinch to zoom, click a box to edit it.">
+        <div class="canvas" id="canvas"></div>
+        <div class="hint" id="hint">Drag to move · scroll or pinch to zoom · click a box to edit</div>
+      </div>
+
+      <aside class="editor" id="editor" aria-label="Edit box" hidden="">
+        <header>
+          <h3 id="ed-heading">Edit box</h3>
+          <button class="tool" id="ed-close" type="button" aria-label="Close">×</button>
+        </header>
+        <label for="ed-title">Title<input id="ed-title" type="text" autocomplete="off"></label>
+        <label for="ed-desc">Description<input id="ed-desc" type="text" autocomplete="off"></label>
+        <label for="ed-notes">Notes<textarea id="ed-notes" placeholder="Thoughts, questions, links…"></textarea></label>
+        <label for="ed-tag" id="ed-tag-wrap">Tag
+          <select id="ed-tag">
+            <option value="">In MVP (no tag)</option>
+            <option value="reuse">engine: computed by the -5 engine today</option>
+            <option value="new">to build: described, not built</option>
+            <option value="decide">decide: open decision</option>
+            <option value="later">later: not in MVP</option>
+          </select>
+        </label>
+        <div class="row">
+          <button class="tool" id="ed-child" type="button">Add sub-box</button>
+          <button class="tool" id="ed-sibling" type="button">Add sibling</button>
+        </div>
+        <div class="row">
+          <button class="tool" id="ed-up" type="button">Move up</button>
+          <button class="tool" id="ed-down" type="button">Move down</button>
+          <button class="tool danger" id="ed-delete" type="button">Delete</button>
+        </div>
+        <div class="confirm" id="ed-confirm" hidden="">
+          <span id="ed-confirm-text">Delete "New box"?</span>
+          <div class="row">
+            <button class="tool danger" id="ed-confirm-yes" type="button">Delete</button>
+            <button class="tool" id="ed-confirm-no" type="button">Keep</button>
+          </div>
+        </div>
+        <div class="keys"><kbd>Tab</kbd> sub-box · <kbd>Enter</kbd> sibling · <kbd>Del</kbd> delete · <kbd>Esc</kbd> close</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="decisions">
+    <h2>Decisions still open</h2>
+    <div class="dlist">
+      <div class="d"><b>What height means for units and months</b><p>The methodologist decides. Until then both maps are drawn without terrain.</p><span class="src">lifecycle: Jednotky, Měsíce § 5</span></div>
+      <div class="d"><b>The indicator-profile configuration</b><p>Adopt the indicator table as a sixth configuration of the observed-data map, resampled by indicator family, subject to its fixture and register entry.</p><p class="rec">Recommended: adopt. Ratios are the competitor analysis's main evidence.</p><span class="src">R2-Q22 · MOD-13.2</span></div>
+      <div class="d"><b>Minimum rows per configuration</b><p>The example failed at 4 and 7 experts, 15 depots and 24 months. Velis placed objects without relation lines below 10 rows.</p><p class="rec">Set each minimum from its planted-answer test and print it on the map.</p></div>
+      <div class="d"><b>Fan widths and weight settings</b><p>A share of first place changes with the fan width, and four settings were too few in the crossed grid.</p><p class="rec">Print all three widths; set the number of settings for the crossed grid.</p></div>
+      <div class="d"><b>Competitor analysis as the second acceptance case</b><p>Proves the modules are reusable before the MVP ships.</p><p class="rec">Recommended: in the MVP, once the MOD- chunks are estimated.</p><span class="src">R2-Q20</span></div>
+      <div class="d"><b>Register entries</b><p>Every configuration is internal until the methodologist approves it. The 21 Oct approval covers people's ratings only.</p><span class="src">domain/sociomap_register.py</span></div>
+    </div>
+    <h2>Settled by the lifecycle page</h2>
+    <div class="dlist">
+      <div class="d settled"><b>What "close" means</b><p>The same pattern across the rows: baseline-corrected correlation after the preparation, as in -5. Profile similarity is not used.</p></div>
+      <div class="d settled"><b>Normalisation</b><p>Per configuration, declared first: row mean for scenarios and experts, 0–10 value scale for weights, z across units, detrend then z for months, median and MAD for the indicator profile (proposed).</p></div>
+      <div class="d settled"><b>Where the weights act</b><p>Through the weight-settings map: the fan makes the rows and the height is the mean weighted score. On the indicator profile, through the height.</p></div>
+    </div>
+  </section>
+
+  <footer>Sources: Životní cykly Sociomapy (aia-sociomap-5, develop 12bb21c4e, built 10-11-2026), its seven chapters and their stored runs; MODULES.md (#1170) modules 5, 11, 12, 13, 16, 18, 20; status R2-Q15 to R2-Q22. Kept from the 09-11-2026 map: every box that still holds, and your notes. The example's figures are invented.</footer>
+</div><script type="application/json" id="mindmap-data">{"id": "root", "title": "AIA Base", "desc": "Sociomap lifecycle MVP · aia-sociomap-5", "notes": "", "tag": "", "children": [{"id": "s1", "title": "Brief (Zadání)", "desc": "Module 5", "notes": "", "tag": "", "children": [{"id": "s1a", "title": "Decision question", "desc": "One sentence, e.g. \"which fleet renewal option?\"", "notes": "", "tag": "", "children": []}, {"id": "s1b", "title": "Objects = the options", "desc": "The decision options (sites, suppliers, fleets, companies), 5–20; compared with a baseline such as \"keep today's vehicles\"", "notes": "", "tag": "", "children": []}, {"id": "v2n2", "title": "Decision rule written first", "desc": "The rule makes the recommendation; the map supports it and shows how firm it is", "notes": "", "tag": "", "children": [{"id": "v2n1", "title": "Measure, threshold, risk limit", "desc": "Recorded before the first computation; any change is recorded and printed in the report", "notes": "", "tag": "", "children": []}]}, {"id": "s1e", "title": "Weights declared up front", "desc": "By the client, e.g. profitability ×2 vs locality, before seeing a map. They become the centre of the weight fan", "notes": "", "tag": "", "children": []}, {"id": "s1c", "title": "One snapshot date", "desc": "All values refer to one point in time", "notes": "", "tag": "", "children": []}, {"id": "v2n3", "title": "Where do the rows come from?", "desc": "This one fact picks the map type: a model computes them → scenario map; someone observed or recorded them → observed-data map", "notes": "", "tag": "", "children": []}]}, {"id": "v2n14", "title": "Choose the map (Průvodce)", "desc": "Proposed before any map is computed, never after", "notes": "", "tag": "", "children": [{"id": "v2n4", "title": "1 · Where are the rows from?", "desc": "Computed by a model · observed or recorded", "notes": "", "tag": "", "children": []}, {"id": "v2n11", "title": "2 · What do you ask?", "desc": "Six questions, one per configuration", "notes": "", "tag": "", "children": [{"id": "v2n5", "title": "Which options do well in the same futures?", "desc": "→ Futures", "notes": "", "tag": "", "children": []}, {"id": "v2n6", "title": "Would the order change under other weights?", "desc": "→ Weight settings", "notes": "", "tag": "", "children": []}, {"id": "v2n7", "title": "Does the picture hold when both change?", "desc": "→ Futures × weights", "notes": "", "tag": "", "children": []}, {"id": "v2n8", "title": "Which options do our experts see alike?", "desc": "→ Experts", "notes": "", "tag": "", "children": []}, {"id": "v2n9", "title": "Which indicators move together across our depots?", "desc": "→ Units", "notes": "", "tag": "", "children": []}, {"id": "v2n10", "title": "Which monthly figures move together in time?", "desc": "→ Months", "notes": "", "tag": "", "children": []}]}, {"id": "v2n12", "title": "Declarations shown with the choice", "desc": "Do the objects share a scale? How do the rows depend on each other? These two settle the preparation and the test", "notes": "", "tag": "", "children": []}, {"id": "v2n13", "title": "Lead proposes, researcher confirms", "desc": "The configuration is a valve; the map's register status is read, never chosen (module 13)", "notes": "", "tag": "", "children": []}]}, {"id": "s2", "title": "Rows and tables", "desc": "One table = one sociomap", "notes": "", "tag": "", "children": [{"id": "v2n18", "title": "Scenario rows: the model makes them", "desc": "Module 12 · as many as we ask for, so no p-values", "notes": "", "tag": "", "children": [{"id": "v2n15", "title": "A future", "desc": "One draw of the drivers the firm does not control (fuel, electricity, demand, wages); the savings of each option in that draw", "notes": "", "tag": "", "children": []}, {"id": "v2n16", "title": "A weight setting", "desc": "Drawn from a fan around the client's weights (Dirichlet); the weighted 0–10 score of each option", "notes": "", "tag": "", "children": []}, {"id": "v2n17", "title": "Both crossed", "desc": "Every future scored under every weight setting", "notes": "", "tag": "", "children": []}]}, {"id": "v2n22", "title": "Observed rows: someone recorded them", "desc": "Modules 6, 7, 9", "notes": "", "tag": "", "children": [{"id": "v2n19", "title": "Experts", "desc": "Each named expert rates each option on each criterion, 0–10", "notes": "", "tag": "", "children": []}, {"id": "v2n20", "title": "Units", "desc": "One depot, branch, product or customer with its indicators", "notes": "", "tag": "", "children": []}, {"id": "v2n21", "title": "Months", "desc": "One month of the firm's series", "notes": "", "tag": "", "children": []}]}, {"id": "s2a3", "title": "Each table named and saved", "desc": "So every map can be traced to its exact table", "notes": "", "tag": "", "children": []}, {"id": "s2b", "title": "Shared indicator library", "desc": "All collected indicators once; each table picks rows and weights from it", "notes": "", "tag": "", "children": []}, {"id": "s2c", "title": "Row metadata", "desc": "name · unit · source + date · direction (higher / lower is better) · weight · group", "notes": "", "tag": "", "children": []}, {"id": "s2d", "title": "Missing = explicit", "desc": "Never 0, never imputed silently", "notes": "Flag -> ask company for it", "tag": "", "children": []}, {"id": "s2e", "title": "Company-independent sources", "desc": "Statistics offices, registers, price indices, financial statements, maps; every value cited with its retrieval date", "notes": "", "tag": "", "children": []}, {"id": "s3a", "title": "Raw values never overwritten", "desc": "Hard contract carried over", "notes": "", "tag": "", "children": []}, {"id": "s3b", "title": "Validate", "desc": "Units, currencies, dates, missing cells, duplicates, out-of-range values", "notes": "", "tag": "", "children": []}]}, {"id": "s3", "title": "Preparation (Příprava)", "desc": "Module 11 · declared per variable and frozen before any result", "notes": "", "tag": "", "children": [{"id": "v2n23", "title": "Subtract the row mean", "desc": "Futures, futures × weights, experts: removes the common level of a good or bad future. The level is not lost: it goes into heights and the joint-loss table", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n24", "title": "Common 0–10 scale, then row mean", "desc": "Weight settings: each criterion's cost turned into a 0–10 value first, or the largest amounts drown the weights", "notes": "", "tag": "new", "children": []}, {"id": "v2n25", "title": "Standardise each indicator across units", "desc": "Units: km and % cannot be subtracted, so each indicator becomes standard deviations from the mean of the depots; no row centring", "notes": "", "tag": "new", "children": []}, {"id": "v2n26", "title": "Remove the trend, then standardise", "desc": "Months: every growing series would otherwise correlate with every other just because the firm grows; the detrending is written down first", "notes": "", "tag": "new", "children": []}, {"id": "s3c", "title": "Orient", "desc": "Flip lower-is-better rows so higher = better everywhere; the direction is printed beside every map (MOD-11.1)", "notes": "", "tag": "new", "children": []}, {"id": "v2n27", "title": "A change after the freeze", "desc": "Is a new revision, and the report says so", "notes": "", "tag": "", "children": []}, {"id": "s3f", "title": "Processed data file", "desc": "Per table: raw · prepared · weighted · sources", "notes": "", "tag": "", "children": []}]}, {"id": "s4", "title": "Map (engine)", "desc": "Module 13 · compute_object_map under AIA_SOCIOMAP_V5", "notes": "", "tag": "", "children": [{"id": "s4a", "title": "Relation of each pair", "desc": "Baseline-corrected correlation r̃ = (r − r0)/(1 − r0), r0 = −1/(L − 1). This answers what \"close\" means: the same pattern across rows", "notes": "", "tag": "reuse", "children": []}, {"id": "s4c", "title": "Layout", "desc": "Soft-rank Spearman with Coulomb repulsion for 4–163 objects, else Interval MDS; converted to the ruler", "notes": "", "tag": "reuse", "children": []}, {"id": "s4d", "title": "Height", "desc": "Scenario maps and experts: the option's mean result. Units and months: meaning not decided, so no terrain", "notes": "", "tag": "reuse", "children": []}, {"id": "s4e", "title": "Terrain", "desc": "framed_relative_idw, 1/d³, relative heights stretched to [0,15; 1]. It exaggerates height differences: read heights from the table beside the map", "notes": "", "tag": "reuse", "children": []}, {"id": "s4f", "title": "Split-half agreement", "desc": "Engine threshold 0,59. Says the layout is not an artefact of the rows; it never replaces the configuration's test", "notes": "", "tag": "reuse", "children": []}, {"id": "s4g", "title": "Maps aligned for display only", "desc": "Rotated and shifted onto each other; distances stay in ruler units", "notes": "", "tag": "", "children": []}, {"id": "v2n28", "title": "Three results, never one word", "desc": "Layout converged by its own rule · fidelity of the map to the matrix (ρ) · robustness verdict of the test", "notes": "", "tag": "", "children": []}, {"id": "s4h", "title": "Dropped from the MVP", "desc": "Respondent maps, rating-habit centring, survey weights, segments (owner, 9 Nov)", "notes": "", "tag": "", "children": []}]}, {"id": "s8", "title": "Scenario map", "desc": "Rows the model makes · stability, no p-values · a claim about the model, not the market", "notes": "", "tag": "", "children": [{"id": "v2n46", "title": "Futures (Budoucnosti)", "desc": "Configuration 1 of 5", "notes": "", "tag": "", "children": [{"id": "v2n30", "title": "Question", "desc": "Which options do well in the same futures, and which balance each other?", "notes": "", "tag": "", "children": []}, {"id": "v2n31", "title": "One row", "desc": "One future: one combination of fuel, electricity, demand and wages; the savings of each option against the baseline", "notes": "", "tag": "", "children": []}, {"id": "v2n32", "title": "Objects", "desc": "The decision options", "notes": "", "tag": "", "children": []}, {"id": "v2n33", "title": "Preparation", "desc": "Subtract the row mean (engine)", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n38", "title": "Test", "desc": "Same map under three assumptions written first", "notes": "", "tag": "new", "children": [{"id": "v2n34", "title": "Driver correlation 0 · 0,4 · 0,8", "desc": "The assumption nobody knows exactly; the engine computes a map under each", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n35", "title": "Stability score", "desc": "Spearman ρ of the 15 pair distances between every two maps ≥ 0,8, also on a new sample", "notes": "", "tag": "new", "children": []}, {"id": "v2n36", "title": "Example result", "desc": "Stable: smallest agreement 0,871, new sample 0,975", "notes": "", "tag": "", "children": []}, {"id": "v2n37", "title": "When it fails", "desc": "Printed as is; then read heights only, never distances", "notes": "", "tag": "", "children": []}]}, {"id": "v2n39", "title": "Height", "desc": "Mean saving; terrain yes", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n29", "title": "Joint-loss table", "desc": "\"Does one back up the other?\" The map cannot answer this; the table over raw savings can: when A loses, in how many of those futures B loses too", "notes": "", "tag": "new", "children": []}, {"id": "v2n44", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n40", "title": "Weakest agreement 0,846", "desc": "Passes, with little margin; under strong correlation the map loses sharpness", "notes": "", "tag": "", "children": []}, {"id": "v2n41", "title": "Terrain exaggerates", "desc": "Mean savings 2,3–8,6 mil. Kč give heights 0,47–0,54, drawn across 0,15–1", "notes": "", "tag": "", "children": []}, {"id": "v2n42", "title": "Planted answer found 6 of 6", "desc": "The model carries it from the start: this proves the method, not the model", "notes": "", "tag": "", "children": []}, {"id": "v2n43", "title": "600 futures, not 20 000", "desc": "Two samples are not enough to claim the test's reliability", "notes": "", "tag": "", "children": []}]}, {"id": "v2n45", "title": "Release status", "desc": "Internal: stability test and joint-loss table not built; no register entry", "notes": "", "tag": "decide", "children": []}]}, {"id": "v2n61", "title": "Weight settings (Nastavení vah)", "desc": "Configuration 2 of 5", "notes": "", "tag": "", "children": [{"id": "v2n47", "title": "Question", "desc": "Would the order of the options change if the criteria had other weights?", "notes": "", "tag": "", "children": []}, {"id": "v2n48", "title": "One row", "desc": "One weight setting from the fan around the client's weights; each option's weighted 0–10 score", "notes": "", "tag": "", "children": []}, {"id": "v2n49", "title": "Objects", "desc": "The decision options", "notes": "", "tag": "", "children": []}, {"id": "v2n50", "title": "Preparation", "desc": "Common 0–10 scale per criterion, then the row mean", "notes": "", "tag": "new", "children": []}, {"id": "v2n54", "title": "Test", "desc": "Fans of three widths, shares of first place", "notes": "", "tag": "new", "children": [{"id": "v2n51", "title": "Narrow · medium · wide", "desc": "Widths written first; 300 settings each", "notes": "", "tag": "new", "children": []}, {"id": "v2n52", "title": "Share first / tied", "desc": "In how many settings each option is clearly first; ties counted apart", "notes": "", "tag": "new", "children": []}, {"id": "v2n53", "title": "Map agreement across widths", "desc": "Smallest 0,918: the value table decides the relations, not the fan", "notes": "", "tag": "new", "children": []}]}, {"id": "v2n55", "title": "Height", "desc": "Mean weighted score; terrain yes", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n59", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n56", "title": "The share is a child of the fan width", "desc": "Elektro L first in 68 % of the wide fan, 99,7 % of the narrow: same data, another number. Print all three", "notes": "", "tag": "", "children": []}, {"id": "v2n57", "title": "Under the \"finance\" weights first place does not hold", "desc": "Externí 6,66 just ahead of Nafta L 6,38; first in 182 of 300 wide settings", "notes": "", "tag": "", "children": []}, {"id": "v2n58", "title": "Planted answer weaker", "desc": "Found 18 of 18, but the pairs lie up to 1,16 apart: they differ in finance", "notes": "", "tag": "", "children": []}]}, {"id": "v2n60", "title": "Release status", "desc": "Internal: fans, shares and map agreement not built; no register entry", "notes": "", "tag": "decide", "children": []}]}, {"id": "v2n76", "title": "Futures × weights", "desc": "An option of the scenario map, not a sixth configuration", "notes": "", "tag": "", "children": [{"id": "v2n62", "title": "Question", "desc": "Does the picture hold when the future and the weights change together?", "notes": "", "tag": "", "children": []}, {"id": "v2n63", "title": "One row", "desc": "One future under one weight setting", "notes": "", "tag": "", "children": []}, {"id": "v2n64", "title": "Objects", "desc": "The decision options", "notes": "", "tag": "", "children": []}, {"id": "v2n65", "title": "Preparation", "desc": "Subtract the row mean (engine)", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n68", "title": "Test", "desc": "The grid, then both tests", "notes": "", "tag": "new", "children": [{"id": "v2n66", "title": "Shares of first place", "desc": "Over the whole grid and per weight setting: if they differ a lot, the weights decide", "notes": "", "tag": "new", "children": []}, {"id": "v2n67", "title": "Stability", "desc": "Three assumptions, as for futures", "notes": "", "tag": "new", "children": []}]}, {"id": "v2n69", "title": "Height", "desc": "Mean weighted score; terrain yes", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n74", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n70", "title": "Planted answer lost in 1 of 9 runs", "desc": "\"Finance\" weights with strong correlation, although stability passed (0,861)", "notes": "", "tag": "", "children": []}, {"id": "v2n71", "title": "Four weight settings are too few", "desc": "200 futures × 4 settings in the example", "notes": "", "tag": "", "children": []}, {"id": "v2n72", "title": "Rows of one future belong together", "desc": "The engine reads 800 rows as independent", "notes": "", "tag": "", "children": []}, {"id": "v2n73", "title": "No new sample in the example", "desc": "", "notes": "", "tag": "", "children": []}]}, {"id": "v2n75", "title": "Release status", "desc": "Internal: released together with the scenario map", "notes": "", "tag": "decide", "children": []}]}]}, {"id": "s9", "title": "Observed-data map", "desc": "Rows someone recorded · resampled the way the rows depend · a claim about the data", "notes": "", "tag": "", "children": [{"id": "v2n92", "title": "Experts (Experti)", "desc": "Configuration 3 of 5", "notes": "", "tag": "", "children": [{"id": "v2n77", "title": "Question", "desc": "Which options do our experts see alike?", "notes": "", "tag": "", "children": []}, {"id": "v2n78", "title": "One row", "desc": "One named expert on one criterion; each expert gives four rows that carry their personal bias", "notes": "", "tag": "", "children": []}, {"id": "v2n79", "title": "Objects", "desc": "The decision options", "notes": "", "tag": "", "children": []}, {"id": "v2n80", "title": "Preparation", "desc": "Subtract the row mean (engine)", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n84", "title": "Test", "desc": "What if other experts had rated", "notes": "", "tag": "new", "children": [{"id": "v2n81", "title": "Resample whole experts", "desc": "With all their rows; resampling single rows makes the map look surer than it is", "notes": "", "tag": "new", "children": []}, {"id": "v2n82", "title": "One layout per sample", "desc": "The engine runs again on each sample, aligned to the full map (40 samples)", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n83", "title": "One radius", "desc": "1,2 × the median spread of the options' clouds", "notes": "", "tag": "new", "children": []}]}, {"id": "v2n85", "title": "Height", "desc": "Mean rating; terrain yes", "notes": "", "tag": "reuse", "children": []}, {"id": "v2n90", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n86", "title": "Planted answer missing in 3 of 6 runs", "desc": "All at 4 or 7 experts; at 12 experts found 2 of 2", "notes": "", "tag": "", "children": []}, {"id": "v2n87", "title": "Radius large against the map", "desc": "0,28–0,41, i.e. 20–31 % of a typical distance", "notes": "", "tag": "", "children": []}, {"id": "v2n88", "title": "Weakly determined in 3 of 6", "desc": "Split-half under 0,59 at 4 and 7 experts", "notes": "", "tag": "", "children": []}, {"id": "v2n89", "title": "No pair reliable on its own", "desc": "The engine counts rows as independent, which they are not", "notes": "", "tag": "", "children": []}]}, {"id": "v2n91", "title": "Release status", "desc": "Internal: inputs are named people's judgement, the result an estimate; no register entry", "notes": "", "tag": "decide", "children": []}]}, {"id": "v2n107", "title": "Units (Jednotky)", "desc": "Configuration 4 of 5", "notes": "", "tag": "", "children": [{"id": "v2n93", "title": "Question", "desc": "Which indicators move together across our depots?", "notes": "", "tag": "", "children": []}, {"id": "v2n94", "title": "One row", "desc": "One unit: a depot, branch, product or customer", "notes": "", "tag": "", "children": []}, {"id": "v2n95", "title": "Objects", "desc": "The indicators (not the options)", "notes": "", "tag": "", "children": []}, {"id": "v2n96", "title": "Preparation", "desc": "Each indicator to a common measure across units (z)", "notes": "", "tag": "new", "children": []}, {"id": "v2n99", "title": "Test", "desc": "An interval for every pair", "notes": "", "tag": "new", "children": [{"id": "v2n97", "title": "Bootstrap the units", "desc": "400 resamples, a unit may come more than once", "notes": "", "tag": "new", "children": []}, {"id": "v2n98", "title": "95 % interval", "desc": "A pair is drawn only when the whole interval is on one side of zero", "notes": "", "tag": "new", "children": []}]}, {"id": "v2n100", "title": "Height", "desc": "Meaning undecided; no terrain", "notes": "", "tag": "decide", "children": []}, {"id": "v2n105", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n101", "title": "Up to 5 false pairs of 21", "desc": "12 of 126 over six runs (10 %), about one per run expected", "notes": "", "tag": "", "children": []}, {"id": "v2n102", "title": "Wide intervals at 15 depots", "desc": "0,79–0,82 wide; 0,34–0,36 at 80", "notes": "", "tag": "", "children": []}, {"id": "v2n103", "title": "A negative relation lies far", "desc": "Timeliness × complaints r = −0,80, yet 2,41 ruler units apart", "notes": "", "tag": "", "children": []}, {"id": "v2n104", "title": "Easy planted answer", "desc": "7 of 7 every time, but the planted relations are strong (0,64–0,92)", "notes": "", "tag": "", "children": []}]}, {"id": "v2n106", "title": "Release status", "desc": "Internal: the engine gives only the layout; preparation and intervals not built", "notes": "", "tag": "decide", "children": []}]}, {"id": "v2n123", "title": "Months (Měsíce)", "desc": "Configuration 5 of 5", "notes": "", "tag": "", "children": [{"id": "v2n108", "title": "Question", "desc": "Which monthly figures of the firm move together in time?", "notes": "", "tag": "", "children": []}, {"id": "v2n109", "title": "One row", "desc": "One month", "notes": "", "tag": "", "children": []}, {"id": "v2n110", "title": "Objects", "desc": "The firm's monthly indicators", "notes": "", "tag": "", "children": []}, {"id": "v2n111", "title": "Preparation", "desc": "Remove the trend (written first), then standardise", "notes": "", "tag": "new", "children": []}, {"id": "v2n116", "title": "Test", "desc": "Does the pair beat series that are unrelated?", "notes": "", "tag": "new", "children": [{"id": "v2n112", "title": "Surrogate series", "desc": "1 000 IAAFT surrogates per series: same values and inertia, no relation", "notes": "", "tag": "new", "children": []}, {"id": "v2n113", "title": "Effective number of months", "desc": "Printed beside every pair (e.g. 34,6 of 36)", "notes": "", "tag": "new", "children": []}, {"id": "v2n114", "title": "Correction for the number of pairs", "desc": "Benjamini–Yekutieli", "notes": "", "tag": "new", "children": []}, {"id": "v2n115", "title": "Block bootstrap of months", "desc": "Described; not computed in the example or in AIA", "notes": "", "tag": "new", "children": []}]}, {"id": "v2n117", "title": "Height", "desc": "Meaning undecided; no terrain", "notes": "", "tag": "decide", "children": []}, {"id": "v2n121", "title": "Where it fails", "desc": "From the stored runs of the example", "notes": "", "tag": "", "children": [{"id": "v2n118", "title": "At 24 months the test finds almost nothing", "desc": "1 of 16 checks", "notes": "", "tag": "", "children": []}, {"id": "v2n119", "title": "The naive test draws false pairs", "desc": "Under strong inertia, up to 5 of 26", "notes": "", "tag": "", "children": []}, {"id": "v2n120", "title": "36 and 60 months work at low inertia", "desc": "4 of 4 found up to inertia 0,3", "notes": "", "tag": "", "children": []}]}, {"id": "v2n122", "title": "Release status", "desc": "Internal: detrending, surrogates and corrections not built", "notes": "", "tag": "decide", "children": []}]}, {"id": "v2n127", "title": "Indicator profile (proposed 6th)", "desc": "R2-Q22 · MOD-13.2 · the indicator-table idea of this map", "notes": "", "tag": "decide", "children": [{"id": "s1d", "title": "Rows = indicators or ratios", "desc": "Economics · location · current state · financials, from company-independent sources", "notes": "", "tag": "", "children": []}, {"id": "v2n124", "title": "Objects = the options or competitors", "desc": "Positioned by the shape of their profile over the indicators", "notes": "", "tag": "", "children": []}, {"id": "s3d", "title": "Preparation", "desc": "Direction aligned, each indicator standardised across the objects by median and MAD", "notes": "", "tag": "new", "children": []}, {"id": "v2n125", "title": "Test", "desc": "Resample by indicator family (profitability, liquidity, leverage, growth, efficiency)", "notes": "", "tag": "new", "children": []}, {"id": "s2a1", "title": "Change the rows", "desc": "More or less information, e.g. economics only vs everything", "notes": "", "tag": "", "children": []}, {"id": "s2a2", "title": "Change the weights", "desc": "Same rows, other priorities (profitability ×2); act through the height, the weighted score", "notes": "", "tag": "", "children": []}, {"id": "s2f", "title": "Minimum number of rows", "desc": "Velis precedent: below 10 rows, objects placed but no relation lines", "notes": "", "tag": "decide", "children": []}, {"id": "v2n126", "title": "Needs", "desc": "A planted-answer fixture and the methodologist's register entry, like every configuration", "notes": "", "tag": "", "children": []}]}]}, {"id": "v2n141", "title": "Claims and release (Vydání)", "desc": "Modules 16, 17, 18", "notes": "", "tag": "", "children": [{"id": "v2n131", "title": "May claim", "desc": "", "notes": "", "tag": "", "children": [{"id": "v2n128", "title": "In this model / these data, these options behave alike", "desc": "", "notes": "", "tag": "", "children": []}, {"id": "v2n129", "title": "Which options score higher on average", "desc": "From the heights table", "notes": "", "tag": "", "children": []}, {"id": "v2n130", "title": "Whether the picture holds", "desc": "Under the assumptions written first", "notes": "", "tag": "", "children": []}]}, {"id": "v2n136", "title": "Never claims", "desc": "", "notes": "", "tag": "", "children": [{"id": "v2n132", "title": "The recommendation", "desc": "The decision rule makes it; the map supports it", "notes": "", "tag": "", "children": []}, {"id": "v2n133", "title": "How the market or the firm behaves", "desc": "From a scenario map: a relation is a property of the model", "notes": "", "tag": "", "children": []}, {"id": "v2n134", "title": "Causation", "desc": "Distance is not an effect size; terrain between points is not an estimate", "notes": "", "tag": "", "children": []}, {"id": "v2n135", "title": "Distances after a failed test", "desc": "Heights only", "notes": "", "tag": "", "children": []}]}, {"id": "v2n137", "title": "Grade printed today", "desc": "\"odhad (metoda čeká na schválení metodikem)\", marked internal", "notes": "", "tag": "", "children": []}, {"id": "v2n138", "title": "Released when", "desc": "Planted-answer tests pass (planted groups found; in a no-relation world no more than the declared error rate) and the methodologist approves the configuration in the register", "notes": "", "tag": "new", "children": []}, {"id": "v2n139", "title": "Engine approval covers people's ratings only", "desc": "The 21 Oct 2026 approval does not cover these configurations", "notes": "", "tag": "decide", "children": []}, {"id": "v2n140", "title": "Recommendation approved when", "desc": "Approved methods, independent review, every decisive comparison resolved (R9)", "notes": "", "tag": "", "children": []}]}, {"id": "s5", "title": "Deliverables", "desc": "", "notes": "", "tag": "", "children": [{"id": "s5a", "title": "Sociomaps", "desc": "One per table, PNG / PDF, plus coordinates; side-by-side comparison", "notes": "", "tag": "", "children": []}, {"id": "v2n142", "title": "Tables beside every map", "desc": "Heights · joint losses · shares of first place · pair intervals, each with its counts", "notes": "", "tag": "", "children": []}, {"id": "s5b", "title": "Processed data", "desc": "The xlsx from preparation, one sheet set per table", "notes": "", "tag": "", "children": []}, {"id": "s5c", "title": "Report", "desc": "Everything the maps cannot show; /project style", "notes": "40 pages -> keep in mind to separate theoretical and practical", "tag": "reuse", "children": [{"id": "s5c1", "title": "Map reading", "desc": "Leader, groups, trade-offs; what changes between tables and configurations", "notes": "", "tag": "", "children": []}, {"id": "v2n143", "title": "The test, as it came out", "desc": "Pass or fail printed without softening, with the three results", "notes": "", "tag": "", "children": []}, {"id": "s5c2", "title": "State of the world", "desc": "Deep research per indicator group, cited", "notes": "", "tag": "", "children": []}, {"id": "s5c3", "title": "How it could move the map", "desc": "Which rows are at risk and in which direction (in words for the MVP)", "notes": "", "tag": "", "children": []}, {"id": "s5c4", "title": "Weight sensitivity", "desc": "The weight-settings map and its shares of first place", "notes": "", "tag": "", "children": []}, {"id": "s5c5", "title": "Limits", "desc": "Modelled ≠ observed, association ≠ causality; the configuration's \"never claims\"", "notes": "", "tag": "", "children": []}, {"id": "nmwattiydje9y", "title": "'Academic layout'", "desc": "Structure the report in a way that is orientable and easy to follow", "notes": "", "tag": "", "children": []}]}]}, {"id": "s6", "title": "Test datasets", "desc": "Module 20 · planted answers", "notes": "", "tag": "", "children": [{"id": "v2n144", "title": "Fleet example (Rozvozová firma)", "desc": "Six options against \"keep today's vehicles\"; planted: the two diesel options share the fuel price, the two electric ones the electricity price. All invented; computed on the real engine", "notes": "", "tag": "reuse", "children": []}, {"id": "s6a", "title": "New, built for this project", "desc": "As close to reality as possible: real places, real public statistics and prices where they exist", "notes": "", "tag": "new", "children": []}, {"id": "s6b", "title": "Ground truth written first", "desc": "Which option is right, under which weights, and why; sealed before any map is made", "notes": "", "tag": "", "children": []}, {"id": "v2n145", "title": "A world with no relation", "desc": "The map may draw no more than the declared error rate allows", "notes": "", "tag": "new", "children": []}, {"id": "s6c", "title": "Traps", "desc": "Each with its expected effect on the map", "notes": "", "tag": "", "children": [{"id": "s6c1", "title": "Double counting", "desc": "Two rows measuring the same thing (fuel price and transport cost)", "notes": "", "tag": "", "children": []}, {"id": "s6c2", "title": "Misleading leader", "desc": "Best on paper, fails on one hidden indicator", "notes": "", "tag": "", "children": []}, {"id": "s6c3", "title": "Outlier", "desc": "One extreme value that stretches a 0–1 scale", "notes": "", "tag": "", "children": []}, {"id": "s6c4", "title": "Wrong direction", "desc": "A row where lower is better but looks like higher", "notes": "", "tag": "", "children": []}, {"id": "v2n146", "title": "Too few rows", "desc": "4 or 7 experts, 15 depots, 24 months: where the example's tests failed", "notes": "", "tag": "", "children": []}, {"id": "v2n147", "title": "Growing series", "desc": "A shared trend that makes every month correlate", "notes": "", "tag": "", "children": []}]}, {"id": "s6d", "title": "Real-world mess", "desc": "What a real case throws at us", "notes": "", "tag": "", "children": [{"id": "s6d1", "title": "Missing and stale values", "desc": "A source a year old, a site with no figure", "notes": "", "tag": "", "children": []}, {"id": "s6d2", "title": "Conflicting sources", "desc": "Two official numbers that disagree", "notes": "", "tag": "", "children": []}, {"id": "s6d3", "title": "Units, currencies, inflation", "desc": "CZK / EUR / PLN, nominal vs real, per year vs per month", "notes": "", "tag": "", "children": []}, {"id": "s6d4", "title": "Unclear priorities", "desc": "The client's weights contradict their stated goal", "notes": "", "tag": "", "children": []}, {"id": "s6d5", "title": "A world event", "desc": "A shock deep research should find and the report should flag", "notes": "", "tag": "", "children": []}, {"id": "s6d6", "title": "Other decisions on the way", "desc": "Which rows to include, which options are even feasible", "notes": "", "tag": "", "children": []}]}, {"id": "s6e", "title": "Scored against the truth", "desc": "Each chapter's \"where it fails\" is this score: did the maps and the report find each trap?", "notes": "", "tag": "", "children": []}, {"id": "v2n148", "title": "Case packs", "desc": "Velis (merged) · ChemVitro (#1155, open) · competitor analysis (MOD-20.1, R2-Q20)", "notes": "", "tag": "decide", "children": []}]}, {"id": "s7", "title": "Later phases", "desc": "", "notes": "", "tag": "later", "children": [{"id": "s7a", "title": "Through time", "desc": "Objects / indicators across years, aligned maps (Q11)", "notes": "", "tag": "later", "children": []}, {"id": "s7b", "title": "Scenario overlays", "desc": "Deep research scenario changes the data, map redrawn", "notes": "", "tag": "later", "children": []}, {"id": "s7c", "title": "ML from outcomes", "desc": "The choice proved wrong next year → adjust the weights", "notes": "", "tag": "later", "children": []}, {"id": "s7d", "title": "ML from past shocks", "desc": "War → fuel price spike; raise the fuel weight when a similar scenario is reported", "notes": "", "tag": "later", "children": []}, {"id": "s7e", "title": "Automatic data fetching", "desc": "Connectors to statistics / price sources", "notes": "Can integrate into phase 2/3", "tag": "later", "children": []}, {"id": "v2n149", "title": "Respondent map for business studies", "desc": "Omitted from the MVP (owner, 9 Nov)", "notes": "", "tag": "later", "children": []}, {"id": "v2n150", "title": "Regimes in monthly series", "desc": "Without a declared break", "notes": "", "tag": "later", "children": []}, {"id": "v2n151", "title": "Learned transformations", "desc": "Preparation stays declared in the MVP", "notes": "", "tag": "later", "children": []}]}]}</script><script id="page-script">
+(() => {
+  const DRAFT_KEY = "aia-mvp-mindmap-v2-draft";
+  const FOLD_KEY = "aia-mvp-mindmap-v2-folds";
+  const TAG_LABELS = { new: "to build", reuse: "engine", decide: "decide", later: "later" };
+
+  const servedJson = document.getElementById("mindmap-data").textContent;
+  let tree = JSON.parse(servedJson);
+  let selectedId = null;
+  let dirty = false;
+  let artifactApi = null;
+  let canSave = false;
+  let freshId = null;
+
+  const $ = (id) => document.getElementById(id);
+  const viewport = $("viewport"), canvas = $("canvas"), editor = $("editor");
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+    remove(key) { try { localStorage.removeItem(key); } catch {} },
+  };
+  const escapeHtml = (text) => String(text ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  // Folding is a per-viewer view choice, so it lives in this browser only, never in the saved page.
+  let folded = new Set();
+  // The two map types open folded on a first visit, so the first view shows the whole flow; unfold with +.
+  const DEFAULT_FOLDS = ["s8", "s9"];
+  try { const raw = store.get(FOLD_KEY); folded = new Set(raw === null ? DEFAULT_FOLDS : JSON.parse(raw)); } catch { folded = new Set(DEFAULT_FOLDS); }
+  const saveFolds = () => store.set(FOLD_KEY, JSON.stringify([...folded]));
+
+  // ---------- tree helpers ----------
+  const findWithParent = (id, node = tree, parent = null) => {
+    if (node.id === id) return { node, parent };
+    for (const child of node.children) {
+      const hit = findWithParent(id, child, node);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  const depthOf = (id) => {
+    let depth = 0, current = findWithParent(id);
+    while (current && current.parent) { depth++; current = findWithParent(current.parent.id); }
+    return depth;
+  };
+  const countDescendants = (node) => node.children.reduce((sum, child) => sum + 1 + countDescendants(child), 0);
+  const newId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const blankNode = (tag = "") => ({ id: newId(), title: "New box", desc: "", notes: "", tag, children: [] });
+
+  // ---------- rendering ----------
+  const innerHtml = (node) => {
+    let html = `<span class="ttl">${escapeHtml(node.title) || "<i>Untitled</i>"}</span>`;
+    if (node.desc) html += `<small>${escapeHtml(node.desc)}</small>`;
+    if (node.notes) html += `<span class="note"><b>NOTE</b>${escapeHtml(node.notes)}</span>`;
+    return html;
+  };
+  const tagHtml = (node) => node.tag ? `<span class="tag t-${node.tag}">${TAG_LABELS[node.tag]}</span>` : "";
+
+  const renderItem = (node) => {
+    const classes = ["node"];
+    if (node.tag === "decide") classes.push("decide");
+    if (node.tag === "later") classes.push("later");
+    if (node.children.length && !node.tag) classes.push("sub");
+    if (node.id === selectedId) classes.push("selected");
+    if (node.id === freshId) classes.push("fresh");
+    const kids = node.children.length ? `<ul>${node.children.map(renderItem).join("")}</ul>` : "";
+    return `<li><div class="${classes.join(" ")}" data-node="${node.id}" tabindex="0">${innerHtml(node)}${tagHtml(node)}</div>${kids}</li>`;
+  };
+
+  const renderTree = () => {
+    let stepNumber = 0;
+    const steps = tree.children.map((step) => {
+      const isLater = step.tag === "later";
+      const label = isLater ? "AFTER MVP" : `STEP ${++stepNumber}`;
+      const isFolded = folded.has(step.id);
+      const classes = ["node", "branch"];
+      if (isLater) classes.push("later");
+      if (step.id === selectedId) classes.push("selected");
+      if (step.id === freshId) classes.push("fresh");
+      const foldButton = step.children.length
+        ? `<button class="fold" type="button" data-fold="${step.id}" aria-label="${isFolded ? "Unfold" : "Fold"} ${escapeHtml(step.title)}">${isFolded ? "+" : "−"}</button>` : "";
+      const kids = step.children.length ? `<ul${isFolded ? " hidden" : ""}>${step.children.map(renderItem).join("")}</ul>` : "";
+      const extraTag = step.tag && !isLater ? tagHtml(step) : "";
+      return `<li class="${isLater ? "is-later" : ""}"><div class="${classes.join(" ")}" data-node="${step.id}" tabindex="0"><span class="stepno">${label}</span>${innerHtml(step)}${extraTag}${foldButton}</div>${kids}</li>`;
+    }).join("");
+    const rootClasses = "node root" + (tree.id === selectedId ? " selected" : "");
+    canvas.innerHTML = `<ul class="tree"><li><div class="${rootClasses}" data-node="${tree.id}" tabindex="0">${innerHtml(tree)}</div>${steps ? `<ul>${steps}</ul>` : ""}</li></ul>`;
+    freshId = null;
+  };
+
+  // ---------- edit panel ----------
+  const openEditor = (id, focusTitle = false) => {
+    if (document.body.classList.contains("readonly")) return;
+    selectedId = id;
+    const { node, parent } = findWithParent(id);
+    const isRoot = !parent;
+    $("ed-heading").textContent = isRoot ? "Edit centre" : depthOf(id) === 1 ? "Edit step" : "Edit box";
+    $("ed-title").value = node.title;
+    $("ed-desc").value = node.desc;
+    $("ed-notes").value = node.notes;
+    $("ed-tag").value = node.tag;
+    $("ed-tag-wrap").hidden = isRoot;
+    for (const key of ["ed-sibling", "ed-up", "ed-down", "ed-delete"]) $(key).hidden = isRoot;
+    if (!isRoot) {
+      const index = parent.children.indexOf(node);
+      $("ed-up").disabled = index === 0;
+      $("ed-down").disabled = index === parent.children.length - 1;
+    }
+    $("ed-child").textContent = isRoot ? "Add step" : "Add sub-box";
+    $("ed-sibling").textContent = depthOf(id) === 1 ? "Add step after" : "Add sibling";
+    $("ed-confirm").hidden = true;
+    editor.hidden = false;
+    renderTree();
+    if (focusTitle) { $("ed-title").focus(); $("ed-title").select(); }
+  };
+  const closeEditor = () => { selectedId = null; editor.hidden = true; renderTree(); };
+
+  const markDirty = () => {
+    dirty = true;
+    store.set(DRAFT_KEY, JSON.stringify({ base: servedJson, data: tree }));
+    updateSaveState();
+  };
+  const updateSaveState = (override) => {
+    const chip = $("save-state");
+    if (override) { chip.dataset.state = override.state; chip.textContent = override.text; return; }
+    if (!canSave && document.body.classList.contains("readonly")) {
+      chip.dataset.state = "off"; chip.textContent = "View only";
+    } else if (!canSave && artifactApi === null) {
+      chip.dataset.state = dirty ? "dirty" : "off";
+      chip.textContent = dirty ? "Edits kept in this browser only" : "Saving is not available here";
+    } else {
+      chip.dataset.state = dirty ? "dirty" : "clean";
+      chip.textContent = dirty ? "Unsaved changes" : "All changes saved";
+    }
+    $("save").disabled = !(dirty && canSave);
+  };
+
+  const bindField = (fieldId, key) => {
+    $(fieldId).addEventListener("input", (event) => {
+      if (!selectedId) return;
+      findWithParent(selectedId).node[key] = event.target.value;
+      renderTree();
+      markDirty();
+    });
+  };
+  bindField("ed-title", "title");
+  bindField("ed-desc", "desc");
+  bindField("ed-notes", "notes");
+  $("ed-tag").addEventListener("change", (event) => {
+    if (!selectedId) return;
+    findWithParent(selectedId).node.tag = event.target.value;
+    renderTree();
+    markDirty();
+  });
+
+  const addChild = () => {
+    if (!selectedId) return;
+    const { node } = findWithParent(selectedId);
+    const child = blankNode(node.tag === "later" ? "later" : "");
+    node.children.push(child);
+    folded.delete(node.id); saveFolds();
+    freshId = child.id;
+    markDirty();
+    openEditor(child.id, true);
+  };
+  const addSibling = () => {
+    if (!selectedId) return;
+    const { node, parent } = findWithParent(selectedId);
+    if (!parent) return;
+    const sibling = blankNode(node.tag === "later" ? "later" : "");
+    parent.children.splice(parent.children.indexOf(node) + 1, 0, sibling);
+    freshId = sibling.id;
+    markDirty();
+    openEditor(sibling.id, true);
+  };
+  const move = (offset) => {
+    const { node, parent } = findWithParent(selectedId);
+    if (!parent) return;
+    const index = parent.children.indexOf(node), target = index + offset;
+    if (target < 0 || target >= parent.children.length) return;
+    parent.children.splice(index, 1);
+    parent.children.splice(target, 0, node);
+    markDirty();
+    openEditor(node.id);
+  };
+  const askDelete = () => {
+    const { node, parent } = findWithParent(selectedId);
+    if (!parent) return;
+    const below = countDescendants(node);
+    $("ed-confirm-text").textContent = below
+      ? `Delete "${node.title}" and the ${below} box${below === 1 ? "" : "es"} under it?`
+      : `Delete "${node.title}"?`;
+    $("ed-confirm").hidden = false;
+    $("ed-confirm-yes").focus();
+  };
+  const doDelete = () => {
+    const { node, parent } = findWithParent(selectedId);
+    if (!parent) return;
+    parent.children.splice(parent.children.indexOf(node), 1);
+    markDirty();
+    openEditor(parent.id);
+  };
+
+  $("ed-child").addEventListener("click", addChild);
+  $("ed-sibling").addEventListener("click", addSibling);
+  $("ed-up").addEventListener("click", () => move(-1));
+  $("ed-down").addEventListener("click", () => move(1));
+  $("ed-delete").addEventListener("click", askDelete);
+  $("ed-confirm-yes").addEventListener("click", doDelete);
+  $("ed-confirm-no").addEventListener("click", () => { $("ed-confirm").hidden = true; });
+  $("ed-close").addEventListener("click", closeEditor);
+
+  // Shortcuts act on the selected box, but never while the viewer is typing in a field.
+  document.addEventListener("keydown", (event) => {
+    if (!selectedId || editor.hidden) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+    if (event.key === "Escape") { event.preventDefault(); closeEditor(); viewport.focus(); return; }
+    if (typing) {
+      if (event.key === "Enter" && event.target.id !== "ed-notes") { event.preventDefault(); event.target.blur(); }
+      return;
+    }
+    if (event.key === "Tab") { event.preventDefault(); addChild(); }
+    else if (event.key === "Enter") { event.preventDefault(); addSibling(); }
+    else if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); askDelete(); }
+  });
+
+  // ---------- pan / zoom ----------
+  const view = { x: 0, y: 0, scale: 1 };
+  const MIN_SCALE = 0.2, MAX_SCALE = 2.5;
+  const render = () => {
+    canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+    $("zoom-level").textContent = `${Math.round(view.scale * 100)}%`;
+  };
+  // Zoom keeps the point under the cursor fixed, so the map does not jump away.
+  const zoomAt = (factor, clientX, clientY) => {
+    const rect = viewport.getBoundingClientRect();
+    const px = clientX - rect.left, py = clientY - rect.top;
+    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, view.scale * factor));
+    view.x = px - (px - view.x) * (next / view.scale);
+    view.y = py - (py - view.y) * (next / view.scale);
+    view.scale = next;
+    render();
+  };
+  const zoomCenter = (factor) => {
+    const rect = viewport.getBoundingClientRect();
+    zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  };
+  const fit = () => {
+    const width = canvas.offsetWidth, height = canvas.offsetHeight;
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min(vw / width, vh / height, 1)));
+    view.x = (vw - width * view.scale) / 2;
+    view.y = Math.max(0, (vh - height * view.scale) / 2);
+    render();
+  };
+
+  viewport.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
+  }, { passive: false });
+
+  const pointers = new Map();
+  let lastPinchDistance = 0, movedDistance = 0;
+  viewport.addEventListener("pointerdown", (event) => {
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    movedDistance = 0;
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      lastPinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  viewport.addEventListener("pointermove", (event) => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const current = { x: event.clientX, y: event.clientY };
+    pointers.set(event.pointerId, current);
+    if (pointers.size === 1) {
+      const dx = current.x - previous.x, dy = current.y - previous.y;
+      movedDistance += Math.abs(dx) + Math.abs(dy);
+      // Capture only once it is clearly a drag, so plain clicks still reach the boxes.
+      if (movedDistance > 4 && !viewport.hasPointerCapture(event.pointerId)) {
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add("dragging");
+      }
+      if (movedDistance > 4) { view.x += dx; view.y += dy; render(); }
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      movedDistance += 10;
+      if (lastPinchDistance) zoomAt(distance / lastPinchDistance, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      lastPinchDistance = distance;
+    }
+  });
+  const endPointer = (event) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) lastPinchDistance = 0;
+    if (pointers.size === 0) viewport.classList.remove("dragging");
+  };
+  viewport.addEventListener("pointerup", endPointer);
+  viewport.addEventListener("pointercancel", endPointer);
+
+  canvas.addEventListener("click", (event) => {
+    if (movedDistance > 4) return;
+    const foldButton = event.target.closest("[data-fold]");
+    if (foldButton) {
+      const id = foldButton.dataset.fold;
+      folded.has(id) ? folded.delete(id) : folded.add(id);
+      saveFolds(); renderTree();
+      return;
+    }
+    const nodeEl = event.target.closest("[data-node]");
+    if (nodeEl && !document.body.classList.contains("readonly")) openEditor(nodeEl.dataset.node);
+  });
+  canvas.addEventListener("keydown", (event) => {
+    const nodeEl = event.target.closest?.("[data-node]");
+    if (nodeEl && event.key === "Enter" && nodeEl.dataset.node !== selectedId) { event.preventDefault(); openEditor(nodeEl.dataset.node); }
+  });
+
+  viewport.addEventListener("keydown", (event) => {
+    if (event.target !== viewport) return;
+    const step = 60;
+    const actions = {
+      "+": () => zoomCenter(1.2), "=": () => zoomCenter(1.2), "-": () => zoomCenter(1 / 1.2), "0": fit,
+      ArrowLeft: () => { view.x += step; render(); }, ArrowRight: () => { view.x -= step; render(); },
+      ArrowUp: () => { view.y += step; render(); }, ArrowDown: () => { view.y -= step; render(); },
+    };
+    if (actions[event.key]) { event.preventDefault(); actions[event.key](); }
+  });
+
+  $("zoom-in").addEventListener("click", () => zoomCenter(1.25));
+  $("zoom-out").addEventListener("click", () => zoomCenter(1 / 1.25));
+  $("fit").addEventListener("click", fit);
+  $("expand-all").addEventListener("click", () => { folded.clear(); saveFolds(); renderTree(); fit(); });
+  $("collapse-all").addEventListener("click", () => { tree.children.forEach((step) => folded.add(step.id)); saveFolds(); renderTree(); fit(); });
+
+  // ---------- saving: the page republishes itself with the tree embedded as data ----------
+  const RESET_CSS = ":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
+  const HEAD_LINKS = '<meta name="claude:viewport-fit-sides" content="cover">'
+    + '<link rel="preconnect" href="https://fonts.googleapis.com">'
+    + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">';
+  const SCRIPT_END = "</" + "script>";
+
+  const buildDocument = () => {
+    // Only the page's own shell is copied, with every per-view state reset, never the live document.
+    const shell = $("wrap").cloneNode(true);
+    const shellCanvas = shell.querySelector("#canvas");
+    shellCanvas.innerHTML = ""; shellCanvas.removeAttribute("style");
+    shell.querySelector("#editor").hidden = true;
+    shell.querySelector("#ed-confirm").hidden = true;
+    shell.querySelector("#restore-banner").hidden = true;
+    const chip = shell.querySelector("#save-state");
+    chip.dataset.state = "clean"; chip.textContent = "All changes saved";
+    shell.querySelector("#save").setAttribute("disabled", "");
+    shell.querySelector("#zoom-level").textContent = "100%";
+    shell.querySelector("#viewport").classList.remove("dragging");
+    const json = JSON.stringify(tree).replace(/</g, "\\u003c");
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" + RESET_CSS + "</style></head><body>"
+      + "<title>AIA MVP</title>" + HEAD_LINKS
+      + '<style id="page-style">' + $("page-style").textContent + "</style>"
+      + shell.outerHTML
+      + '<script type="application/json" id="mindmap-data">' + json + SCRIPT_END
+      + '<script id="page-script">' + $("page-script").textContent + SCRIPT_END
+      + "</body></html>";
+  };
+
+  const setReadOnly = () => {
+    canSave = false;
+    document.body.classList.add("readonly");
+    editor.hidden = true; selectedId = null;
+    $("hint").textContent = "Drag to move · scroll or pinch to zoom · view only";
+    renderTree(); updateSaveState();
+  };
+
+  const save = async () => {
+    if (!dirty || !canSave) return;
+    $("save").disabled = true;
+    updateSaveState({ state: "busy", text: "Saving…" });
+    store.set(DRAFT_KEY, JSON.stringify({ base: servedJson, data: tree }));
+    try {
+      await artifactApi.publish(buildDocument());
+      dirty = false;
+      updateSaveState({ state: "clean", text: "Saved" });
+    } catch (error) {
+      const code = error?.code;
+      if (code === "conflict") {
+        updateSaveState({ state: "busy", text: "Someone saved first. Reloading; your edits are kept in this browser." });
+      } else if (["not_writer", "not_granted", "consent_required", "not_declared", "capability_disabled", "capability_removed"].includes(code)) {
+        setReadOnly();
+      } else if (code === "rate_limited") {
+        updateSaveState({ state: "dirty", text: "Saving too often. Try again in a minute." }); $("save").disabled = false;
+      } else if (code === "too_large") {
+        updateSaveState({ state: "dirty", text: "The map is too large to save. Remove some notes." }); $("save").disabled = false;
+      } else {
+        updateSaveState({ state: "dirty", text: "Could not save. Try again." }); $("save").disabled = false;
+      }
+    }
+  };
+  $("save").addEventListener("click", save);
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") { event.preventDefault(); save(); }
+  });
+  window.addEventListener("beforeunload", (event) => { if (dirty && canSave) { event.preventDefault(); } });
+
+  // ---------- unsaved edits from an earlier visit ----------
+  const offerDraft = () => {
+    let draft = null;
+    try { draft = JSON.parse(store.get(DRAFT_KEY) || "null"); } catch {}
+    if (!draft || !draft.data) return;
+    if (JSON.stringify(draft.data) === JSON.stringify(tree)) { store.remove(DRAFT_KEY); return; }
+    $("restore-text").textContent = draft.base === servedJson
+      ? "You have edits from earlier that were not saved."
+      : "You have unsaved edits made on an older version of this map. Restoring them replaces the current version's boxes.";
+    $("restore-banner").hidden = false;
+    $("restore-yes").onclick = () => { tree = draft.data; $("restore-banner").hidden = true; markDirty(); renderTree(); fit(); };
+    $("restore-no").onclick = () => { store.remove(DRAFT_KEY); $("restore-banner").hidden = true; };
+  };
+
+  // ---------- start ----------
+  renderTree();
+  render();
+  updateSaveState({ state: "busy", text: "Connecting…" });
+  (document.fonts?.ready ?? Promise.resolve()).then(fit);
+  window.addEventListener("resize", fit);
+  offerDraft();
+
+  const connect = async () => {
+    try { artifactApi = window.claude?.use ? await window.claude.use("artifact") : null; } catch { artifactApi = null; }
+    canSave = !!artifactApi;
+    updateSaveState();
+  };
+  connect();
+})();
+</script>
+</body></html>

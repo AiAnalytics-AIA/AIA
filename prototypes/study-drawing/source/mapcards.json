@@ -1,0 +1,1130 @@
+{
+"data-files-kept-and-read": {
+"c": "data",
+"t": "need",
+"n": [
+"Client files kept once, read and previewed",
+"Soubory klienta uložené jednou, přečtené a s náhledem"
+]
+},
+"data-data-contract": {
+"c": "data",
+"t": "need",
+"n": [
+"A data contract per table, accepted on Data",
+"Datová smlouva pro každou tabulku, přijatá v kroku Data"
+]
+},
+"data-reconcile-and-record": {
+"c": "data",
+"t": "need",
+"n": [
+"Every data problem decided; conversions and cost scope declared",
+"Každý problém v datech je rozhodnut; převody a rozsah nákladů jsou deklarovány"
+]
+},
+"data-document-numbers": {
+"c": "data",
+"t": "need",
+"n": [
+"Numbers from client documents, checked on their page",
+"Čísla z dokumentů klienta, ověřená na dané straně dokumentu"
+]
+},
+"data-client-number-label": {
+"c": "data",
+"t": "need",
+"n": [
+"Client numbers admitted and labelled 'z dat klienta'",
+"Čísla klienta přijatá a označená 'z dat klienta'"
+]
+},
+"data-automatic-data-checks": {
+"c": "data",
+"t": "opt",
+"n": [
+"Automatic checks across files, periods and outliers",
+"Automatické kontroly napříč soubory, kontroly období a odlehlých hodnot"
+]
+},
+"data-map-source-tables": {
+"c": "data",
+"t": "opt",
+"n": [
+"One stored, named table behind each map",
+"Za každou mapou jedna uložená a pojmenovaná tabulka"
+]
+},
+"data-real-data-gates": {
+"c": "data",
+"t": "after",
+"n": [
+"Strict data-protection gates wherever real client data sits",
+"Přísné brány ochrany dat všude, kde jsou uložena data skutečného klienta"
+]
+},
+"data-sources-plan-and-collection": {
+"c": "data",
+"t": "after",
+"n": [
+"Source plan, tailored Data step and field collection",
+"Plán zdrojů, krok Data na míru a sběr v terénu"
+]
+},
+"data-research-run-uses": {
+"c": "data",
+"t": "after",
+"n": [
+"Client data in research runs, tables and estimates",
+"Data klienta ve výzkumných bězích, tabulkách a odhadech"
+]
+},
+"model-site-model-in-study": {
+"c": "model",
+"t": "need",
+"n": [
+"The site model, kept in the study and frozen",
+"Model lokalit uložený ve studii a zmrazený"
+]
+},
+"model-model-step-screen": {
+"c": "model",
+"t": "need",
+"n": [
+"See the model and its inputs on screen",
+"Vidět model a jeho vstupy na obrazovce"
+]
+},
+"model-run-many-futures": {
+"c": "model",
+"t": "need",
+"n": [
+"Run thousands of futures, the same every time",
+"Spustit tisíce budoucností, pokaždé se stejným výsledkem"
+]
+},
+"model-methods-checked-and-labelled": {
+"c": "model",
+"t": "need",
+"n": [
+"Estimates stay internal until their method is approved",
+"Odhady zůstávají interní, dokud není schválena jejich metoda"
+]
+},
+"model-tested-models-answer": {
+"c": "model",
+"t": "need",
+"n": [
+"Aram's models answer the questions they were tested for",
+"Aramovy modely odpovídají na otázky, pro které prošly zkouškou"
+]
+},
+"model-report-extra-measures": {
+"c": "model",
+"t": "opt",
+"n": [
+"Break-even, tornado sensitivity, return rate and incentives",
+"Bod zvratu, tornádový graf citlivosti, výnosové procento a pobídky"
+]
+},
+"model-second-model-type-market-size": {
+"c": "model",
+"t": "opt",
+"n": [
+"A second model type: top-down market size",
+"Druhý typ modelu: velikost trhu shora dolů"
+]
+},
+"model-fuller-method-validation": {
+"c": "model",
+"t": "after",
+"n": [
+"One signed validation report and further reference checks",
+"Jeden podepsaný validační report a další referenční zkoušky"
+]
+},
+"model-other-model-families": {
+"c": "model",
+"t": "after",
+"n": [
+"Cost scenarios, pricing, accounting and operations models",
+"Modely nákladových scénářů, cenotvorby, účetnictví a provozu"
+]
+},
+"model-market-size-rest-and-survey-link": {
+"c": "model",
+"t": "after",
+"n": [
+"Rest of market size and the survey link",
+"Zbytek velikosti trhu a propojení s průzkumem"
+]
+},
+"model-left-out-or-replaced": {
+"c": "model",
+"t": "after",
+"n": [
+"Preview, run history, export and the replaced stopping rule",
+"Náhled, historie běhů, export a nahrazené pravidlo zastavení"
+]
+},
+"osnova-outline-skeleton": {
+"c": "osnova",
+"t": "need",
+"n": [
+"The outline as chapters and short points",
+"Osnova jako kapitoly a krátké body"
+]
+},
+"osnova-source-behind-every-point": {
+"c": "osnova",
+"t": "need",
+"n": [
+"Every point shows what stands behind it",
+"Každý bod ukazuje, co za ním stojí"
+]
+},
+"osnova-findings-and-results-in": {
+"c": "osnova",
+"t": "need",
+"n": [
+"Research findings and model results become candidate points",
+"Ze zjištění rešerše a výsledků modelu se stávají kandidáti na body"
+]
+},
+"osnova-tables-and-model-charts": {
+"c": "osnova",
+"t": "need",
+"n": [
+"Linked tables and the model's three chart types",
+"Propojené tabulky a tři typy grafů modelu"
+]
+},
+"osnova-close-stops": {
+"c": "osnova",
+"t": "need",
+"n": [
+"Close stops; an unsourced point holds the hand-off",
+"Uzavírání zastávek; bod bez zdroje zastaví předávku"
+]
+},
+"osnova-graphs-from-tables": {
+"c": "osnova",
+"t": "opt",
+"n": [
+"Graphs built from outline tables, every mark linked",
+"Grafy z tabulek osnovy, každá značka propojená"
+]
+},
+"osnova-lead-proposes": {
+"c": "osnova",
+"t": "after",
+"n": [
+"AIVyzkumnik proposes points, moves and visuals",
+"AIVyzkumnik navrhuje body, přesuny a vizuály"
+]
+},
+"osnova-more-charts-and-diagrams": {
+"c": "osnova",
+"t": "after",
+"n": [
+"More chart kinds, richer tables and process diagrams",
+"Další druhy grafů, bohatší tabulky a procesní diagramy"
+]
+},
+"osnova-review-aids": {
+"c": "osnova",
+"t": "after",
+"n": [
+"Client review of a stop; missing-source filter",
+"Posouzení zastávky klientem; filtr bodů bez zdroje"
+]
+},
+"osnova-blocks-for-other-studies": {
+"c": "osnova",
+"t": "after",
+"n": [
+"Chapters, diagrams and framework pictures for other studies",
+"Kapitoly, diagramy a obrázky analytických rámců pro jiné studie"
+]
+},
+"predpoklady-inputs-table": {
+"c": "predpoklady",
+"t": "need",
+"n": [
+"One inputs table with sources and guarantors",
+"Jedna tabulka vstupů se zdroji a garanty"
+]
+},
+"predpoklady-client-file-inputs": {
+"c": "predpoklady",
+"t": "need",
+"n": [
+"Inputs computed from the client's files",
+"Vstupy spočítané ze souborů klienta"
+]
+},
+"predpoklady-ranges-and-spreads": {
+"c": "predpoklady",
+"t": "need",
+"n": [
+"Ranges and spreads, with gaps never filled in",
+"Rozsahy a rozdělení, mezery se nikdy nedoplňují"
+]
+},
+"predpoklady-linked-inputs": {
+"c": "predpoklady",
+"t": "need",
+"n": [
+"Declared links between inputs, drawn together",
+"Deklarované vazby mezi vstupy, losované společně"
+]
+},
+"predpoklady-stricter-range-rules": {
+"c": "predpoklady",
+"t": "opt",
+"n": [
+"Stricter range rules: ends, disagreement, justification",
+"Přísnější pravidla pro rozsahy: krajní hodnoty, neshoda, zdůvodnění"
+]
+},
+"predpoklady-lead-proposals": {
+"c": "predpoklady",
+"t": "opt",
+"n": [
+"AIVyzkumnik proposes links and better-grounded ranges",
+"AIVyzkumnik navrhuje vazby a lépe podložené rozsahy"
+]
+},
+"predpoklady-known-answer-tests": {
+"c": "predpoklady",
+"t": "opt",
+"n": [
+"Known-answer tests for the sampling methods",
+"Zkoušky se známou odpovědí pro metody vzorkování"
+]
+},
+"predpoklady-fuller-handover-checks": {
+"c": "predpoklady",
+"t": "opt",
+"n": [
+"Done-or-waiting sign and tracked open questions",
+"Označení „hotovo“ nebo „čeká“ a sledované otevřené otázky"
+]
+},
+"predpoklady-other-study-inputs": {
+"c": "predpoklady",
+"t": "after",
+"n": [
+"Forecasts, legal time limits, cause records, gap-filling rules",
+"Prognózy, zákonné lhůty, záznamy příčin a pravidla pro doplňování mezer"
+]
+},
+"predpoklady-table-review-tools": {
+"c": "predpoklady",
+"t": "after",
+"n": [
+"Version history, comparison, export and run settings preview",
+"Historie verzí, porovnání, export a náhled nastavení běhu"
+]
+},
+"reserse-approved-settings-and-client-rule": {
+"c": "reserse",
+"t": "need",
+"n": [
+"Approved settings and client rule before paid research",
+"Schválená nastavení a pravidlo pro klienta před placenou rešerší"
+]
+},
+"reserse-run-web-research-read-quotes": {
+"c": "reserse",
+"t": "need",
+"n": [
+"Run web research and read quoted findings",
+"Spustit rešerši na webu a číst zjištění s citacemi"
+]
+},
+"reserse-start-research-from-the-decision": {
+"c": "reserse",
+"t": "need",
+"n": [
+"Deep Research on every study, started on the decision's own questions",
+"Deep Research u každé studie, spuštěný k otázkám samotného rozhodnutí"
+]
+},
+"reserse-type-public-values-with-source-and-state": {
+"c": "reserse",
+"t": "need",
+"n": [
+"Type public and legal values with source and state",
+"Zapsat veřejné a právní hodnoty s určeným typem, zdrojem a stavem"
+]
+},
+"reserse-ground-rules-for-data-routes": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Legal ground rules for automatic data routes",
+"Základní právní pravidla pro automatické datové cesty"
+]
+},
+"reserse-built-extras-around-the-engine": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Already built: research agents, official lookups, survey research",
+"Už postaveno: rešeršní agenti, dotazy do úředních zdrojů, rešerše pro průzkumy"
+]
+},
+"reserse-reach-and-read-more-in-a-run": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Reach and read more inside a run",
+"Dosáhnout dál a přečíst víc uvnitř běhu"
+]
+},
+"reserse-collect-record-lists": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Collect complete lists of records from websites",
+"Sbírat z webů úplné seznamy záznamů"
+]
+},
+"reserse-values-fetched-and-extracted-automatically": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Rates, statistics and law fetched and extracted automatically",
+"Automatické stahování a vytahování kurzů, sazeb, statistik a právních předpisů"
+]
+},
+"reserse-company-tender-and-land-registers": {
+"c": "reserse",
+"t": "after",
+"n": [
+"Company, tender and land registers fetched automatically",
+"Automatické stahování z rejstříků firem, veřejných zakázek a katastru nemovitostí"
+]
+},
+"reserse-measure-accuracy-and-prove-live": {
+"c": "reserse",
+"t": "opt",
+"n": [
+"Measure accuracy and prove research live",
+"Změřit přesnost a ověřit rešerši v ostrém provozu"
+]
+},
+"reserse-start-and-follow-from-the-lead": {
+"c": "reserse",
+"t": "after",
+"n": [
+"Start and follow research from AIVyzkumnik's conversation",
+"Spouštět a sledovat rešerši z konverzace s AIVyzkumnikem"
+]
+},
+"reserse-aim-research-at-the-decision": {
+"c": "reserse",
+"t": "need",
+"n": [
+"Research that names the client's market, or explains a result",
+"Rešerše, která jmenuje trh klienta nebo vysvětluje výsledek"
+]
+},
+"reserse-check-citations-contradictions-law": {
+"c": "reserse",
+"t": "after",
+"n": [
+"Check citations, contradictions and legal quotes",
+"Kontrolovat citace, rozpory a právní citace"
+]
+},
+"reserse-later-reach-rules-and-source-table": {
+"c": "reserse",
+"t": "after",
+"n": [
+"Later reach rules, clean-up and source table",
+"Pozdější pravidla dosahu, úklid a tabulka zdrojů"
+]
+},
+"sociomapa-map-rules": {
+"c": "sociomapa",
+"t": "need",
+"n": [
+"Maps declared first, approved, never the recommendation",
+"Mapy předem stanovené, schválené a nikdy v roli doporučení"
+]
+},
+"sociomapa-planted-answer-tests": {
+"c": "sociomapa",
+"t": "need",
+"n": [
+"Planted-answer tests each map must pass",
+"Zkoušky s vloženou odpovědí, kterými musí projít každá mapa"
+]
+},
+"sociomapa-futures-map": {
+"c": "sociomapa",
+"t": "need",
+"n": [
+"Futures map, its stability test and shared-failure table",
+"Mapa budoucností, její zkouška stability a tabulka společných selhání"
+]
+},
+"sociomapa-maps-on-step-and-report": {
+"c": "sociomapa",
+"t": "need",
+"n": [
+"Maps on the Sociomapa step and in the report",
+"Mapy v kroku Sociomapa a v reportu"
+]
+},
+"sociomapa-weights-prepared": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Costs sorted into perspectives; weights approved before scores",
+"Náklady roztříděné do perspektiv; váhy schválené dřív než skóre"
+]
+},
+"sociomapa-weight-settings-map": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Weight-settings map with shares and score bounds",
+"Mapa nastavení vah s podíly a mezemi skóre"
+]
+},
+"sociomapa-expert-map": {
+"c": "sociomapa",
+"t": "opt",
+"n": [
+"Expert map with a scoring form for named experts",
+"Mapa expertů s hodnoticím formulářem pro jmenovitě uvedené experty"
+]
+},
+"sociomapa-unit-and-month-maps": {
+"c": "sociomapa",
+"t": "opt",
+"n": [
+"Unit map and month map with their tests",
+"Mapa jednotek a mapa měsíců s jejich zkouškami"
+]
+},
+"sociomapa-indicator-profile": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Indicator profile map",
+"Mapa profilu ukazatelů"
+]
+},
+"sociomapa-weights-on-every-map": {
+"c": "sociomapa",
+"t": "need",
+"n": [
+"Every map tested with one weight doubled or halved",
+"Každá mapa vyzkoušená se zdvojnásobenou nebo poloviční vahou"
+]
+},
+"sociomapa-competitor-analysis-maps": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Financial-profile map; AIVyzkumnik proposes each map's set-up",
+"Mapa finančních profilů; AIVyzkumnik navrhuje nastavení každé mapy"
+]
+},
+"sociomapa-groups-checked-and-offered": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Map groups checked, then offered to the report outline",
+"Skupiny na mapě ověřené a potom nabídnuté osnově reportu"
+]
+},
+"sociomapa-original-method-route": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"The original published method's own route and views",
+"Vlastní postup a zobrazení původní publikované metody"
+]
+},
+"sociomapa-more-map-kinds": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Competitor and influence maps, arrows and map comparisons",
+"Mapy konkurentů a vlivů, šipky a porovnání map"
+]
+},
+"sociomapa-report-extras-and-outside-research": {
+"c": "sociomapa",
+"t": "after",
+"n": [
+"Appendix maps, zoomed maps and outside research beside maps",
+"Mapy v příloze, výřezové mapy a vnější rešerše vedle map"
+]
+},
+"vysledky-headline-results": {
+"c": "vysledky",
+"t": "need",
+"n": [
+"Headline results as a middle value with its range",
+"Hlavní výsledky jako prostřední hodnota s rozsahem"
+]
+},
+"vysledky-rule-verdict": {
+"c": "vysledky",
+"t": "need",
+"n": [
+"The client's goals and priorities give the verdict, at three rates",
+"Verdikt dávají cíle a priority klienta, při třech sazbách"
+]
+},
+"vysledky-detail-views": {
+"c": "vysledky",
+"t": "opt",
+"n": [
+"Cost breakdown, payback, operating cost and timetable views",
+"Pohledy na rozpad nákladů, návratnost, provozní náklady a harmonogram"
+]
+},
+"vysledky-verdict-flip-points": {
+"c": "vysledky",
+"t": "opt",
+"n": [
+"The points at which the verdict would flip",
+"Body, ve kterých by se verdikt obrátil"
+]
+},
+"vysledky-stress-and-sensitivity": {
+"c": "vysledky",
+"t": "opt",
+"n": [
+"Stress tests, sensitivity chart and break-even points",
+"Zátěžové testy, graf citlivosti a body zvratu"
+]
+},
+"vysledky-information-worth": {
+"c": "vysledky",
+"t": "need",
+"n": [
+"What further information is worth, by the client's goals",
+"Jakou hodnotu má další informace podle cílů klienta"
+]
+},
+"vysledky-logistics-analyses": {
+"c": "vysledky",
+"t": "opt",
+"n": [
+"Logistics analyses computed from the client's data",
+"Logistické analýzy spočítané z dat klienta"
+]
+},
+"vysledky-competitor-analysis": {
+"c": "vysledky",
+"t": "after",
+"n": [
+"Competitor study: ranking, profiles, price gaps and ratios",
+"Studie konkurence: pořadí, profily, cenové rozdíly a poměrové ukazatele"
+]
+},
+"vysledky-deeper-drivers": {
+"c": "vysledky",
+"t": "after",
+"n": [
+"Each input's share of the spread, and winning conditions",
+"Podíl každého vstupu na rozptylu a podmínky vítězství"
+]
+},
+"vysledky-other-study-views": {
+"c": "vysledky",
+"t": "after",
+"n": [
+"Views and follow-up studies for other kinds of work",
+"Pohledy a navazující studie pro jiné druhy práce"
+]
+},
+"lead-workbench-lead-saved-draft": {
+"c": "x-ada",
+"t": "need",
+"n": [
+"The workbench, AIVyzkumnik and the saved draft",
+"Pracovní plocha, AIVyzkumnik a uložený koncept"
+]
+},
+"lead-paid-work-quoted-held": {
+"c": "x-ada",
+"t": "need",
+"n": [
+"Paid work quoted, held and confirmed first",
+"Placená práce: nejdřív cena, rezervace a potvrzení"
+]
+},
+"lead-undo-and-edit-previews": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"Undo, change-by-change accept and edit previews",
+"Vrácení zpět, přijímání po jednotlivých změnách a náhledy úprav"
+]
+},
+"lead-ai-work-starts-only-from-lead": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"One priced, honest way to start AI work",
+"Jediný poctivý způsob, jak spustit práci AI, vždy s cenou"
+]
+},
+"lead-lead-lookups-during-reply": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"AIVyzkumnik looks things up while it replies",
+"AIVyzkumnik si při odpovídání dohledává informace"
+]
+},
+"lead-lead-reads-on-request": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"AIVyzkumnik reads results, status and client knowledge",
+"AIVyzkumnik čte výsledky, stav studie a znalosti klienta"
+]
+},
+"lead-one-approved-plan-and-workers": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"One approved plan and workers that build on it",
+"Jeden schválený plán a AI pomocníci, kteří na něj navazují"
+]
+},
+"lead-cards-show-state-cost-stop": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"Cards that show state, cost and a stop button",
+"Karty, které ukazují stav, cenu a tlačítko pro zastavení"
+]
+},
+"lead-system-prompts-governed": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"System prompts: who edits them, what each run used",
+"Systémové prompty: kdo je upravuje a co který běh použil"
+]
+},
+"lead-tailored-screens-and-module-tests": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"Tailored step screens and a test per module",
+"Obrazovky kroků na míru a zkouška pro každý modul"
+]
+},
+"lead-lead-memory-long-studies": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"AIVyzkumnik's memory for long conversations",
+"AIVyzkumnikova paměť pro dlouhé konverzace"
+]
+},
+"lead-more-autonomy-several-researchers": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"More autonomy, several researchers and a real-figures test",
+"Více samostatnosti, více výzkumníků a zkouška na skutečných číslech"
+]
+},
+"lead-own-lead-page-and-comforts": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"The researcher's own assistant and conversation comforts",
+"Vlastní asistent výzkumníka a pohodlí v konverzaci"
+]
+},
+"lead-survey-and-settings-screens-rework": {
+"c": "x-ada",
+"t": "after",
+"n": [
+"Rework of survey-era, client and settings screens",
+"Přepracování obrazovek z doby průzkumů, obrazovek klienta a Nastavení"
+]
+},
+"platform-study-shell": {
+"c": "x-plat",
+"t": "need",
+"n": [
+"Nine business steps replace the survey stages",
+"Devět obchodních kroků nahrazuje fáze průzkumu"
+]
+},
+"platform-evidence-rules": {
+"c": "x-plat",
+"t": "need",
+"n": [
+"Agreed defaults on record; changes mark results stale",
+"Dohodnuté výchozí hodnoty v záznamu; změny označí výsledky jako zastaralé"
+]
+},
+"platform-acceptance-proof": {
+"c": "x-plat",
+"t": "need",
+"n": [
+"ChemVitro proven: known answers, planted mistakes, recorded journey",
+"Studie ChemVitro ověřena: známé odpovědi, vložené chyby, zaznamenaný průchod"
+]
+},
+"platform-surveys-stay-readable": {
+"c": "x-plat",
+"t": "opt",
+"n": [
+"Existing surveys with AI respondents stay readable",
+"Stávající průzkumy s AI respondenty zůstávají ke čtení"
+]
+},
+"platform-lead-on-model-steps": {
+"c": "x-plat",
+"t": "opt",
+"n": [
+"AIVyzkumnik works on the model steps",
+"AIVyzkumnik pracuje v krocích modelu"
+]
+},
+"platform-paid-public-data-held": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Paid public data held against the study's budget",
+"Placená veřejná data se rezervují v rozpočtu studie"
+]
+},
+"platform-delete-service": {
+"c": "x-plat",
+"t": "opt",
+"n": [
+"One delete path that a backup restore cannot undo",
+"Jedna cesta mazání, kterou obnova ze zálohy nezvrátí"
+]
+},
+"platform-release-path": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"A live run, then one checked production release",
+"Ostrý běh a potom jedno zkontrolované vydání do produkce"
+]
+},
+"platform-lead-on-business-steps": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"AIVyzkumnik's plan, summaries and pointers for business studies",
+"AIVyzkumnikův plán, souhrny a ukazování na položky v obchodních studiích"
+]
+},
+"platform-competitor-analysis": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Competitor analysis as a second study type",
+"Analýza konkurence jako druhý typ studie"
+]
+},
+"platform-spending-reconciled": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Spending checked against the ledger and cloud bill",
+"Výdaje zkontrolované proti vlastní evidenci a účtu za cloud"
+]
+},
+"platform-study-deletion": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Delete a study or one file, restore, purge",
+"Smazání studie nebo jednoho souboru, obnovení a trvalý výmaz"
+]
+},
+"platform-production-hardening": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Production hardened before the first real client",
+"Zabezpečení produkce před prvním skutečným klientem"
+]
+},
+"platform-survey-work-later": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Survey work later: new sources, report extras, archiving",
+"Práce na průzkumech později: nové zdroje, doplňky reportu, archivace"
+]
+},
+"platform-other-types-and-reuse": {
+"c": "x-plat",
+"t": "after",
+"n": [
+"Other study types, learned methods, cross-study reuse",
+"Další typy studií, učící se metody a opakované využití napříč studiemi"
+]
+},
+"workspace-workspace-kept-as-built": {
+"c": "x-work",
+"t": "need",
+"n": [
+"Client files, Settings and the approval ledger, as built",
+"Soubory klienta, Nastavení a kniha schválení tak, jak jsou postavené"
+]
+},
+"workspace-data-class-gates": {
+"c": "x-work",
+"t": "need",
+"n": [
+"Client material reaches AI only over approved routes",
+"Materiál klienta se k AI dostane jen schválenými cestami"
+]
+},
+"workspace-study-input-folder": {
+"c": "x-work",
+"t": "opt",
+"n": [
+"Each study's own folders, filled from Zadání",
+"Vlastní složky každé studie, plněné ze Zadání"
+]
+},
+"workspace-file-lead-files-and-downloads": {
+"c": "x-work",
+"t": "after",
+"n": [
+"AIVyzkumnik's files and report downloads filed too",
+"Zakládají se i soubory pro AIVyzkumnika a stažené reporty"
+]
+},
+"workspace-knowledge-snapshot-and-review-trail": {
+"c": "x-work",
+"t": "after",
+"n": [
+"Frozen knowledge per study and a fuller review trail",
+"Zmrazené znalosti pro každou studii a úplnější historie posuzování"
+]
+},
+"workspace-znalosti-file-drive": {
+"c": "x-work",
+"t": "after",
+"n": [
+"Znalosti redesigned as a file drive",
+"Znalosti v nové podobě jako souborový disk"
+]
+},
+"workspace-client-pages-redesign": {
+"c": "x-work",
+"t": "after",
+"n": [
+"Client pages redesigned around what waits for you",
+"Stránky klienta nově uspořádané podle toho, co na vás čeká"
+]
+},
+"workspace-settings-pages-redesign": {
+"c": "x-work",
+"t": "after",
+"n": [
+"Settings pages redesigned, with waiting counts and figures",
+"Stránky Nastavení v nové podobě, s počty čekajících položek a s čísly"
+]
+},
+"workspace-shared-screen-parts": {
+"c": "x-work",
+"t": "after",
+"n": [
+"One shared set of screen parts and colours",
+"Jedna společná sada prvků obrazovky a barev"
+]
+},
+"workspace-survey-lane-and-excluded-ideas": {
+"c": "x-work",
+"t": "after",
+"n": [
+"Frozen survey lane and ideas every plan excludes",
+"Zmrazená větev průzkumů a nápady, které každý plán vylučuje"
+]
+},
+"zadani-decision-options-frozen-rule": {
+"c": "zadani",
+"t": "need",
+"n": [
+"The decision, its options and the client's goals and priorities, locked first",
+"Rozhodnutí, jeho varianty a předem zamčené cíle a priority klienta"
+]
+},
+"zadani-checks-and-hand-off": {
+"c": "zadani",
+"t": "need",
+"n": [
+"Readiness checks, then the hand-off to later steps",
+"Kontroly připravenosti a po nich předávka dalším krokům"
+]
+},
+"zadani-describe-and-attach": {
+"c": "zadani",
+"t": "opt",
+"n": [
+"Describe the decision once and attach the client's files",
+"Popsat rozhodnutí jednou a přiložit soubory klienta"
+]
+},
+"zadani-lead-drafts-asks-advises": {
+"c": "zadani",
+"t": "opt",
+"n": [
+"AIVyzkumnik drafts the brief, asks and advises",
+"AIVyzkumnik navrhuje zadání, ptá se a radí"
+]
+},
+"zadani-objectives-readers-model-outline": {
+"c": "zadani",
+"t": "opt",
+"n": [
+"Objectives, readers, certainty level and the model outline",
+"Cíle, čtenáři, úroveň jistoty a nástin modelu"
+]
+},
+"zadani-analysis-frameworks": {
+"c": "zadani",
+"t": "opt",
+"n": [
+"Analysis frameworks: catalogue, picker, research subjects and outline chapters",
+"Analytické rámce: katalog, výběr, předměty rešerše a kapitoly osnovy"
+]
+},
+"zadani-study-types-and-ranking-rule": {
+"c": "zadani",
+"t": "after",
+"n": [
+"Study types and a ranking rule for competitor comparisons",
+"Typy studií a pravidlo pořadí pro srovnání konkurentů"
+]
+},
+"zadani-file-data-class": {
+"c": "zadani",
+"t": "after",
+"n": [
+"Each file's data class and where it may go",
+"Třída dat každého souboru a kam ho lze poslat"
+]
+},
+"zadani-competitor-study-setup": {
+"c": "zadani",
+"t": "after",
+"n": [
+"Competitor study set-up: steps by type, level, perspective",
+"Nastavení studie konkurence: kroky podle typu, úroveň, úhel pohledu"
+]
+},
+"zadani-portfolio-frameworks": {
+"c": "zadani",
+"t": "after",
+"n": [
+"Portfolio frameworks switched on in the picker",
+"Portfoliové rámce zapnuté ve výběru"
+]
+},
+"report-draft-from-outline": {
+"c": "zprava",
+"t": "need",
+"n": [
+"Czech draft written from the closed outline",
+"Český koncept napsaný z uzavřené osnovy"
+]
+},
+"report-grade-and-source-on-every-number": {
+"c": "zprava",
+"t": "need",
+"n": [
+"A grade and a source beside every number",
+"Stupeň jistoty a zdroj u každého čísla"
+]
+},
+"report-check-approve-download": {
+"c": "zprava",
+"t": "need",
+"n": [
+"Check, approve and download one exact version",
+"Kontrola, schválení a stažení jedné přesné verze"
+]
+},
+"report-backing-appendices": {
+"c": "zprava",
+"t": "opt",
+"n": [
+"Method appendix, signed method texts, literature, quality annex",
+"Příloha o metodách, podepsané texty metod, literatura, příloha o kvalitě"
+]
+},
+"report-edit-in-aia": {
+"c": "zprava",
+"t": "need",
+"n": [
+"Edit the report inside AIA",
+"Úprava reportu přímo v AIA"
+]
+},
+"report-review-release-client-version": {
+"c": "zprava",
+"t": "opt",
+"n": [
+"Independent review, client version and release state",
+"Nezávislé posouzení, verze pro klienta a stav vydání"
+]
+},
+"report-legal-scope-and-text": {
+"c": "zprava",
+"t": "opt",
+"n": [
+"Agreed legal scope and the 'not legal advice' text",
+"Dohodnutý právní rozsah a text 'nejde o právní radu'"
+]
+},
+"report-competitor-report": {
+"c": "zprava",
+"t": "after",
+"n": [
+"Competitor analysis report and the 'measured' grade",
+"Report analýzy konkurence a stupeň jistoty 'změřeno'"
+]
+},
+"report-lead-suggestions-fuller-editor": {
+"c": "zprava",
+"t": "after",
+"n": [
+"AIVyzkumnik's tracked suggestions and fuller editing screens",
+"AIVyzkumnikovy návrhy jako sledované změny a úplnější obrazovky pro úpravy"
+]
+},
+"report-legal-disclaimer-internal-warning": {
+"c": "zprava",
+"t": "after",
+"n": [
+"Legal points marked in the report; internal-document warning",
+"Právní body vyznačené v reportu; varování před interním dokumentem"
+]
+},
+"report-other-languages-layouts-handovers": {
+"c": "zprava",
+"t": "after",
+"n": [
+"Other languages, layouts, model types and client files",
+"Další jazyky, rozvržení, typy modelů a soubory pro klienta"
+]
+}
+}

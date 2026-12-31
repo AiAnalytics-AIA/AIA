@@ -1,0 +1,232 @@
+# MVP Map: every decision, answer and open question
+
+Generated from the live map, version `1798640277-3688`, and its saved answers, on 30 Dec 2026. A dated copy: the live map wins.
+
+## Open questions (27)
+
+- **Q-GROUND** (owner, step: all): What does starting from the ground up mean for the code? Proposed: a new, clean study inside the repository we have. Sign-in, client files, Deep Research, the AI route, the job queue and the report export are taken over; the survey code stays apart and is archived after the MVP is accepted. A new repository would mean rebuilding all of that first.
+  - a: A new study inside the existing repository ← proposed
+  - b: A new, empty repository
+  - c: Rework the current app in place
+- **Q-CHAT** (owner, step: all): Is the assistant chat on every step part of the MVP? The screens of 28 Dec work with AI through one chat on every step. The MVP line has most of it as optional or later. Proposed: the core chat goes in (it reads the step, answers, and proposes a change you accept or undo), about 8 to 14 build days; the extras follow after the MVP.
+  - a: The core chat in the MVP, the extras after ← proposed
+  - b: All of it after the MVP
+- **Q-AR1** (aram, step: sociomapa): When do two points on the map stand close together? Agreed on 14 Dec: Aram's rule replaces the old one. Some texts still state the old rule: decision SM1, the Sociomapa step description and the presentation.
+  - a: Rewrite the remaining texts to Aram's rule ← proposed
+  - b: Keep both rules, each map names its own
+- **Q-AR2** (aram, step: sociomapa): What does the height of a point mean? The texts use several meanings of height, so two maps of one study can show different peaks.
+  - a: One rule for maps of options: height = the number that decides the study, with its unit; where lower is better, the height is reversed. Maps of indicators keep importance (SM10) ← proposed
+  - b: Old way: each map has its own height
+- **Q-AR3** (aram, step: zadani): What picks the winner: several client goals, or one measured result? Decision D-GOALS (28 Dec) uses goals locked before the first result. Aram's comparison uses one measure.
+  - a: Goals locked first; one measure is allowed as the simple case ← proposed
+  - b: Always several goals
+  - c: Always one measure
+- **Q-AR4** (aram, step: zadani): Who sets the weights? Decision SM7 still says “Weights are set by us”. The goals method takes them from the client.
+  - a: Split: the client weights the goals, we weight the indicators under each goal; both are locked before results ← proposed
+  - b: The client weights everything
+  - c: We weight everything
+- **Q-AR5** (aram, step: vysledky): When are two options tied, and what may the report say then? Belongs to Q-TIE. The 2 points in the presentation are marked there as an example only.
+  - a: The futures decide (90 % and two thirds), the gap is printed beside them; tied options get no recommendation, only what would settle it ← proposed
+  - b: The 2-point limit
+  - c: Both must hold: at least 2 points and 90 % of futures
+- **Q-AR6** (aram, step: vysledky): What may a model show before it has passed its test? Decision D-NOMODEL allows a rank or a direction. Aram's draft models show full numbers, for internal use only.
+  - a: Inside: full numbers marked as draft. Client: only tested models ← proposed
+  - b: Rank or direction only, also inside
+- **Q-AR7** (aram, step: zprava): How do we word a share of simulated futures? The number is the same. Only the sentence around it differs, but the client may read it as a real chance.
+  - a: Always “best in X of 100 simulated futures”, with the fixed note ← proposed
+  - b: “Wins in X % of futures”, as the page has it now
+- **Q-AR8** (aram, step: vysledky): Does every result show how often the method was right in the past? Aram's result page has a fixed place for this record. The old results page has none for the study model.
+  - a: Always: the past record, or the words “no record” ← proposed
+  - b: Only where a registered model answered
+  - c: No record on the page
+- **Q-AR9** (aram, step: data): What happens to a number nobody has confirmed yet? It concerns numbers found on the web or typed by hand whose source text does not contain them word for word.
+  - a: Split: the simulated futures use confirmed numbers only; the map may show unconfirmed ones, marked ← proposed
+  - b: Old rule everywhere: no quote, no entry
+  - c: Aram's rule everywhere: marked, with a wider range
+- **Q-AR10** (aram, step: predpoklady): Where does the range of an uncertain input come from? Every simulated future draws each input from a range. The two methods get that range differently. Aram's rules are built and reviewed, not yet part of the app.
+  - a: Rules for every input; a named person for the 3 to 5 inputs that move the result most ← proposed
+  - b: A named person for every input
+  - c: Rules only
+- **Q-AR11** (aram, step: data): May a study use numbers from 2026? Aram's models keep 2026 aside to test themselves on it. A client study wants today's prices. The comparison model is not yet part of the app.
+  - a: Split: public 2026 prices may enter a client study; the outcomes kept for the test stay locked ← proposed
+  - b: Everything up to today may enter
+  - c: Nothing from 2026 until the tests are done
+- **Q-AR12** (aram, step: model): How do we compute an investment that pays back over years? Here the gap is on Aram's side: the quick comparison model has no time in it. Decision W17 already plans a cash-flow model. The comparison model is not yet part of the app.
+  - a: By question: cash-flow model for investments, one formula for simple comparisons; same futures and same tie rule in both ← proposed
+  - b: Cash-flow model for everything
+- **Q-ARAMTIME** (aram, step: all): How much time does Aram have, and is the split right? Proposed: Aram owns the maps, the prediction models, their database and the independent check of the cost model, about 87 to 137 build days. To finish by 3 March that is 2 to 3 build sessions a day from 4 January. If there is less time, the new-model pipeline (12 to 18 days) moves after the MVP first.
+  - a: The split and the time fit ← proposed
+  - b: The split fits, the time is less
+  - c: Split it differently
+- **Q-RATERS** (aram, step: sociomapa): Vlivy needs 5 raters, the expert map 12 experts: is that intended? Decided on 24 Nov: Vlivy needs at least 5 raters (SM17), the expert map at least 12 experts (SM13). Both are people scoring on a declared scale, so the difference may be an oversight. A small point for Aram and the methodologist.
+- **Q-RESOUT** (owner, step: osnova): What does a model result hand to the outline? A proposal Proposed (written into research-findings-stage FND16): per option, the rule's verdict with each condition's pass, fail or unknown, the middle result with the range that holds 90 % of the futures, the chance of beating the reference option, and which comparisons stay unsettled. A chart or table from Výsledky becomes a point linked to the same run. When the run goes stale, its points are marked stale and their stop reopens; a new run's result is offered as a replacement, never swapped in.
+  - a: As proposed ← proposed
+  - b: Change it: I write below how
+- **Q-CLIENTNUM** (aram, step: data): The rule that admits the client's numbers AIA refuses every number from the client's data until the methodologist writes the first version of the admission rule in Metodika. The work has no build slot in the scope record's weekly plan.
+- **Q-TIE** (owner, step: zadani): How is a tie between options treated? A proposal Proposed (written into decision-brief DB3b): two options are tied when the futures leave their comparison unsettled, or their difference is smaller than the resolution the rule declares. A tie gives no recommendation between the tied options: the verdict reads undecided between A and B, every other option is still judged, and the enquiries that would settle it are listed. One tie-break, such as the lower initial capital, may be declared before the rule is frozen, never after a result is seen.
+  - a: As proposed ← proposed
+  - b: Change it: I write below how
+- **Q-QAANNEX** (owner, step: zprava): What goes into the report's quality annex? A proposal Proposed (written into research-findings-stage FND18): nine parts, each generated from stored records, never typed: the state of the inputs, each method and its approval, the known-answer tests, how many futures each decisive comparison took, reproducibility, the map tests, the warnings raised before approval and how each was settled, the review's findings, and what would change the verdict.
+  - a: As proposed ← proposed
+  - b: Change it: I write below how
+- **Q-DATALIC** (aram, step: model): Are the public data licences behind the models cleared for a client product? Client reports start with the production release that follows the MVP (Q-END). Aram's models learn from public and register data: EU statistics, the World Bank, ILO, US BLS and company and insolvency registers. His system map of 7 Dec says no licence is confirmed for a real run yet, and the ILO and BLS terms are not read. A model whose sources are not cleared for commercial use cannot answer in a client report. Proposed: before the release, every source behind a model the MVP uses has its licence confirmed and recorded, and a model with an unconfirmed source stays internal.
+- **Q-MAPMODELS** (aram, step: sociomapa): Where do the 2D-map models live? Since 7 Dec research brings the client context into the models that place options on the 2D map. Aram's system map of 7 Dec does not show these models: it covers the question layer and the prediction models only, and his branch of 24 Nov holds the map statistics, not these models. Proposed: Aram says where they are, what they take as input and when they come into the repo, so they can be drawn on the Sociomapa step.
+- **Q-QFORM** (coord, step: zadani): Two question forms: which one wins? Aram's Questions tab turns a typed question into a checked record; AIA's Zadání writes down the decision, its options and its rule. Proposed: one form, AIA's Zadání. It also writes Aram's question record, and his matcher and his optional AI draft run inside it, the AI draft through AIA's controlled route for AI calls. A person still confirms every field.
+- **Q-DATAMOVE** (coord, step: data): How do about 166 GB of Aram's data get into AIA's cloud? Today the source databases, raw downloads, the master database and the 2026 hold-out sit on Aram's computer. Proposed: they move to AIA's cloud in the EU. Raw files and source databases go to locked file storage with their fingerprints checked; the master database is rebuilt there by its own builder; the 2026 hold-out sits in a separate store that only the test step can open, with every read recorded. Public sources are downloaded again in the cloud where the licence allows, so their origin stays on record. First only what the registered models use (about 100 GB); the rest when a model needs it. Coding sessions never see the data, as in Aram's rule.
+- **Q-GRADEMAP** (coord, step: vysledky): How do Aram's answer labels fit AIA's six grades? Aram's answers say tested, estimate untested, or no data. AIA gives every number one of six grades. Proposed, with no seventh grade: a tested answer is Estimated, marked tested, with the model and its test named; an untested estimate is Estimated, marked untested, direction or rank only and internal; no data gives no number and starts research and a new-model request; a firm fact from the master database is Public source, with its source and the date it became public. Aram's AI draft of a question never produces a number.
+- **Q-SYS13** (coord, step: sociomapa): One plan id, SYS13, names two different pieces of work The scope record of 9 Nov uses SYS13 for the weight-settings map, which is not yet in a plan file. Aram's branch of 24 Nov uses SYS13 for the height of indicators, already built there. Proposed: Aram's work keeps the id, and the weight-settings work gets a new one when the plan file is updated.
+- **Q-BUILDSLOT** (coord, step: all): Needed work with no place in the waves: done on 7 Dec Every needed card now has its work in a plan file and in a wave (version of 7 Dec on the Build order tab): the scope record's work items, the readiness checks, typed public values and research on every study (estimated at 14 to 22 days). The plan changes wait for your word to be committed as one draft pull request.
+  - close: Close it: every needed card has its place ← proposed
+
+## Answered questions (29)
+
+- **Q-SPINE**: Is the MVP line in the right place?
+  - Answer: **a** The line stands (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-PROFILE**: Which map inputs enter the MVP, the indicator profile among them?
+  - Answer: **bud + exp + jedn + cas + prof** Profil ukazatelů; Experti; Jednotky; Čas; Budoucnosti (Chosen by Nigel on a thread card, 7 Dec 2026: keep the map inputs as the MVP line places them)
+- **Q-PLANWORDS**: The plan files still use the 2 Nov wording for the maps
+  - Answer: **a** Bring the plan files to the 13 Nov methodology before SYS2 starts (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-HEDGE**: Does the fixed-price Czech 3PL back up the Polish 3PL?
+  - Answer: **b** Leave it out of the MVP
+- **Q-TAXADV**: Is flagging tax rules regulated tax advice in Czech law?
+  - Answer: **a** Ask counsel before LGL0
+- **Q-TEMPL**: Which decision types get a model template after cost scenarios?
+  - Answer: **price + entry + capex + mob + hire + fin** Pricing; Market entry; Capex; Make-or-buy; Hiring; Financing
+- **Q-SBIRKA**: Financial statements: review PDFs by hand, or buy structured data?
+  - Answer: **d** Let the Deep Research tool decide, company by company (deep research tool tohle musi rozhodnout)
+- **Q-SHARE**: How does the client see a shared stop?
+  - Answer: **export** An export (export)
+- **Q-XLSX**: Does the client also get the processed data and the map coordinates?
+  - Answer: **a** The report only, as this page has it
+- **Q-FETCH**: Public data connectors: in the MVP or after it?
+  - Answer: **a** In the MVP, as the build order and the MVP line have it
+- **Q-MLFIRST**: Which machine-learning use comes first after the MVP?
+  - Answer: **a** Choose when the first real client study is known (Q-FIRST)
+- **Q-FIRST**: What is the first real client study?
+  - Answer: **a** Leave it unrecorded until the study starts
+- **Q-END**: Where does the MVP end: at acceptance, or at a production release?
+  - Answer: **a** At acceptance on the development site, as the scope record of 9 Nov has it (Nigel, 16 Dec 2026: the MVP is waves 1 to 5 and ends when ChemVitro runs end to end on the development site. Replaces b (7 Dec).)
+- **Q-ACCEPT**: How is the MVP accepted?
+  - Answer: **b** A known-answer calculation, then the ChemVitro study (16 Dec 2026: was c (7 Dec). With the MVP at waves 1 to 5, the MVP is accepted on the known-answer calculation, then ChemVitro; the competitor case (wave 7) comes after.)
+- **Q-CASE2**: The competitor case adds 41 to 63 build days: keep it in the MVP?
+  - Answer: **b** It becomes the first study type after the MVP (Follows from Nigel's 16 Dec decision that the MVP is waves 1 to 5: the competitor case (wave 7) comes after the MVP.)
+- **Q-RSTART**: How does a business study start its research?
+  - Answer: **close** Close it: the decision of 6 Dec and the research plan answer it (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-WMAP**: The weight-settings map: a map of its own, or a test on every map?
+  - Answer: **b** A test on every map, as decision SM8 of 12 Nov says (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-GUAR**: Who stands behind an input: a team member, or a person at the client?
+  - Answer: **a** A team member, as the plan has it (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-FINTAB**: Nothing planned shows the finance table on Výsledky
+  - Answer: **a** Plan it: show the finance table on Výsledky (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-BLOCK**: Does a statement the outline does not hold block approval, or only warn?
+  - Answer: **b** It only warns (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-COSTSCOPE**: The cost-scope check has no build slot
+  - Answer: **a** Plan and estimate it with the data contract work (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-MODELSCREEN**: Who builds the inputs table and the Model step screen?
+  - Answer: **a** Plan and estimate the missing screen work (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-CHAPLIB**: The library of chapter types behind the ready-made outline
+  - Answer: **a** Plan and estimate the library (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-CLIENTNAME**: Does the rule that keeps a confidential client's name out of research queries move into the MVP?
+  - Answer: **a** Yes: into the MVP, as a needed card (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-MLLOOP**: The research loop can fit a new model: is that the machine learning the MVP leaves out?
+  - Answer: **a** As proposed: registered models in the MVP, a new model only on my click (Chosen by Nigel on a thread card, 7 Dec 2026)
+- **Q-MASTERSW**: How does Aram's system come into AIA?
+  - Answer: **a** Rebuilt inside the one AIA software, on AIA's cloud (Given by Nigel on 9 Dec 2026 in the project chat: everything Aram designs is integrated into the AIA app and recreated in one software, the way AIA is planned, on the same infrastructure (AWS).)
+- **Q-MAPMETHOD**: Does AIA take Aram's "close together" rule for the map?
+  - Answer: **b** Aram's rule replaces AIA's method, and the map engine is checked again (Chosen by Nigel on a thread card, 14 Dec 2026)
+- **Q-ASCOPE**: How much of Aram's system goes into the MVP?
+  - Answer: **a** As proposed: the core in the MVP, the rest after (Chosen by Nigel on a thread card, 9 Dec 2026)
+- **Q-MODELCLIENT**: May a tested model answer go into a client report?
+  - Answer: **a** As proposed: only a tested answer with confirmed licences, inside its tested scope (Chosen by Nigel on a thread card, 9 Dec 2026)
+
+## Saved answers whose question is no longer on the map
+
+- dec:A14: {"stance": "keep"}
+- dec:W10: {"stance": "keep"}
+- dec:W11: {"stance": "keep"}
+- dec:W12: {"stance": "keep"}
+- dec:W13: {"stance": "keep"}
+- dec:W19: {"stance": "keep"}
+- dec:W9: {"stance": "keep"}
+- does:reserse:0: {"stance": "keep"}
+- mode:per: {"stance": "change"}
+- q:Q-ACC: {"stance": "keep"}
+- q:Q-COMP: {"stance": "cut"}
+- q:Q-DATASET: {"stance": "cut"}
+- q:Q-KONK: {"stance": "keep"}
+- q:Q-ONEWAY: {"stance": "keep"}
+- q:Q-VLIVY: {"stance": "keep"}
+
+## Decisions (71)
+
+- **D1** (all, owner): AIA researches business decisions Source: "we are pivoting"
+- **D2** (all, owner): The AI-respondent survey lane is frozen, then archived after MVP acceptance Source: "Freeze it now" · "Archive to a branch" · "MVP accepted"
+- **D4** (all, owner): Data contracts first, then the model platform Source: "Keep it Proposed" (ADR 0044)
+- **A1** (all, owner): Everything stays in the MVP; no single journey is its spine (2 Nov; the scope record of 9 Nov says this was replaced on 8 Nov, see Q-SPINE) Source: "Keep all in MVP"
+- **A2** (all, owner): One study for a business decision, nine steps Source: "One merged study"
+- **ML-AFTER** (all, owner): Machine learning follows the MVP. The MVP's six methods are fixed statistics; methods that learn from data come after it Source: "after the mvp we also want to use ML" (11 Nov)
+- **D-NOMODEL** (vysledky, owner): When no registered model covers a question, both happen: research looks for the answer, and a request for a new model is drafted, which runs only on your click. Until its one test on data it has never seen, a new model answers only as an untested estimate, a rank or a direction Source: "yeah incorporate this into the aia mvp map" (7 Dec, on the comparison with Aram's system map)
+- **NAME-REPORT** (zprava, owner): The deliverable is called Report and its outline Osnova reportu (before: Zpráva and Osnova zprávy). Report was chosen because “studie” already means the whole job on this page Source: "lets change zprava to Report or Studie" (12 Nov)
+- **A15** (osnova, owner): The stage is the report outline (named Osnova zprávy on 2 Nov, Osnova reportu since 12 Nov) Source: "i just called it an xray, lets change the name for that"
+- **W1** (zadani, walk): A plan of its own builds the business Zadání (decision-brief) Source: "New plan"
+- **W2** (zadani, walk): Triage asks every question that matters, by importance; first three open Source: "All that matter, top 3 first"
+- **W3** (zadani, walk): No crown amount in triage; value of information only on Výsledky Source: "Yes, remove it"
+- **W4** (zadani, walk): "Potřebuje výpočet?" in the decision core switches the model steps Source: "In the core (Z3)"
+- **A3** (zadani, owner): A framework point may be the researcher's labelled judgement Source: "Allow, labelled"
+- **W6** (data, walk): Data contract and quality report accepted on the Data step Source: "On Data"
+- **W7** (data, walk): Numbers from client PDFs: proposed with their page, checked literally, accepted Source: "Quoted, checked, accepted"
+- **W8** (data, walk): Estimates from client rows are Metodika methods, internal until registered Source: "Registered method"
+- **A4** (data, owner): Data-class gates are enforced wherever a real client's data is held; on develop they only advise Source: "Enforce for real data"
+- **W9** (reserse, walk): Source tiers named Úřední / Oborový / Ostatní Source: "Úřední / Oborový / Ostatní"
+- **W10** (reserse, walk): A rating beside a cited quote is the researcher's labelled judgement Source: "Researcher, labelled"
+- **W11** (reserse, walk): A run shows accuracy and unsupported claims; recall is measured on the test set Source: "Accuracy per run, recall from tests"
+- **W12** (reserse, walk): A paid Deep Research run starts only from AIVyzkumnik's priced card Source: "Open the Lead's card"
+- **D-RESLOOP** (reserse, owner): Deep Research runs on every study and feeds the models and the study Source: 6 Dec: research runs on every study, on the client's market, competitors, pain points and profit levers, and again when an answer is not certain enough or no model fits; a person starts each run and checks the findings; checked findings give the models the client's context (only data dated before the test period) and give the study sourced content. Both are in the MVP.
+- **D-START** (all, owner): The MVP is approved: built from the ground up, reusing what works, side by side with Aram Source: 30 Dec: the MVP is approved and the build is being planned. What is already built is reused, the study starts from the ground up, and Nigel and Aram work side by side. How this is done is on Build plan, With Aram, as a proposal.
+- **D-GOALS** (zadani, owner): The client's goals and priorities pick the winner Source: 28 Dec: a study chooses by the client's goals, a few real limits and priorities from pairwise comparison, locked before the first result. This replaces the decision rule with fixed cut-offs. Older pages and plan files that still say decision rule are to be read this way until they are reworded. The goals, priorities and the map by goals have a rough estimate of 30 Dec and no plan file yet.
+- **D-EDITOR** (zprava, owner): The report editor is a must for the MVP Source: 28 Dec: the report is written and edited inside the study, so the editor moves from optional to needed. Its remaining work is in wave 5 (30 Dec).
+- **D-MODELSTEP** (model, owner): Aram's models belong in the Model step Source: 28 Dec: the registered models answer in the Model step, each with its test state. The study's own model stays beside them for questions no tested model covers.
+- **D-ONESW** (all, owner): Aram's system is rebuilt inside the one AIA software Source: 9 Dec: everything Aram is designing is integrated into the AIA app, not kept as a separate system on his computer. It is recreated in one software, the way AIA is planned, on the same infrastructure (AWS).
+- **A10** (vysledky, owner): Market size is top-down (MKT2, MKT4, MKT5) Source: "Top-down is enough"
+- **A11** (all, owner): The panel and population are retired with the survey lane Source: "Retire it too"
+- **A14** (reserse, owner): The freeze on Deep Research's engine is lifted only for v2's capabilities Source: "Lift for v2 only"
+- **W13** (predpoklady, walk): AIVyzkumnik proposes inputs that move together; the researcher accepts each Source: "AIVyzkumnik proposes, researcher accepts"
+- **W14** (predpoklady, walk): Each input's distribution follows its source Source: "By source"
+- **W15** (predpoklady, walk): A guarantor is a person; a contractual value is fixed Source: "A person, fixed if contractual"
+- **W16** (predpoklady, walk): The discount rate is a fixed study parameter, verdict shown at other rates Source: "Předpoklady, fixed, tested"
+- **W17** (model, walk): One composable cash-flow model; cost scenarios its first template Source: "Composable cash-flow model"
+- **W18** (model, walk): NPV before and after tax; the rule reads one Source: "Both views"
+- **W19** (reserse, walk): Legal context: Czech + EU tax, contract and employment law as cited parameters and constraints; never legal advice Source: "Cited rules and constraints" · "Tax, Contract law, Employment law" · "The researcher" · "Czech + EU"
+- **A5** (vysledky, owner): Grades: the code's grades kept, CALCULATED and ESTIMATED added, one table Source: "Add to the code's"
+- **W20** (vysledky, walk): The headline is the median with its 90 % interval Source: "Median + interval leads"
+- **W21** (vysledky, walk): A result's grade follows its method, not its inputs Source: "By method"
+- **W22** (vysledky, walk): Verdicts like "realistické" are the researcher's labelled judgement Source: "Researcher's judgement"
+- **A6** (sociomapa, owner): The MVP's maps show clusters of options Source: "Show option clusters"
+- **R2-Q15** (sociomapa, owner): Respondent maps omitted; the other maps stay in the MVP Source: "we are omitting the respondent maps, we need the rest of the maps in the mvp"
+- **R2-Q16** (sociomapa, owner): The maps are released in the MVP once their planted-answer fixtures pass and the register entry is approved Source: R2-Q16 (b), "answered"
+- **SM1** (sociomapa, socio): Close means the same pattern, even at a different level (answers Q-CLOSE) Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM2** (sociomapa, socio): Height means how well a point serves the question; on maps of indicators, how much the indicator matters (answers Q-HEIGHT; how that is measured: SM10) Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM3** (sociomapa, socio): Two more map inputs: Konkurence, the coverage maps AIA made for competitors, and Vlivy, rated influences between factors; on these a relation can be one-sided Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM4** (sociomapa, socio): Indicators are scaled by the spread of a real-world comparison population; relative means within these options (min–max), absolute against the real world, for both position and height (answers Q-NORM) Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM5** (sociomapa, socio): The absolute scale comes from real-world data if found, else from a range the user declares, else from min–max, flagged openly Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM6** (sociomapa, socio): Weights set the height, and in softened form the position (answers Q-WACT) Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM7** (sociomapa, socio): Weights are set by us; machine learning adapts them later Source: Sociomapa tab, “Where we are” (13 Nov)
+- **SM8** (sociomapa, socio): Weights belong to every map: each map shows what changes when one weight doubles or halves, and weight settings are no longer a map of their own (answers Q-FAN) Source: Methods & ML tab, “Already decided” (12 Nov)
+- **SM10** (sociomapa, socio): On maps of indicators, height is how much a tested model's forecast gets worse when the indicator is scrambled, with an interval; with no tested model, a weight a named person states, labelled an estimate (answers Q-IMPORT) Source: Aram with the methodologist, 24 Nov
+- **SM11** (sociomapa, socio): Futures are checked against the real past of the same figure, else a declared range, else their own spread, flagged; a warning when they are much narrower or wider than the past (answers Q-FUTSCALE) Source: Aram with the methodologist, 24 Nov
+- **SM12** (sociomapa, socio): Months: a trend declared first, a test against made-up series with the same rhythm, a correction for testing many pairs, at least 36 months (below that a description only), the false-link rate printed on every month map; all pairs share one baseline, so a strong link still passes among many series (answers Q-TIMETEST and Aram's questions 1–5) Source: Aram with the methodologist, 24 Nov
+- **SM13** (sociomapa, socio): Each map input's minimum rows come from its planted-answer test and are printed on the map; below it a table, refused by name; starting values 36 months and 12 experts (answers Q-MINROWS) Source: Aram with the methodologist, 24 Nov
+- **SM14** (sociomapa, socio): Lines only for tested relations; one steadiness number on every map; an uncertainty circle per point as a switch, off by default (answers Q-LINES) Source: Aram with the methodologist, 24 Nov
+- **SM15** (sociomapa, socio): One-sided relations: the layout uses the mean of both directions; an arrow only where the one-way difference holds when the rows are redrawn (answers Q-ONEWAY) Source: Aram with the methodologist, 24 Nov
+- **SM16** (sociomapa, socio): Konkurence: the weights count inside the coverage, on rows scaled to the real world (answers Q-KONK) Source: Aram with the methodologist, 24 Nov
+- **SM17** (sociomapa, socio): Vlivy: at least 5 raters, the median per cell, their agreement printed, disputed cells without lines; height is the total influence on the outcome, labelled an estimate (answers Q-VLIVY) Source: Aram with the methodologist, 24 Nov
+- **SM18** (sociomapa, socio): Each map input gets its own register entry after its planted-answer test; until then it reads “metoda čeká na schválení metodikem” (answers Q-METH) Source: Aram with the methodologist, 24 Nov
+- **SM9** (sociomapa, socio): An average option is placed by the layout like any other; there is no hollow marker Source: Sociomapa tab, “Where we are” (13 Nov)
+- **R2-REC** (sociomapa, owner): The map supports the recommendation; the client's goals and priorities make it Source: "thats litterally what we are paid to do"
+- **A12** (sociomapa, owner): Called Sociomapa systémů, never SOMECS; A. Bahbouh checks name and licence Source: "Sociomapa systémů; Aram checks"
+- **W23** (sociomapa, walk): The old -5 strategy map is superseded and off the path Source: "Mark superseded, off the path"
+- **A13** (osnova, owner): All six diagram stacks are in the MVP Source: "All six in MVP"
+- **W25** (osnova, walk): An unverified point holds the hand-off until resolved Source: "Block until resolved"
+- **W26** (osnova, walk): Optional shared review of a closed stop with the client's decision-makers Source: "Optional shared review"
+- **W27** (zprava, walk): Unregistered estimates reach the client labelled, with an approval warning Source: "Include, labelled, warn"
+- **W28** (zprava, walk): Reports are Czech in the MVP; English after Source: "Czech, English later"

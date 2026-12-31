@@ -1,0 +1,10 @@
+import {createRequire} from 'module'; const require=createRequire(import.meta.url); const {chromium}=require('playwright'); import http from 'http'; import fs from 'fs'; import path from 'path';
+const root='/tmp/aia/site', types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'}; const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/,'/index.html')); fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0);
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1440,height:860},deviceScaleFactor:2}); p.on('pageerror',e=>console.log('ERR',e.message)); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction(()=>document.body.classList.contains('alive')); await p.waitForTimeout(1800);
+const r=await p.evaluate(async()=>{
+  const S=AIA.S, wait=ms=>new Promise(r=>setTimeout(r,ms)), med=a=>+[...a].sort((x,y)=>x-y)[a.length>>1].toFixed(1), top=a=>+[...a].sort((x,y)=>x-y)[Math.floor(a.length*.95)].toFixed(1);
+  const kernel=[], total=[]; for(let i=0;i<14;i++){const x=1300+i*35; const t=performance.now(); AIA.setTrial('P0',x); const key=AIA.keyOf(AIA.vector()); while(S.live.key!==key){ await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0);}); if(performance.now()-t>3000)break;} total.push(performance.now()-t); kernel.push(S.ms); await wait(120);}
+  const draw=async name=>{const st=AIA.stage, T=[]; for(let i=0;i<60;i++){for(const k of st.items.values()) k.v+=Math.sin(i+k.id)*.8; const t=performance.now(); st.draw(); T.push(performance.now()-t); await new Promise(r=>requestAnimationFrame(r));} return {name,median:med(T),p95:top(T)}};
+  AIA.setTrial('P0',1300); await wait(900); const flood=await draw('flood'); AIA.clearTrial(); await wait(900); const dry=await draw('dry');
+  return {kernel:med(kernel),kernelTop:top(kernel),fromMoveToResult:med(total),flood,dry};
+}); console.log(JSON.stringify(r)); await b.close(); srv.close();

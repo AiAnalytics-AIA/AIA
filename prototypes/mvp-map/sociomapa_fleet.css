@@ -1,0 +1,24 @@
+/* ---- Sociomapa: fleet example drawn by AIA SW (flt*) ---- */
+.flt-read{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.flt-read{grid-template-columns:minmax(0,1fr)}}
+.flt-fig{position:relative;margin:0;max-width:620px}
+.flt-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+.flt-fig figcaption{font-size:15px;color:var(--faint);margin-top:6px}
+.flt-mark{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--raised);font:600 15px/28px var(--sans);text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.flt-steps{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px}
+.flt-steps li::marker{font-weight:600}
+.flt-steps p{margin:4px 0 0;color:var(--muted)}
+.flt-try{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:20px;align-items:start}
+@media (max-width:900px){.flt-try{grid-template-columns:minmax(0,1fr)}}
+.flt-views{margin-bottom:10px}
+.flt-dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer;padding:0}
+.flt-dot:hover,.flt-dot:focus-visible{border-color:var(--ink)}
+.flt-dot.on{border:3px solid #d7263d}
+.flt-info h3{margin:0 0 6px}
+.flt-score{display:flex;align-items:baseline;gap:10px;margin:4px 0}.flt-score b{font:600 30px var(--serif)}
+.flt-bars{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.flt-bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 32px;gap:8px;align-items:center;font-size:15px}
+.flt-bar i{font-style:normal;color:var(--faint);font-size:13px}
+.flt-track{height:10px;background:var(--sunken);border-radius:5px;overflow:hidden}.flt-track i{display:block;height:100%;background:var(--signal)}
+.flt-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.flt-table td{text-align:right;font-variant-numeric:tabular-nums}.flt-sum th,.flt-sum td{border-top:2px solid var(--ink)}

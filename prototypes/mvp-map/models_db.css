@@ -1,0 +1,81 @@
+/* ---- Models and Database pages (mdb*) ---- */
+.mdbbar{margin:4px 0 12px}
+.mdbcrumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
+.mdbcrumb .lnk{border:0;background:none;color:var(--signal);cursor:pointer;padding:4px 2px;font:inherit;text-decoration:underline}
+.mdbgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:20px;align-items:start}
+@media (max-width:1180px){.mdbgrid{grid-template-columns:minmax(0,1fr)}}
+.mdbwrap{overflow-x:auto;background:var(--sunken);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:14px}
+.mdbwrap svg{display:block}
+.mdbn{cursor:pointer}.mdbn:focus{outline:none}.mdbn:focus-visible rect:nth-of-type(2){stroke:var(--signal);stroke-width:3}
+.mdbn:hover rect:nth-of-type(2){stroke:var(--ink)}
+.mdbfo{font:600 13px/1.2 var(--sans);color:var(--ink)}
+#mdb-panel{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+@media (max-width:1180px){#mdb-panel{position:static;max-height:none}}
+.mdbp{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.mdbp.prop{border:2px dashed var(--you);background:var(--you-wash)}
+.mdbp h3{margin:8px 0 2px}.mdbp p{margin:8px 0}.mdbp h4,.mdbfiles h4{margin:14px 0 6px;font-size:15px}
+.mdbp .btn{margin-top:8px}
+.mdbchips{display:flex;flex-wrap:wrap;gap:6px}.mdbchips .chip{cursor:pointer}
+.mdbst{display:inline-block;font:500 11px/16px var(--mono);letter-spacing:.03em;padding:0 6px;border-radius:2px;border:1px solid var(--strong);color:var(--muted);white-space:nowrap;vertical-align:middle}
+.mdbst.k-s{background:var(--ink);color:var(--raised);border-color:var(--ink)}
+.mdbst.k-o{border-color:var(--ink);color:var(--ink)}
+.mdbst.k-d{border-style:dashed;color:var(--faint)}
+.mdblegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 20px}
+.mdbfiles{margin-top:10px}
+details.mdbfile{border:1px solid var(--border);border-radius:8px;background:var(--sunken);margin:4px 0}
+details.mdbfile>summary{cursor:pointer;padding:6px 10px;font-size:15px}
+details.mdbfile .mono{font:500 14px var(--mono);color:var(--ink)}
+.mdbfbody{padding:2px 12px 10px;font-size:15px}.mdbfbody p{margin:6px 0}
+.mdbfile.plain{font:14px var(--mono);color:var(--faint)}
+.mdbh{margin:24px 0 8px}
+.mdbout details.mdbo,.mdbfam details.mdbo{border-left:3px solid var(--border);margin:6px 0;padding-left:10px}
+.mdbo>summary{cursor:pointer;padding:6px 0}
+.mdbo.leaf{border-left:3px solid var(--border);margin:6px 0;padding:6px 0 6px 10px}
+.mdbo.prop{border-left:3px dashed var(--you)}
+.mdbob{padding:0 0 4px 6px}.mdbob>p{margin:6px 0;max-width:80ch}
+.mdbsteps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.mdbstep{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:16px;scroll-margin-top:96px}
+.mdbsn{font:600 28px/1 var(--serif);color:var(--signal)}
+.mdbsb h3{margin:0 0 6px}.mdbsb p{margin:6px 0}
+.mdbkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 20px;margin:8px 0}
+.mdbkv b{font-size:14px;color:var(--faint);text-transform:none}.mdbkv p{margin:2px 0}
+.mdbex{background:var(--signal-tint);border-left:4px solid var(--signal);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.mdbex p{margin:4px 0}
+.mdbscore{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:16px 20px;max-width:640px}
+.mdbbig{font:600 36px/1.1 var(--serif)}.mdbbig2{font:600 24px var(--serif)}
+.mdbbar2{height:12px;border-radius:6px;background:var(--sunken);overflow:hidden;margin:10px 0}.mdbbar2 i{display:block;height:100%;background:var(--ok)}
+.mdbcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mdbcard{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:14px 16px}.mdbcard p{margin:6px 0}
+.mdbtwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:900px){.mdbtwo{grid-template-columns:minmax(0,1fr)}}
+.mdbline{list-style:none;padding:0;margin:0;border-left:3px solid var(--ok)}
+.mdbline.next{border-left:3px dashed var(--strong)}
+.mdbline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0 8px 12px}
+.mdbline p{margin:2px 0;color:var(--muted)}
+.mdbwhen{font:500 13px var(--mono);color:var(--faint)}
+.mdbtracks{display:flex;flex-direction:column;gap:8px}
+.mdbtrack{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--border);padding-bottom:8px}.mdbtrack p{margin:4px 0;color:var(--muted)}
+table.mdbt{width:100%;border-collapse:collapse;font-size:15px}.mdbt th,.mdbt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.mdbstores{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.mdbstore{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:14px 16px}.mdbstore h3{margin:0}.mdbstore p{margin:6px 0}
+.mdbsize{font:600 18px var(--mono);color:var(--signal)}
+#mdb-rq,#mdb-fq{font:16px var(--sans);padding:10px 12px;border:1px solid var(--border);border-radius:8px;min-width:min(420px,100%);background:var(--raised);color:var(--ink)}
+.mdbjump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 8px}
+.mdbrg{scroll-margin-top:96px}
+details.mdbrule{background:var(--raised);border:1px solid var(--border);border-radius:10px;margin:6px 0;scroll-margin-top:96px}
+details.mdbrule>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.mdbrid{font:500 13px var(--mono);background:var(--sunken);border:1px solid var(--border);border-radius:4px;padding:0 6px}
+.mdbrr{flex-basis:100%;color:var(--muted);font-size:15px}
+details.mdbrule .mdbob{padding:0 14px 10px}
+.mdbterms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 24px}
+.mdbterms dt{font-weight:600}.mdbterms dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+.mdbfoot{margin-top:24px}
+
+/* where a file lives (repository, owner's Mac, sealed, owner's notes) */
+.mdbwhere{display:inline-block;font:500 10.5px/16px var(--mono);letter-spacing:.03em;padding:0 6px;border-radius:2px;border:1px solid var(--strong);color:var(--muted);white-space:nowrap;vertical-align:middle}
+.mdbwhere.w-local{border-color:var(--ink);color:var(--ink)}
+.mdbwhere.w-holdout{background:var(--ink);color:var(--raised);border-color:var(--ink)}
+.mdbwhere.w-notes{border-style:dashed;color:var(--faint)}
+.mdbwbox{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.mdbwbox p{margin:6px 0}
+.mdbwbox .mdbh{margin-top:0}
