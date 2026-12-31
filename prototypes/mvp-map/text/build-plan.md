@@ -1,4 +1,4 @@
-<!-- Text of the MVP Map page, version 1798683086-2433, exported 31 Dec 2026. Drawn, not edited. -->
+<!-- Text of the MVP Map page, version 1798683206-3c8f, exported 31 Dec 2026. Drawn, not edited. -->
 
 # Build plan > With Aram  (#build-plan)
 
@@ -146,7 +146,7 @@ Same questions, same answers: Aram's system on the Mac can stop
 
 The first four weeks
  | Nigel | Aram
-Before 4 Jan | Nigel says where the new codebase lives. The five contracts are drafted. | Aram answers the five questions the foundation needs: what picks the winner, who sets weights, ties, unconfirmed numbers, input ranges.
+Before 4 Jan | The new private repository is created. The five contracts are drafted. | Aram answers the five questions the foundation needs: what picks the winner, who sets weights, ties, unconfirmed numbers, input ranges.
 4–6 Jan | Together: the five contracts, each written on one page with ChemVitro as the example. Beside it, the empty codebase and its checks.
 7–15 Jan | Database, sign-in, queue and AI route work. The nine-step frame opens a new study. | Aram's code gets its place in the repository. The independent ChemVitro calculation is frozen.
 18–29 Jan | The brief, goals and client files work, the cost model runs on fixed inputs. A week later, thin versions of the other steps let one study pass. | Source data and licences in the cloud, once Nigel approves the cost. Map statistics continue.

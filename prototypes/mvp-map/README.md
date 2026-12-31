@@ -1,6 +1,6 @@
 # AIA MVP Map
 
-**Version:** "AIA MVP Map", version id `1798683086-2433`, 31 Dec 2026. Exported 31 Dec.
+**Version:** "AIA MVP Map", version id `1798683206-3c8f`, 31 Dec 2026. Exported 31 Dec.
 
 The source of truth for the MVP: what it is, the nine steps of a study, Aram's models and database, every decision and
 open question, the build plan with Aram, the waves and the tests that say it is done. Where the map and the repo's plans

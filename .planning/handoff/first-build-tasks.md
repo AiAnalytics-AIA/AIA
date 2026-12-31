@@ -6,7 +6,7 @@ Written 31 Dec 2026 after Nigel chose "New codebase, reuse proven parts". Today'
 Measured on `develop` at 31 Dec 02:10 UTC. Build days are rough first estimates.
 
 **Approved:** the scope. **Not approved:** the budget and the dates.
-**Open:** where the new codebase lives. Nigel has a card with a new private repository as the recommendation. Until they answer, plan and draft but do not create it.
+**Home:** the private repository `AiAnalytics-AIA/aia-mvp`, created by Nigel on 31 Dec. It is empty; the default branch is `main`.
 
 ## The rule for moving a part over
 
@@ -45,7 +45,7 @@ Not moved: respondents, personas, questionnaires, fieldwork, the Czech populatio
 
 | # | Task | Days | Lead | Can start |
 |---|---|---|---|---|
-| 1 | The empty codebase with its checks | 4–7 | Nigel's side | once its home is decided |
+| 1 | The empty codebase with its checks | 4–7 | Nigel's side | now |
 | 2 | The five shared contracts, one page each | 3–5 | Nigel and Aram | draft now; agreed after Aram's five answers |
 | 3 | The first tables, sign-in, clients and studies | 5–9 | Nigel's side | after 1 |
 | 4 | The study frame with nine steps | in wave 1 | Nigel's side | after 3 |
@@ -78,7 +78,6 @@ Moving parts and building the new foundation adds about 32 to 55 build days. The
 
 ## Not decided
 
-- Where the code lives (card to Nigel).
-- The development site: today's stays up on the old code. The new one needs its own space on AWS; price it and ask Nigel before creating it.
+- The development site: today's stays up on the old code. The new one needs its own space on AWS; price it and ask before creating anything.
 - Q-CHAT, and Aram's Q-AR3, Q-AR4, Q-AR5, Q-AR9, Q-AR10.
 - Do not ask how many days Aram has. Nigel closed that on 31 Dec.
