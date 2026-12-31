@@ -1,84 +1,84 @@
-# The first build tasks
+# First build tasks for the new codebase
 
-Wave 1 of the MVP, "Contracts and Data": 34 to 51 build days on the [MVP map](../../prototypes/mvp-map/text/waves.md). Ids such as `CP3` are chunks in
-`.planning/plans/`; build each one from its own plan. Written 31 Dec 2026 from map version `1798666181-f0ef` and `develop` at `3817810ca`.
-None of the chunks below was built at that point.
+Wave 1 of the MVP. Where the map or an older plan still describes a new study inside this repository, this page is newer.
 
-**Approved:** the scope (Nigel, 31 Dec). **Not approved:** the budget and the dates. The start on 4 January and the end between 23 February and
-22 March are a proposal, worked out at 8 build sessions a day.
+Written 31 Dec 2026 after Nigel chose "New codebase, reuse proven parts". Today's AIA, in this repository, is the source of proven parts.
+Measured on `develop` at 31 Dec 02:10 UTC. Build days are rough first estimates.
 
-**Read the plans with three corrections.** The map is newer than the plan files:
+**Approved:** the scope. **Not approved:** the budget and the dates.
+**Open:** where the new codebase lives. Nigel has a card with a new private repository as the recommendation. Until they answer, plan and draft but do not create it.
 
-1. Where a plan says *decision rule*, the client's goals and priorities now pick the winner, with a few real limits, all locked before the first result (D-GOALS, 28 Dec).
-2. The MVP ends with wave 5 on the development site. Production (wave 6) and the competitor case (wave 7) come after (16 Dec).
-3. The MVP also ranks options by weighted criteria without a cost model (D-SCORED, 30 Dec). No plan file has it yet.
+## The rule for moving a part over
+
+Today's repository is a parts store, never a starting copy. Do not fork it, and do not copy a whole folder "for now". A part moves only when:
+
+1. a task below or a needed card on the map asks for it,
+2. it imports nothing from the survey code,
+3. its own tests move with it and pass in the new codebase,
+4. it runs on the ChemVitro example.
+
+One part per pull request. The pull request names the source file and commit. A part that fails is rebuilt, with the old one as a reference.
+
+## What the measurement says
+
+Copying files as they are would bring most of the old app along: the parts we want are about 82,000 lines, and with everything they import it is 156,000 of 205,000.
+So most parts need cutting free first. "Pulls in" counts the part plus everything it imports.
+
+| Part | Own lines | Pulls in | How it moves |
+|---|---|---|---|
+| Map maths (`domain/sociomap`) | 13,600 | 14,300 | Nearly as it is. Leave `signed_off_respondents` behind |
+| File store and results records | 1,300 | 14,500 | Move, cut the table definitions |
+| Sign-in, clients, permissions | 3,700 | 19,100 | Move, cut the table definitions |
+| Job queue and worker | 6,000 | 48,400 | Move the worker; cut `workflow_repository` free of `domain.population` |
+| Controlled AI route | 3,500 | 48,600 | Move the gateway and adapters; cut the usage records |
+| Budgets and approvals | 800 | 28,500 | Rewrite on the new tables, old one as reference |
+| Client files | 2,300 | 29,100 | Move the file readers; rewrite the storage part |
+| Deep Research | 33,200 | 139,600 | The hard one. Move engine and source readers in slices; drop its ties to the survey's study design |
+| Report export to Word and PDF | 5,200 | 38,400 | Move the renderer; drop the fieldwork tables |
+| Report editor | 1,000 | 117,100 | Rewrite the storage part; keep the ONLYOFFICE set-up |
+| Methodology registry | 8,800 | 46,700 | Take the registry idea only; most of the rest is for surveys |
+| Database tables | 156 tables | – | Start empty. Add a table when a task needs it |
+
+Not moved: respondents, personas, questionnaires, fieldwork, the Czech population, the survey hold-out, the old survey screens.
 
 ## In this order
 
-| # | Task | Builds | Lead | Can start |
+| # | Task | Days | Lead | Can start |
 |---|---|---|---|---|
-| 1 | Check the setup | – | Nigel's side | now |
-| 2 | Bring the plan files in line with the map | plans only | Nigel's side | now |
-| 3 | The nine-step study frame | `cost-model-study` CP3, `research-findings-stage` FND1 | Nigel's side | after 1 |
-| 4 | The five shared contracts, one page each | the pages, then `AS1` on the map | Nigel and Aram | draft now; agreed after Aram's five answers |
-| 5 | Client files under a data contract | `client-data-in-analysis` 3a, 3b, 2, 2a, 3, 10 | Nigel's side | after 1 |
-| 6 | The brief and its goals as data | `decision-brief` DB0, DB3, DB3b; `cost-model-study` CR0 | Nigel's side | DB0 after 3; the goals after 4 |
-| 7 | Inputs and evidence as data | `cost-model-study` CP1, CP1b; `research-findings-stage` FND0, FND2 | Nigel's side | after 4 |
-| A | The independent ChemVitro calculation, with known answers | `cost-model-study` CR10b | Aram | after #1155 is fixed |
-| B | Test tables with planted answers, and the map plan reworded | `sociomapa-systemu` SYS1, SYS26, SYS27 | Aram | now |
+| 1 | The empty codebase with its checks | 4–7 | Nigel's side | once its home is decided |
+| 2 | The five shared contracts, one page each | 3–5 | Nigel and Aram | draft now; agreed after Aram's five answers |
+| 3 | The first tables, sign-in, clients and studies | 5–9 | Nigel's side | after 1 |
+| 4 | The study frame with nine steps | in wave 1 | Nigel's side | after 3 |
+| 5 | Job queue, AI route, budgets | 4–7 | Nigel's side | after 3 |
+| 6 | Client files under a data contract | in wave 1, plus 2–3 for the move | Nigel's side | after 3 |
+| 7 | The brief, goals, inputs and evidence as data | in wave 1 | Nigel's side | after 2 and 4 |
+| A | The independent ChemVitro calculation | in wave 1 | Aram | after #1155 is fixed |
+| B | Test tables with planted answers | in wave 1 | Aram | now, as files that depend on nothing |
 
-### 1. Check the setup
-Run `make setup`, `make services`, `make migrate` and `make verify` on `develop`. Report which tests pass, and whether the last "Deploy develop" run succeeded.
-**Done when** the checks pass, or each failure has a named cause.
+1. **The empty codebase.** API, worker and web app that start and do nothing, plus one check that fails if anything imports survey code. Checks finish in under 15 minutes. Carry over the lessons in `ARCHITECTURE.md` and `AGENTS.md`, rewritten short, not copied. **Done when** a fresh clone starts with one command and the checks pass.
+2. **The five contracts.** The decision; an input; a model run and its result; a question and its answer; the table behind a map. **Done when** Nigel and Aram agree to each page.
+3. **Tables and sign-in.** A new migration history from zero. **Done when** two test users in different clients cannot see each other's studies.
+4. **The frame.** Zadání, Data, Rešerše, Předpoklady, Model, Výsledky, Sociomapa, Osnova reportu, Report, after the screens in `prototypes/study-drawing/reference/`. Take the design tokens and base components, not the old screens. **Done when** a new study opens all nine steps, tested in a browser.
+5. **Queue, AI route, budgets.** **Done when** a job survives a killed worker, and no AI call can happen without an approved budget. Tests use recorded answers, no paid calls.
+6. **Client files.** Every row is read within stated limits; a person accepts the columns. **Done when** statement M-1 holds in tests.
+7. **Brief, goals, inputs, evidence.** Locked before the first result; every number has unit, period, source, grade and guarantor. **Done when** no result can be computed before the lock, and an input without a source is refused by name.
 
-### 2. Bring the plan files in line with the map
-Apply the three corrections above to `mvp-master-plan`, `decision-brief`, `cost-model-study` and `mvp-execution-contracts`. Write a new plan for the scored
-comparison; `competitor-analysis` CA1, CA2 and CA9 hold parts it can reuse. Its two method questions are open: how to score a criterion with no hard
-number, and what an empty cell does.
-**Done when** `python tools/progress.py --check` and `python tools/master_check.py` pass and the waves match the map. `master_check` already
-reported one problem on 30 Dec: `input-questions-research` is missing from the master plan's §3.
+**Read the old plan files with two corrections:** the client's goals and priorities pick the winner, not a decision rule (28 Dec), and the MVP also ranks options by weighted
+criteria without a cost model (30 Dec, no plan file yet).
 
-### 3. The nine-step study frame
-A new study opens with Zadání, Data, Rešerše, Předpoklady, Model, Výsledky, Sociomapa, Osnova reportu and Report. The Model step shows only when the brief says a
-model is needed. New studies do not show the survey stages; old surveys stay readable. Follow the screens in `prototypes/study-drawing/reference/`.
-**Done when** a new study can be created and all nine steps open, tested over HTTP and in a browser, with no paid calls.
+The chunk ids in the old plan files (CP3, DB0, 3a and so on) still describe what each piece must do. Where they name files in today's repository, read that as the reference, not the place to write.
 
-### 4. The five shared contracts
-One page each, with ChemVitro as the example:
-1. the decision: options, goals, limits, priorities
-2. an input: value, range, source, guarantor
-3. a model run and its result
-4. a question and its answer
-5. the table behind a map
+## After these
 
-**Done when** Nigel and Aram have both agreed to each page. After that a contract changes only if both agree.
+Deep Research moves in wave 2 (8–14 days), map maths in wave 4 (1–2), report export and editor in wave 5 (5–8).
 
-### 5. Client files under a data contract
-Read every row of a client's file within stated limits, never a partial copy. A person accepts which columns may be used, after seeing missing, duplicate and
-out-of-range counts. Personal columns never leave the analysis copy.
-**Done when** statement M-1 holds in tests (`prototypes/mvp-map/text/acceptance.md`).
+## Dates
 
-### 6. The brief and its goals as data
-Options, goals, limits and priorities are stored as data and locked before the first result. A change after the lock is a new version with its reason.
-**Done when** no result can be computed before the lock, and a stale version is refused. The proposed defaults are in Q-TIE, Q-AR3, Q-AR4 and Q-AR5.
+Moving parts and building the new foundation adds about 32 to 55 build days. The MVP is now about 323 to 501, or 1 to 31 March at 8 sessions a day from 4 January. Not approved.
 
-### 7. Inputs and evidence as data
-Every number the model reads has a unit, period, source, grade and guarantor. Every point in the report's outline links to what stands behind it.
-**Done when** an input without a source, or a point whose link does not resolve, is refused by name.
+## Not decided
 
-### A. The independent calculation
-Written by someone, or a session, that never works on AIA's cost model. Frozen with its expected middle steps and tolerances. It needs the two fixes on
-[#1155](https://github.com/AiAnalytics-AIA/AIA/pull/1155) first.
-
-### B. Planted-answer tables
-Generators only, with fixed seeds. The map statistics that depend on Aram's answers wait for them.
-
-## What to ask, and of whom
-
-- **Aram, before the contracts are agreed:** Q-AR3 what picks the winner, Q-AR4 who sets the weights, Q-AR5 when options are tied, Q-AR9 numbers nobody has confirmed, Q-AR10 where an input's range comes from. Aram's answers go on the map. Until then, draft with the proposed defaults and mark them as proposed.
-- **Nigel:** Q-GROUND (a new study inside this repository, proposed) and Q-CHAT (the core assistant chat in the MVP, proposed). Tasks 1 to 7 follow both proposals; a different answer to Q-GROUND would change task 3.
-- **Do not ask** how many days Aram has. Nigel closed that on 31 Dec.
-
-## After wave 1
-
-`prototypes/mvp-map/text/build-plan.md` has waves 2 to 5 with the split between Nigel and Aram. `prototypes/mvp-map/mvp-line.json` lists, for every card, the chunks that build it and its waves.
+- Where the code lives (card to Nigel).
+- The development site: today's stays up on the old code. The new one needs its own space on AWS; price it and ask Nigel before creating it.
+- Q-CHAT, and Aram's Q-AR3, Q-AR4, Q-AR5, Q-AR9, Q-AR10.
+- Do not ask how many days Aram has. Nigel closed that on 31 Dec.

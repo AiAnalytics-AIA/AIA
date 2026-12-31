@@ -6,7 +6,7 @@ each other's projects, memory, files or private artifacts. This folder and the o
 **Setting up a new Claude project?** [`new-project.md`](new-project.md) has the goal, the instructions and the first message to paste.
 **Starting to build?** [`first-build-tasks.md`](first-build-tasks.md) has the first tasks, in order.
 
-**Work from `develop`.** The default branch, `main`, is old: its CLAUDE.md predates the current rules, and it has none of this.
+**Read `develop`.** The default branch, `main`, is old: its CLAUDE.md predates the current rules, and it has none of this.
 
 ## The project in short
 
@@ -16,7 +16,8 @@ recommendation, how sure we are, what would change it, and a report where every 
 
 - **Nigel** is the product owner and builds the study, the cost model and the report. **Aram** owns the method: maps, prediction models and their database.
 - **AIVyzkumnik** is the name of the AI lead (before 7 Dec: Ada). One word, no diacritics.
-- **The MVP's scope is approved** (Nigel, 30 and 31 Dec). The budget and the dates are not: treat the dates on the map as a proposal. The MVP is waves 1 to 5, 291 to 446 build days, and ends when the fictional ChemVitro case runs end to end on the development site. Production hardening and the competitor case come after.
+- **The MVP's scope is approved** (Nigel, 30 and 31 Dec). The budget and the dates are not: treat the dates on the map as a proposal. The MVP is waves 1 to 5 and ends when the fictional ChemVitro case runs end to end on the development site. Production hardening and the competitor case come after.
+- **From the ground up** (Nigel, 31 Dec): the MVP gets a new, clean codebase. This repository is the store of proven parts: a part moves over only after it passes a check. The rough size for that is 323 to 501 build days. Where it will live is not decided yet. Anything here that says "inside this repository" is out of date; [`first-build-tasks.md`](first-build-tasks.md) is current.
 - **Next:** the build is planned to start on 4 January 2027 with five shared contracts, agreed by Nigel and Aram.
 
 ## Read in this order
@@ -60,7 +61,7 @@ recommendation, how sure we are, what would change it, and a report where every 
 
 ## What waits for Nigel or Aram
 
-- **Nigel:** confirm the build plan and the screens; answer Q-GROUND, Q-CHAT, Q-TIE, Q-RESOUT and Q-QAANNEX.
+- **Nigel:** confirm the build plan and the screens; answer Q-CHAT, Q-TIE, Q-RESOUT and Q-QAANNEX.
 - **Aram, before the contracts on 4 January:** Q-AR3, Q-AR4, Q-AR5, Q-AR9 and Q-AR10.
 
 ## Known gaps, so nobody rediscovers them

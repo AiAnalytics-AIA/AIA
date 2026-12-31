@@ -4,12 +4,8 @@ Generated from the live map, version `1798666181-f0ef`, and its saved answers, o
 
 **Answered in chat on 31 Dec, not on the map when this was exported:** what is approved is the **scope**, not the budget or the dates. **Q-ARAMTIME is closed**: Nigel does not need it answered.
 
-## Open questions (26)
+## Open questions (25)
 
-- **Q-GROUND** (owner, step: all): What does starting from the ground up mean for the code? Proposed: a new, clean study inside the repository we have. Sign-in, client files, Deep Research, the AI route, the job queue and the report export are taken over; the survey code stays apart and is archived after the MVP is accepted. A new repository would mean rebuilding all of that first.
-  - a: A new study inside the existing repository ← proposed
-  - b: A new, empty repository
-  - c: Rework the current app in place
 - **Q-CHAT** (owner, step: all): Is the assistant chat on every step part of the MVP? The screens of 28 Dec work with AI through one chat on every step. The MVP line has most of it as optional or later. Proposed: the core chat goes in (it reads the step, answers, and proposes a change you accept or undo), about 8 to 14 build days; the extras follow after the MVP.
   - a: The core chat in the MVP, the extras after ← proposed
   - b: All of it after the MVP
@@ -76,8 +72,9 @@ Generated from the live map, version `1798666181-f0ef`, and its saved answers, o
 - **Q-BUILDSLOT** (coord, step: all): Needed work with no place in the waves: done on 7 Dec Every needed card now has its work in a plan file and in a wave (version of 7 Dec on the Build order tab): the scope record's work items, the readiness checks, typed public values and research on every study (estimated at 14 to 22 days). The plan changes wait for your word to be committed as one draft pull request.
   - close: Close it: every needed card has its place ← proposed
 
-## Answered questions (30)
+## Answered questions (31)
 
+- **Q-GROUND** (owner, step: all): What does starting from the ground up mean for the code? → a **new codebase that reuses proven parts** (Nigel, thread card, 31 Dec).
 - **Q-ARAMTIME** (aram, step: all): How much time does Aram have, and is the split right? → closed by Nigel in chat, 31 Dec: no answer needed.
 - **Q-SPINE**: Is the MVP line in the right place?
   - Answer: **a** The line stands (Chosen by Nigel on a thread card, 7 Dec 2026)
